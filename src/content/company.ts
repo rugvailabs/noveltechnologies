@@ -169,19 +169,12 @@ export type Differentiator = {
   icon: IconName
 }
 
+/**
+ * Order matters: the two delivery-side points lead, then the two that explain
+ * how the talent pipeline supports delivery. Rendered in this order on the
+ * home page.
+ */
 export const differentiators: Differentiator[] = [
-  {
-    title: 'Instructors who still ship',
-    description:
-      'Every person teaching a cohort is also delivering client work. Curriculum cannot drift from practice when the same people are held to both.',
-    icon: 'cap',
-  },
-  {
-    title: 'Screening done by engineers',
-    description:
-      'Candidates are interviewed by practitioners in their discipline, and you receive the written technical assessment alongside the CV.',
-    icon: 'shield-check',
-  },
   {
     title: 'No vendor incentives',
     description:
@@ -193,6 +186,18 @@ export const differentiators: Differentiator[] = [
     description:
       'Documentation, tests and paired operation until your team runs it. Our involvement should visibly decline over an engagement.',
     icon: 'route',
+  },
+  {
+    title: 'Instructors who still ship',
+    description:
+      'Every person teaching a cohort is also delivering client work. Curriculum cannot drift from practice when the same people are held to both.',
+    icon: 'cap',
+  },
+  {
+    title: 'Screening done by engineers',
+    description:
+      'Candidates are interviewed by practitioners in their discipline, and you receive the written technical assessment alongside the CV.',
+    icon: 'shield-check',
   },
 ]
 

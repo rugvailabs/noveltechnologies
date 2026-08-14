@@ -18,15 +18,13 @@ export type ServiceCategory = {
   icon: IconName
 }
 
+/**
+ * Order is the business hierarchy, and it is load-bearing: this array drives
+ * the header flyout columns, the mobile menu and the section order on the
+ * services overview page. Consulting leads, applied AI and engineering
+ * follow, and training sits last as the secondary offering.
+ */
 export const serviceCategories: ServiceCategory[] = [
-  {
-    id: 'training',
-    label: 'Training & Career Services',
-    audience: 'individuals',
-    description:
-      'Mentor-led programmes that take you from foundational skills to a signed offer — built and taught by the same engineers who deliver our client work.',
-    icon: 'cap',
-  },
   {
     id: 'advisory',
     label: 'Consulting & Talent',
@@ -37,11 +35,19 @@ export const serviceCategories: ServiceCategory[] = [
   },
   {
     id: 'engineering',
-    label: 'Engineering & Modernisation',
+    label: 'AI, Data & Engineering',
     audience: 'enterprises',
     description:
-      'Delivery teams that modernise the platforms your business runs on — cloud, custom software, data and applied AI.',
+      'Delivery teams that modernise the platforms your business runs on — applied AI, data, custom software and cloud.',
     icon: 'layers',
+  },
+  {
+    id: 'training',
+    label: 'Training & Career Services',
+    audience: 'individuals',
+    description:
+      'The talent pipeline behind our delivery teams, open to people entering the industry — built and taught by the same engineers who deliver client work.',
+    icon: 'cap',
   },
 ]
 
@@ -90,7 +96,11 @@ export type Service = {
   ctaDescription: string
 }
 
-export const services: Service[] = [
+/**
+ * Definitions stay grouped by category for readability. Display order is set
+ * separately, below — see DISPLAY_ORDER.
+ */
+const serviceDefinitions: Service[] = [
   // ==========================================================================
   // 1. IT Training & Placement
   // ==========================================================================
@@ -1260,6 +1270,42 @@ export const services: Service[] = [
       'Whether you are starting a platform or trying to get an AI pilot into production, we will give you a realistic read.',
   },
 ]
+
+/**
+ * Display order, primary business first.
+ *
+ * Novel leads as an IT consulting and applied-AI company; the two training
+ * programmes are a secondary offering that supplies the delivery bench. This
+ * order drives the homepage grid, the nav flyout, the services overview page
+ * and the sitemap.
+ *
+ * Kept as an explicit slug list rather than by physically reordering the
+ * definitions above, so the ordering decision is reviewable on its own
+ * instead of appearing as a thousand-line move in the diff.
+ */
+const DISPLAY_ORDER = [
+  'it-consulting',
+  'data-ai-analytics',
+  'enterprise-software-development',
+  'cloud-infrastructure',
+  'digital-transformation',
+  'workforce-solutions',
+  // Secondary offering — the talent pipeline, not a co-equal business line.
+  'it-training-placement',
+  'ai-genai-training',
+] as const
+
+export const services: Service[] = DISPLAY_ORDER.map((slug) => {
+  const service = serviceDefinitions.find((s) => s.slug === slug)
+  // Fails the build rather than silently dropping a service from every
+  // surface if a slug is renamed on one side only.
+  if (!service) throw new Error(`DISPLAY_ORDER references unknown slug: ${slug}`)
+  return service
+})
+
+if (services.length !== serviceDefinitions.length) {
+  throw new Error('DISPLAY_ORDER is missing one or more services')
+}
 
 // --- Lookups ---------------------------------------------------------------
 

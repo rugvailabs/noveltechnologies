@@ -19,9 +19,9 @@ import { services } from '@/content/services'
 import { formatDate, readingTime } from '@/lib/utils'
 
 export const metadata: Metadata = {
-  title: 'Novel Technologies — Technology Training & Enterprise Consulting',
+  title: 'Novel Technologies — IT Consulting, AI & Software Services',
   description:
-    'Mentor-led IT and AI training with placement support for individuals, and consulting, cloud, software and data services for enterprises. One standard of technical excellence, two ways in.',
+    'IT consulting and applied AI for enterprises, with cloud, software and data engineering delivered by practitioners who still build. Mentor-led training and placement supplies the same bench.',
   alternates: { canonical: '/' },
 }
 
@@ -41,7 +41,14 @@ export default function HomePage() {
   return (
     <>
       {/* Hero is deliberately excluded from the reveal system — it keeps its
-          own on-load choreography. Everything below reveals on scroll. */}
+          own on-load choreography. Everything below reveals on scroll.
+
+          KNOWN INCONSISTENCY, accepted deliberately: the hero still presents
+          training and enterprise solutions as equal parallel offers, while
+          everything below it now leads with IT consulting and applied AI and
+          treats training as the secondary offering that supplies the delivery
+          bench. Do not "fix" this by rewriting the hero — it is out of scope
+          until its copy is revisited as a task of its own. */}
       <HomeHero />
       <RevealOnScroll />
 
@@ -63,26 +70,27 @@ export default function HomePage() {
           id="services-heading"
           eyebrow="What we do"
           title="Eight services, one engineering standard"
-          description="Two of them build careers. Six of them build systems. The people are the same either way — our instructors deliver client work, and our delivery teams hire from the training pipeline."
+          description="Consulting and applied AI for organisations modernising what they run on. Software, cloud and data delivery sit behind them — and two training programmes supply the engineers who do the work."
         />
 
         <div
           className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-2.5 text-[0.8125rem] font-medium text-muted"
           data-reveal="up"
         >
-          <span className="inline-flex items-center gap-2">
-            <span
-              aria-hidden="true"
-              className="h-[3px] w-6 rounded-full bg-gradient-to-r from-accent to-bright"
-            />
-            For individuals
-          </span>
+          {/* Enterprises first: the legend order is part of the hierarchy. */}
           <span className="inline-flex items-center gap-2">
             <span
               aria-hidden="true"
               className="h-[3px] w-6 rounded-full bg-gradient-to-r from-deep to-[#2f4d86]"
             />
             For enterprises
+          </span>
+          <span className="inline-flex items-center gap-2">
+            <span
+              aria-hidden="true"
+              className="h-[3px] w-6 rounded-full bg-gradient-to-r from-accent to-bright"
+            />
+            For individuals
           </span>
         </div>
 
@@ -131,21 +139,21 @@ export default function HomePage() {
             <SectionHeading
               tone="dark"
               id="why-heading"
-              eyebrow="Why both"
-              title="The two halves hold each other honest"
-              description="This is not a training company that added consulting, or a consultancy with a side business. Each side depends on the other to stay credible."
+              eyebrow="How we staff delivery"
+              title="We train the engineers who deliver your project"
+              description="Our delivery teams need engineers faster than the market supplies them, so we train our own. The training exists because delivery depends on it — which is why it cannot drift from what client work actually requires."
             />
 
             <div className="mt-8 rounded-[var(--radius-card)] border border-white/12 bg-white/[0.05] p-6">
               <p className="text-[0.9375rem] leading-relaxed text-white/80">
-                Our instructors deliver client work, so the curriculum cannot
-                drift toward what is easy to teach. Our delivery teams recruit
-                from the training pipeline, so the training cannot lower its
-                standard without us feeling it directly.
+                Because the same engineers do both, the curriculum tracks what
+                client work actually requires. When delivery needs a skill, the
+                training produces it.
               </p>
               <p className="mt-4 text-[0.9375rem] leading-relaxed text-white/80">
-                It started as a solution to our own hiring problem in 2016. It
-                turned out to be the most useful constraint in the business.
+                It started in 2016 as a solution to our own hiring problem. It
+                is still the reason we can staff an engagement without waiting
+                on the market.
               </p>
               <Link
                 href="/about"
@@ -347,7 +355,7 @@ export default function HomePage() {
         eyebrow="Not sure which side you need"
         title="Start with the question, not the service"
         description="Most useful conversations begin with a problem rather than a product. Tell us what you are trying to do and we will point you to the right half of the business — including when that is neither."
-        primary={{ label: 'Contact us', href: '/contact' }}
+        primary={{ label: 'Talk to our team', href: '/contact' }}
         secondary={{ label: 'About Novel Technologies', href: '/about' }}
       />
 

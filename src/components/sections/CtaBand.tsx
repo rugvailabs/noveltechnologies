@@ -136,7 +136,7 @@ export function DualCtaBand({
           data-reveal={reveal ? 'up' : undefined}
         >
           <h2 className="text-h2 font-semibold text-white">
-            Two ways in. Same standard either way.
+            Start with what you need built
           </h2>
           <p
             className={cn(
@@ -144,16 +144,53 @@ export function DualCtaBand({
               gradient ? 'text-white/90' : 'text-white/70',
             )}
           >
-            Whichever side you are on, the first conversation is the same
-            shape: what you are trying to do, and whether we are the right
-            people to help.
+            Most conversations start with a system that needs modernising. Some
+            start with a career. Both begin the same way — with what you are
+            trying to do.
           </p>
         </div>
 
+        {/* Enterprise first, and it keeps the solid button. The training card
+            is deliberately the secondary action: same information, lower
+            visual priority. */}
         <div
           className="mx-auto mt-12 grid max-w-4xl gap-5 sm:grid-cols-2"
           data-reveal-group={reveal ? '' : undefined}
         >
+          <div
+            className="rounded-[var(--radius-card)] border border-white/12 bg-white/[0.04] p-7"
+            data-reveal={reveal ? 'up' : undefined}
+          >
+            <p
+              className={cn(
+                'text-xs font-semibold uppercase tracking-[0.14em]',
+                gradient ? 'text-white' : 'text-bright',
+              )}
+            >
+              For enterprises
+            </p>
+            <h3 className="mt-3 text-h3 font-semibold text-white">
+              Modernise what your business runs on
+            </h3>
+            <p
+              className={cn(
+                'mt-3 text-[0.9375rem] leading-relaxed',
+                gradient ? 'text-white/90' : 'text-white/65',
+              )}
+            >
+              Consulting and applied AI, with cloud, software and data delivery
+              led by practitioners who still build the systems they advise on.
+            </p>
+            <ButtonLink
+              href="/contact"
+              variant="inverse"
+              className="mt-6"
+              icon="arrow-right"
+            >
+              Talk to our team
+            </ButtonLink>
+          </div>
+
           <div
             className="rounded-[var(--radius-card)] border border-white/12 bg-white/[0.04] p-7"
             data-reveal={reveal ? 'up' : undefined}
@@ -180,45 +217,11 @@ export function DualCtaBand({
             </p>
             <ButtonLink
               href="/services/it-training-placement"
-              variant="inverse"
-              className="mt-6"
+              variant="ghost"
+              className="mt-6 border border-white/40 bg-transparent text-white hover:bg-white/10"
               icon="arrow-right"
             >
               Explore training
-            </ButtonLink>
-          </div>
-
-          <div
-            className="rounded-[var(--radius-card)] border border-white/12 bg-white/[0.04] p-7"
-            data-reveal={reveal ? 'up' : undefined}
-          >
-            <p
-              className={cn(
-                'text-xs font-semibold uppercase tracking-[0.14em]',
-                gradient ? 'text-white' : 'text-bright',
-              )}
-            >
-              For enterprises
-            </p>
-            <h3 className="mt-3 text-h3 font-semibold text-white">
-              Modernise what your business runs on
-            </h3>
-            <p
-              className={cn(
-                'mt-3 text-[0.9375rem] leading-relaxed',
-                gradient ? 'text-white/90' : 'text-white/65',
-              )}
-            >
-              Consulting, cloud, software and data engagements led by
-              practitioners who still build the systems they advise on.
-            </p>
-            <ButtonLink
-              href="/contact"
-              variant="inverse"
-              className="mt-6"
-              icon="arrow-right"
-            >
-              Start a conversation
             </ButtonLink>
           </div>
         </div>

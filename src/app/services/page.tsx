@@ -27,7 +27,7 @@ export default function ServicesPage() {
       <PageHero
         eyebrow="Services"
         title="Eight services, three practices, one standard"
-        description="Two practices serve organisations modernising their technology. One serves the people who will build and run it. The engineering standard does not change between them."
+        description="Consulting and applied AI lead, with cloud, software and data delivery behind them. The third practice trains the engineers who staff that work. The engineering standard does not change between them."
         crumbs={crumbs}
       />
 

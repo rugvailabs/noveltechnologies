@@ -90,7 +90,19 @@ export const mainNav: NavGroup[] = [
   { label: 'Blog', href: '/blog' },
 ]
 
+/** Column and link order mirrors the service hierarchy in content/services.ts. */
 export const footerNav: { title: string; links: NavLink[] }[] = [
+  {
+    title: 'For enterprises',
+    links: [
+      { label: 'IT Consulting', href: '/services/it-consulting' },
+      { label: 'Data, AI & Analytics', href: '/services/data-ai-analytics' },
+      { label: 'Enterprise Software Development', href: '/services/enterprise-software-development' },
+      { label: 'Cloud & Infrastructure', href: '/services/cloud-infrastructure' },
+      { label: 'Digital Transformation', href: '/services/digital-transformation' },
+      { label: 'Workforce Solutions', href: '/services/workforce-solutions' },
+    ],
+  },
   {
     title: 'For individuals',
     links: [
@@ -98,17 +110,6 @@ export const footerNav: { title: string; links: NavLink[] }[] = [
       { label: 'AI & GenAI Training', href: '/services/ai-genai-training' },
       { label: 'Placement opportunities', href: '/careers?tab=placement' },
       { label: 'Career advice', href: '/blog/category/career' },
-    ],
-  },
-  {
-    title: 'For enterprises',
-    links: [
-      { label: 'IT Consulting', href: '/services/it-consulting' },
-      { label: 'Workforce Solutions', href: '/services/workforce-solutions' },
-      { label: 'Digital Transformation', href: '/services/digital-transformation' },
-      { label: 'Cloud & Infrastructure', href: '/services/cloud-infrastructure' },
-      { label: 'Enterprise Software Development', href: '/services/enterprise-software-development' },
-      { label: 'Data, AI & Analytics', href: '/services/data-ai-analytics' },
     ],
   },
   {
