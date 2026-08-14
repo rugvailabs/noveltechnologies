@@ -1,5 +1,6 @@
 import { ButtonLink } from '@/components/ui/Button'
 import { Container } from '@/components/ui/Section'
+import { cn } from '@/lib/utils'
 
 /**
  * Closing call to action. The dual variant is the site's recurring statement
@@ -13,6 +14,7 @@ export function CtaBand({
   primary,
   secondary,
   reveal = false,
+  surface = 'deep',
 }: {
   eyebrow?: string
   title: string
@@ -24,10 +26,26 @@ export function CtaBand({
    * this band without the reveal system on the page, are unaffected.
    */
   reveal?: boolean
+  /**
+   * `gradient` runs the band along the brand ramp instead of flat deep. The
+   * ramp terminates at `accent`, never at `bright`: white is 5.5:1 on accent
+   * but only 2.9:1 on bright, so a full-brand gradient cannot carry a label.
+   * Default stays `deep` so every other page is untouched.
+   */
+  surface?: 'deep' | 'gradient'
 }) {
+  const gradient = surface === 'gradient'
   return (
-    <section className="relative isolate overflow-hidden bg-deep">
-      <div className="grid-field-dark absolute inset-0" aria-hidden="true" />
+    <section
+      className={cn(
+        'relative isolate overflow-hidden',
+        gradient ? 'brand-gradient-cta' : 'bg-deep',
+      )}
+    >
+      <div
+        className={cn('grid-field-dark absolute inset-0', gradient && 'opacity-40')}
+        aria-hidden="true"
+      />
       <div
         className="absolute -left-32 top-1/2 size-[34rem] -translate-y-1/2 rounded-full opacity-20 blur-3xl"
         style={{
@@ -42,13 +60,29 @@ export function CtaBand({
             {eyebrow ? (
               <div className="flex items-center gap-3">
                 <span className="brand-rule" aria-hidden="true" />
-                <span className="text-xs font-semibold uppercase tracking-[0.14em] text-bright">
+                {/* `bright` is 1.88:1 against the accent end of the ramp —
+                    two blues on each other. It only works on flat deep. */}
+                <span
+                  className={cn(
+                    'text-xs font-semibold uppercase tracking-[0.14em]',
+                    gradient ? 'text-white' : 'text-bright',
+                  )}
+                >
                   {eyebrow}
                 </span>
               </div>
             ) : null}
             <h2 className="mt-4 text-h2 font-semibold text-white">{title}</h2>
-            <p className="mt-4 text-lead text-white/70">{description}</p>
+            {/* On the gradient the description sits over `accent` at its
+                lightest point, where 70% white is 3.5:1. 90% clears AA. */}
+            <p
+              className={cn(
+                'mt-4 text-lead',
+                gradient ? 'text-white/90' : 'text-white/70',
+              )}
+            >
+              {description}
+            </p>
           </div>
 
           <div
@@ -76,10 +110,26 @@ export function CtaBand({
 }
 
 /** Two-door closing CTA used on the home page and services overview. */
-export function DualCtaBand({ reveal = false }: { reveal?: boolean }) {
+export function DualCtaBand({
+  reveal = false,
+  surface = 'deep',
+}: {
+  reveal?: boolean
+  /** See CtaBand — the ramp stops at `accent` so labels stay above 4.5:1. */
+  surface?: 'deep' | 'gradient'
+}) {
+  const gradient = surface === 'gradient'
   return (
-    <section className="relative isolate overflow-hidden bg-deep">
-      <div className="grid-field-dark absolute inset-0" aria-hidden="true" />
+    <section
+      className={cn(
+        'relative isolate overflow-hidden',
+        gradient ? 'brand-gradient-cta' : 'bg-deep',
+      )}
+    >
+      <div
+        className={cn('grid-field-dark absolute inset-0', gradient && 'opacity-40')}
+        aria-hidden="true"
+      />
       <Container className="relative py-16 sm:py-24">
         <div
           className="mx-auto max-w-2xl text-center"
@@ -88,7 +138,12 @@ export function DualCtaBand({ reveal = false }: { reveal?: boolean }) {
           <h2 className="text-h2 font-semibold text-white">
             Two ways in. Same standard either way.
           </h2>
-          <p className="mt-4 text-lead text-white/70">
+          <p
+            className={cn(
+              'mt-4 text-lead',
+              gradient ? 'text-white/90' : 'text-white/70',
+            )}
+          >
             Whichever side you are on, the first conversation is the same
             shape: what you are trying to do, and whether we are the right
             people to help.
@@ -103,13 +158,23 @@ export function DualCtaBand({ reveal = false }: { reveal?: boolean }) {
             className="rounded-[var(--radius-card)] border border-white/12 bg-white/[0.04] p-7"
             data-reveal={reveal ? 'up' : undefined}
           >
-            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-bright">
+            <p
+              className={cn(
+                'text-xs font-semibold uppercase tracking-[0.14em]',
+                gradient ? 'text-white' : 'text-bright',
+              )}
+            >
               For individuals
             </p>
             <h3 className="mt-3 text-h3 font-semibold text-white">
               Build a career in technology
             </h3>
-            <p className="mt-3 text-[0.9375rem] leading-relaxed text-white/65">
+            <p
+              className={cn(
+                'mt-3 text-[0.9375rem] leading-relaxed',
+                gradient ? 'text-white/90' : 'text-white/65',
+              )}
+            >
               Mentor-led training in the skills employers are hiring for, then
               placement support that continues until you sign an offer.
             </p>
@@ -127,13 +192,23 @@ export function DualCtaBand({ reveal = false }: { reveal?: boolean }) {
             className="rounded-[var(--radius-card)] border border-white/12 bg-white/[0.04] p-7"
             data-reveal={reveal ? 'up' : undefined}
           >
-            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-bright">
+            <p
+              className={cn(
+                'text-xs font-semibold uppercase tracking-[0.14em]',
+                gradient ? 'text-white' : 'text-bright',
+              )}
+            >
               For enterprises
             </p>
             <h3 className="mt-3 text-h3 font-semibold text-white">
               Modernise what your business runs on
             </h3>
-            <p className="mt-3 text-[0.9375rem] leading-relaxed text-white/65">
+            <p
+              className={cn(
+                'mt-3 text-[0.9375rem] leading-relaxed',
+                gradient ? 'text-white/90' : 'text-white/65',
+              )}
+            >
               Consulting, cloud, software and data engagements led by
               practitioners who still build the systems they advise on.
             </p>
