@@ -84,7 +84,12 @@ export default async function ServiceDetailPage({ params }: Params) {
       </PageHero>
 
       {/* What's included */}
-      <Section spacing="normal" ariaLabelledby="offerings-heading">
+      <Section
+        tone="base"
+        texture="glow"
+        spacing="normal"
+        ariaLabelledby="offerings-heading"
+      >
         <SectionHeading
           id="offerings-heading"
           eyebrow="What's included"
@@ -116,7 +121,12 @@ export default async function ServiceDetailPage({ params }: Params) {
       </Section>
 
       {/* Process */}
-      <Section tone="surface" spacing="normal" ariaLabelledby="process-heading">
+      <Section
+        tone="cool"
+        texture="grid"
+        spacing="normal"
+        ariaLabelledby="process-heading"
+      >
         <div className="grid gap-14 lg:grid-cols-[0.8fr_1.2fr]">
           <SectionHeading
             id="process-heading"
@@ -150,7 +160,7 @@ export default async function ServiceDetailPage({ params }: Params) {
       </Section>
 
       {/* Outcomes */}
-      <Section spacing="normal" ariaLabelledby="outcomes-heading">
+      <Section tone="wash" spacing="normal" ariaLabelledby="outcomes-heading">
         <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr]">
           <SectionHeading
             id="outcomes-heading"
@@ -207,7 +217,12 @@ export default async function ServiceDetailPage({ params }: Params) {
       </Section>
 
       {/* FAQs */}
-      <Section spacing="normal" ariaLabelledby="service-faq-heading">
+      <Section
+        tone="base"
+        texture="glow"
+        spacing="normal"
+        ariaLabelledby="service-faq-heading"
+      >
         <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr]">
           <SectionHeading
             id="service-faq-heading"
@@ -235,6 +250,7 @@ export default async function ServiceDetailPage({ params }: Params) {
       {related.length ? (
         <Section
           tone="surface"
+          texture="grid"
           spacing="normal"
           ariaLabelledby="related-heading"
         >
@@ -266,6 +282,7 @@ export default async function ServiceDetailPage({ params }: Params) {
       ) : null}
 
       <CtaBand
+        surface="gradient"
         eyebrow={isTraining ? 'Next step' : 'Next step'}
         title={service.ctaTitle}
         description={service.ctaDescription}

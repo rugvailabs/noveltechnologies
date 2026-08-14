@@ -39,7 +39,12 @@ export default function AboutPage() {
       />
 
       {/* Story */}
-      <Section spacing="normal" ariaLabelledby="story-heading">
+      <Section
+        tone="base"
+        texture="glow"
+        spacing="normal"
+        ariaLabelledby="story-heading"
+      >
         <div className="grid gap-14 lg:grid-cols-[0.85fr_1.15fr]">
           <SectionHeading
             id="story-heading"
@@ -90,7 +95,7 @@ export default function AboutPage() {
       </Section>
 
       {/* Values */}
-      <Section spacing="normal" ariaLabelledby="values-heading">
+      <Section tone="wash" spacing="normal" ariaLabelledby="values-heading">
         <SectionHeading
           id="values-heading"
           eyebrow="How we operate"
@@ -119,7 +124,12 @@ export default function AboutPage() {
       </Section>
 
       {/* Timeline */}
-      <Section tone="surface" spacing="normal" ariaLabelledby="timeline-heading">
+      <Section
+        tone="cool"
+        texture="grid"
+        spacing="normal"
+        ariaLabelledby="timeline-heading"
+      >
         <SectionHeading
           id="timeline-heading"
           eyebrow="Timeline"
@@ -158,7 +168,12 @@ export default function AboutPage() {
       </Section>
 
       {/* Leadership */}
-      <Section spacing="normal" ariaLabelledby="leadership-heading">
+      <Section
+        tone="base"
+        texture="glow"
+        spacing="normal"
+        ariaLabelledby="leadership-heading"
+      >
         <SectionHeading
           id="leadership-heading"
           eyebrow="Leadership"
@@ -194,6 +209,7 @@ export default function AboutPage() {
       </Section>
 
       <CtaBand
+        surface="gradient"
         eyebrow="Work with us"
         title="Whichever side brought you here"
         description="Whether you are considering a career change or evaluating a delivery partner, the first conversation costs nothing and comes with a straight answer."

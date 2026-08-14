@@ -159,7 +159,12 @@ export default async function ArticlePage({ params }: Params) {
 
       {/* Related */}
       {related.length ? (
-        <Section tone="surface" spacing="normal" ariaLabelledby="related-reading">
+        <Section
+          tone="cool"
+          texture="grid"
+          spacing="normal"
+          ariaLabelledby="related-reading"
+        >
           <SectionHeading
             id="related-reading"
             eyebrow="Keep reading"
@@ -188,6 +193,7 @@ export default async function ArticlePage({ params }: Params) {
       ) : null}
 
       <CtaBand
+        surface="gradient"
         eyebrow="Next step"
         title={
           post.audience === 'individuals'

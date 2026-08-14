@@ -6,7 +6,7 @@ import { PageHero } from '@/components/sections/PageHero'
 import { BreadcrumbSchema } from '@/components/seo/JsonLd'
 import { Badge } from '@/components/ui/Card'
 import { Icon } from '@/components/ui/Icon'
-import { Section, SectionHeading } from '@/components/ui/Section'
+import { SECTION_CYCLE, Section, SectionHeading } from '@/components/ui/Section'
 import { serviceCategories, servicesByCategory } from '@/content/services'
 
 export const metadata: Metadata = {
@@ -32,7 +32,7 @@ export default function ServicesPage() {
       />
 
       {/* Category jump list */}
-      <Section spacing="tight" tone="surface">
+      <Section spacing="tight" tone="base" texture="glow">
         <nav aria-label="Service categories">
           <ul className="grid gap-4 md:grid-cols-3">
             {serviceCategories.map((category) => (
@@ -75,11 +75,17 @@ export default function ServicesPage() {
       </Section>
 
       {/* Full listings */}
-      {serviceCategories.map((category, categoryIndex) => (
+      {/* Four-step tone cycle rather than a two-step alternation: white to
+          surface is only a 6% luminance move, which stops registering after
+          the second repeat. */}
+      {serviceCategories.map((category, categoryIndex) => {
+        const step = SECTION_CYCLE[categoryIndex % SECTION_CYCLE.length]
+        return (
         <Section
           key={category.id}
           id={category.id}
-          tone={categoryIndex % 2 === 0 ? 'base' : 'surface'}
+          tone={step.tone}
+          texture={step.texture}
           spacing="normal"
           ariaLabelledby={`${category.id}-heading`}
         >
@@ -157,9 +163,10 @@ export default function ServicesPage() {
             ))}
           </ul>
         </Section>
-      ))}
+        )
+      })}
 
-      <DualCtaBand />
+      <DualCtaBand surface="gradient" />
       <BreadcrumbSchema items={crumbs} />
     </>
   )

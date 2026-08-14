@@ -31,7 +31,7 @@ export default function ContactPage() {
         crumbs={crumbs}
       />
 
-      <Section spacing="normal">
+      <Section tone="base" texture="glow" spacing="normal">
         {/* min-w-0 on both columns: grid items default to min-width:auto, so
             without it the longest unbreakable content sets the track width. */}
         <div className="grid gap-14 lg:grid-cols-[1.25fr_0.75fr] lg:gap-16">
@@ -113,7 +113,12 @@ export default function ContactPage() {
       </Section>
 
       {/* FAQs — split by audience */}
-      <Section tone="surface" spacing="normal" ariaLabelledby="contact-faq-heading">
+      <Section
+        tone="cool"
+        texture="grid"
+        spacing="normal"
+        ariaLabelledby="contact-faq-heading"
+      >
         <SectionHeading
           id="contact-faq-heading"
           eyebrow="Before you write"

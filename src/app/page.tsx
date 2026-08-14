@@ -52,7 +52,12 @@ export default function HomePage() {
           this up were carrying the "For individuals / For enterprises" badges,
           so the audience signal moves to the card rail plus the legend below
           the heading — see LinkCard's `rail` prop. */}
-      <Section tone="surface" spacing="normal" ariaLabelledby="services-heading">
+      <Section
+        tone="base"
+        texture="glow"
+        spacing="normal"
+        ariaLabelledby="services-heading"
+      >
         <SectionHeading
           data-reveal="up"
           id="services-heading"
@@ -115,30 +120,36 @@ export default function HomePage() {
       {/* ---------------------------------------------------------------- */}
       {/* Why the duality works                                             */}
       {/* ---------------------------------------------------------------- */}
-      <Section spacing="normal" ariaLabelledby="why-heading">
+      {/* The one dark band between the hero and the closing CTA. It sits here
+          because this is the page's actual argument — and because a run of
+          light sections needs a change of weight, not just of tint, to stop
+          reading as one continuous field. Every child is recoloured for the
+          dark ground; there is no automatic inversion. */}
+      <Section tone="deep" spacing="normal" ariaLabelledby="why-heading">
         <div className="grid gap-14 lg:grid-cols-[0.9fr_1.1fr]">
           <div data-reveal="left">
             <SectionHeading
+              tone="dark"
               id="why-heading"
               eyebrow="Why both"
               title="The two halves hold each other honest"
               description="This is not a training company that added consulting, or a consultancy with a side business. Each side depends on the other to stay credible."
             />
 
-            <div className="mt-8 rounded-[var(--radius-card)] border border-line bg-surface p-6">
-              <p className="text-[0.9375rem] leading-relaxed text-ink-soft">
+            <div className="mt-8 rounded-[var(--radius-card)] border border-white/12 bg-white/[0.05] p-6">
+              <p className="text-[0.9375rem] leading-relaxed text-white/80">
                 Our instructors deliver client work, so the curriculum cannot
                 drift toward what is easy to teach. Our delivery teams recruit
                 from the training pipeline, so the training cannot lower its
                 standard without us feeling it directly.
               </p>
-              <p className="mt-4 text-[0.9375rem] leading-relaxed text-ink-soft">
+              <p className="mt-4 text-[0.9375rem] leading-relaxed text-white/80">
                 It started as a solution to our own hiring problem in 2016. It
                 turned out to be the most useful constraint in the business.
               </p>
               <Link
                 href="/about"
-                className="mt-5 inline-flex items-center gap-1.5 rounded-md text-sm font-semibold text-accent transition-colors hover:text-accent-700"
+                className="mt-5 inline-flex items-center gap-1.5 rounded-md text-sm font-semibold text-bright transition-colors hover:text-white"
               >
                 Read the full story
                 <Icon name="arrow-right" className="size-4" />
@@ -150,17 +161,17 @@ export default function HomePage() {
             {differentiators.map((item) => (
               <li
                 key={item.title}
-                className="rounded-[var(--radius-card)] border border-line bg-base p-6 shadow-[var(--shadow-subtle)]"
+                className="rounded-[var(--radius-card)] border border-white/12 bg-white/[0.05] p-6"
                 data-reveal="right"
               >
                 <span
-                  className="inline-flex size-10 items-center justify-center rounded-lg bg-accent-50 text-accent ring-1 ring-inset ring-accent-100"
+                  className="inline-flex size-10 items-center justify-center rounded-lg bg-white/10 text-bright ring-1 ring-inset ring-white/20"
                   aria-hidden="true"
                 >
                   <Icon name={item.icon} className="size-5" />
                 </span>
-                <h3 className="mt-4 font-semibold text-ink">{item.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted">
+                <h3 className="mt-4 font-semibold text-white">{item.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-white/70">
                   {item.description}
                 </p>
               </li>
@@ -172,7 +183,12 @@ export default function HomePage() {
       {/* ---------------------------------------------------------------- */}
       {/* Industries                                                        */}
       {/* ---------------------------------------------------------------- */}
-      <Section tone="surface" spacing="normal" ariaLabelledby="industries-heading">
+      <Section
+        tone="cool"
+        texture="grid"
+        spacing="normal"
+        ariaLabelledby="industries-heading"
+      >
         <div
           className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between"
           data-reveal="up"
@@ -223,7 +239,7 @@ export default function HomePage() {
       {/* ---------------------------------------------------------------- */}
       {/* Testimonials                                                      */}
       {/* ---------------------------------------------------------------- */}
-      <Section spacing="normal" ariaLabelledby="testimonials-heading">
+      <Section tone="wash" spacing="normal" ariaLabelledby="testimonials-heading">
         {/* The headline carries the argument now, so the standing description
             has gone — it was restating what the quotes already say. */}
         <SectionHeading
@@ -240,7 +256,12 @@ export default function HomePage() {
       {/* ---------------------------------------------------------------- */}
       {/* Insights                                                          */}
       {/* ---------------------------------------------------------------- */}
-      <Section tone="surface" spacing="normal" ariaLabelledby="insights-heading">
+      <Section
+        tone="base"
+        texture="glow"
+        spacing="normal"
+        ariaLabelledby="insights-heading"
+      >
         <div
           className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between"
           data-reveal="up"
@@ -286,7 +307,12 @@ export default function HomePage() {
       {/* ---------------------------------------------------------------- */}
       {/* FAQ                                                               */}
       {/* ---------------------------------------------------------------- */}
-      <Section spacing="normal" ariaLabelledby="faq-heading">
+      <Section
+        tone="surface"
+        texture="grid"
+        spacing="normal"
+        ariaLabelledby="faq-heading"
+      >
         <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr]">
           {/* The old description — "Longer answers live on the service and
               contact pages" — was a footnote rather than a subheading, so it
@@ -317,6 +343,7 @@ export default function HomePage() {
 
       <CtaBand
         reveal
+        surface="gradient"
         eyebrow="Not sure which side you need"
         title="Start with the question, not the service"
         description="Most useful conversations begin with a problem rather than a product. Tell us what you are trying to do and we will point you to the right half of the business — including when that is neither."

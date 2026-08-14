@@ -6,7 +6,7 @@ import { PageHero } from '@/components/sections/PageHero'
 import { BreadcrumbSchema } from '@/components/seo/JsonLd'
 import { Badge } from '@/components/ui/Card'
 import { Icon } from '@/components/ui/Icon'
-import { Section, SectionHeading } from '@/components/ui/Section'
+import { SECTION_CYCLE, Section, SectionHeading } from '@/components/ui/Section'
 import { industries } from '@/content/industries'
 import { getService } from '@/content/services'
 
@@ -33,7 +33,7 @@ export default function IndustriesPage() {
       />
 
       {/* Jump list */}
-      <Section spacing="tight" tone="surface">
+      <Section spacing="tight" tone="base" texture="glow">
         <nav aria-label="Industries">
           <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {industries.map((industry) => (
@@ -57,11 +57,17 @@ export default function IndustriesPage() {
       </Section>
 
       {/* Detail sections */}
-      {industries.map((industry, index) => (
+      {/* Eight near-identical sector blocks in a row: a two-step alternation
+          stops registering after the second repeat, so this runs the shared
+          four-step cycle instead. */}
+      {industries.map((industry, index) => {
+        const step = SECTION_CYCLE[index % SECTION_CYCLE.length]
+        return (
         <Section
           key={industry.slug}
           id={industry.slug}
-          tone={index % 2 === 0 ? 'base' : 'surface'}
+          tone={step.tone}
+          texture={step.texture}
           spacing="normal"
           ariaLabelledby={`${industry.slug}-heading`}
         >
@@ -192,9 +198,11 @@ export default function IndustriesPage() {
             </div>
           </div>
         </Section>
-      ))}
+        )
+      })}
 
       <CtaBand
+        surface="gradient"
         eyebrow="Your sector"
         title="Not listed, or listed but different"
         description="Sector experience matters, but it is not a substitute for understanding your specific situation. Tell us what you are dealing with and we will tell you honestly whether we are the right people."

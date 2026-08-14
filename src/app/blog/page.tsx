@@ -29,7 +29,7 @@ export default function BlogPage() {
         crumbs={crumbs}
       />
 
-      <Section spacing="normal">
+      <Section tone="base" texture="glow" spacing="normal">
         <div className="flex flex-col gap-6 border-b border-line pb-8 sm:flex-row sm:items-center sm:justify-between">
           <CategoryNav categories={categories} active="All" />
           <p className="text-sm text-muted">
@@ -43,6 +43,7 @@ export default function BlogPage() {
       </Section>
 
       <CtaBand
+        surface="gradient"
         eyebrow="Talk to us"
         title="Questions these articles did not answer"
         description="If something here is relevant to a decision you are making, we are happy to talk it through — whether or not it turns into work."

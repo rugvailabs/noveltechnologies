@@ -38,7 +38,7 @@ export default function CareersPage() {
         crumbs={crumbs}
       />
 
-      <Section spacing="normal">
+      <Section tone="base" texture="glow" spacing="normal">
         <Tabs
           paramKey="tab"
           items={[
@@ -59,6 +59,7 @@ export default function CareersPage() {
       </Section>
 
       <CtaBand
+        surface="gradient"
         eyebrow="Questions first"
         title="Not sure which of these applies to you"
         description="If you are considering a career change, start with an admissions conversation. If you are an experienced engineer looking at our own openings, apply directly — we read every application."
