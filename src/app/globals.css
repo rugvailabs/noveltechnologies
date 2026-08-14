@@ -1,0 +1,763 @@
+@import 'tailwindcss';
+
+/* ==========================================================================
+   Novel Technologies — design tokens
+   --------------------------------------------------------------------------
+   Brand palette supplied by the client. Contrast notes (WCAG 2.1, vs #FFFFFF):
+
+     ink        #0A1526   17.1:1   AAA — all body and heading text
+     muted      #4A5568    7.5:1   AAA — secondary text, captions
+     accent     #0868C4    5.5:1   AA  — links, text-level accents, icons
+     bright     #00A0E0    2.9:1   ✗   — DECORATIVE ONLY
+
+   `bright` fails both the 4.5:1 body-text floor and the 3:1 large-text floor
+   on white. It is reserved for gradient stops, rules, glyph fills on dark
+   surfaces, and non-informational ornament. It must never carry text or be
+   the sole indicator of an interactive element on a light background.
+   ========================================================================== */
+
+@theme {
+  /* --- Core brand ------------------------------------------------------- */
+  --color-base: #ffffff;
+  --color-surface: #f5f8fc;
+  --color-ink: #0a1526;
+  --color-muted: #4a5568;
+  --color-accent: #0868c4;
+  --color-bright: #00a0e0;
+  --color-deep: #0a1a3c;
+
+  /* --- Derived scale ---------------------------------------------------- */
+  /* Tints of accent, for washes and hover states that stay in family. */
+  --color-accent-50: #eff7fe;
+  --color-accent-100: #dbecfd;
+  --color-accent-200: #bedefb;
+  --color-accent-600: #0868c4;
+  --color-accent-700: #06529c;
+  --color-accent-800: #084377;
+
+  /* Neutrals tuned to the navy hue rather than pure grey, so borders and
+     dividers read as part of the palette instead of a separate system. */
+  --color-line: #e3eaf3;
+  --color-line-strong: #c9d6e6;
+  --color-ink-soft: #1e2e45;
+  --color-deep-soft: #14264d;
+
+  /* Feedback — hue-shifted to sit alongside the brand blues. */
+  --color-success: #0f7b5f;
+  --color-warning: #9a6400;
+  --color-danger: #b3261e;
+
+  /* --- Typography ------------------------------------------------------- */
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system,
+    'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: var(--font-mono-brand), ui-monospace, 'SF Mono', 'Cascadia Mono',
+    Menlo, Consolas, monospace;
+
+  /* Fluid display sizes. Clamped so the 20-page set holds hierarchy from
+     360px through 1920px without per-breakpoint overrides. */
+  --text-display: clamp(2.5rem, 1.6rem + 3.6vw, 4.5rem);
+  --text-display--line-height: 1.04;
+  --text-display--letter-spacing: -0.03em;
+
+  --text-h1: clamp(2.125rem, 1.5rem + 2.5vw, 3.5rem);
+  --text-h1--line-height: 1.08;
+  --text-h1--letter-spacing: -0.025em;
+
+  --text-h2: clamp(1.75rem, 1.35rem + 1.6vw, 2.5rem);
+  --text-h2--line-height: 1.15;
+  --text-h2--letter-spacing: -0.02em;
+
+  --text-h3: clamp(1.3rem, 1.15rem + 0.6vw, 1.625rem);
+  --text-h3--line-height: 1.25;
+  --text-h3--letter-spacing: -0.015em;
+
+  --text-lead: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+  --text-lead--line-height: 1.6;
+
+  /* --- Spatial ---------------------------------------------------------- */
+  --radius-card: 0.75rem;
+  --radius-pill: 999px;
+
+  --shadow-subtle: 0 1px 2px rgba(10, 21, 38, 0.04),
+    0 1px 3px rgba(10, 21, 38, 0.06);
+  --shadow-card: 0 1px 2px rgba(10, 21, 38, 0.04),
+    0 8px 24px -12px rgba(10, 21, 38, 0.14);
+  --shadow-lift: 0 2px 4px rgba(10, 21, 38, 0.04),
+    0 18px 40px -16px rgba(10, 21, 38, 0.22);
+
+  --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
+  /* Slight overshoot — used for the hero cards' hover lift so they settle
+     rather than stop dead. Kept mild; this is not a bouncy interface. */
+  --ease-spring: cubic-bezier(0.34, 1.4, 0.5, 1);
+}
+
+/* ==========================================================================
+   Base
+   ========================================================================== */
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    border-color: var(--color-line);
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+    /* Sticky header is 4rem; offset in-page anchors so headings clear it. */
+    scroll-padding-top: 5.5rem;
+  }
+
+  body {
+    background-color: var(--color-base);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-feature-settings: 'cv11', 'ss01';
+    font-variant-ligatures: contextual;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  /* A single visible focus treatment for every interactive element. Uses
+     accent (5.5:1) plus an offset ring so it survives on both base and
+     surface backgrounds. */
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+
+  /* Only suppress the default ring where we replace it deliberately. */
+  :focus:not(:focus-visible) {
+    outline: none;
+  }
+
+  ::selection {
+    background-color: var(--color-accent-100);
+    color: var(--color-deep);
+  }
+
+  /* Respect the OS-level motion preference: transitions collapse to
+     near-instant rather than disappearing, so state changes stay legible. */
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* ==========================================================================
+   Component-level primitives
+   ========================================================================== */
+
+@layer components {
+  /* The full brand gradient: #0A1A3C → #0868C4 → #00A0E0.
+     DECORATIVE SURFACES ONLY — rules, washes, the logo mark, dark-section
+     accents. White text must not sit on this: the bright stop is 2.96:1
+     against white, below the 4.5:1 body-text floor. Use .brand-gradient-cta
+     for anything carrying a label. */
+  .brand-gradient {
+    background-image: linear-gradient(
+      100deg,
+      var(--color-deep) 0%,
+      var(--color-accent) 58%,
+      var(--color-bright) 100%
+    );
+  }
+
+  /* Interactive surfaces carrying white text. Terminates at `accent`, whose
+     worst case against white is 5.5:1, so the label passes AA at every point
+     of the sweep regardless of button width. Ending the ramp at a fixed
+     colour also makes every button render identically — a percentage stop is
+     resolved against each element's own box, so a three-stop gradient makes a
+     narrow button and a wide one look like different components. */
+  .brand-gradient-cta {
+    background-image: linear-gradient(
+      100deg,
+      var(--color-deep) 0%,
+      var(--color-accent) 100%
+    );
+  }
+
+  /* Display text only (≥30px semibold). Ends at #0098D6 rather than the
+     brand's #00A0E0: 3.25:1 against white, clearing the 3:1 large-text
+     threshold that #00A0E0 misses at 2.96:1. */
+  .brand-gradient-text {
+    background-image: linear-gradient(
+      100deg,
+      var(--color-deep) 0%,
+      var(--color-accent) 70%,
+      #0098d6 100%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* Hairline rule carrying the gradient — a recurring section marker. */
+  .brand-rule {
+    height: 3px;
+    width: 3.5rem;
+    border-radius: 999px;
+    background-image: linear-gradient(
+      90deg,
+      var(--color-accent) 0%,
+      var(--color-bright) 100%
+    );
+  }
+
+  /* Faint engineering grid used behind hero and CTA bands. Decorative only,
+     always paired with aria-hidden. */
+  .grid-field {
+    background-image: linear-gradient(
+        to right,
+        rgba(8, 104, 196, 0.07) 1px,
+        transparent 1px
+      ),
+      linear-gradient(to bottom, rgba(8, 104, 196, 0.07) 1px, transparent 1px);
+    background-size: 64px 64px;
+  }
+
+  .grid-field-dark {
+    background-image: linear-gradient(
+        to right,
+        rgba(255, 255, 255, 0.06) 1px,
+        transparent 1px
+      ),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+    background-size: 64px 64px;
+  }
+
+  /* Long-form article typography. Scoped rather than global so marketing
+     pages keep tighter control of their own rhythm. */
+  .prose-article {
+    color: var(--color-muted);
+    font-size: 1.0625rem;
+    line-height: 1.75;
+  }
+
+  .prose-article > * + * {
+    margin-top: 1.5rem;
+  }
+
+  .prose-article h2 {
+    color: var(--color-ink);
+    font-size: var(--text-h2);
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    font-weight: 600;
+    margin-top: 3rem;
+    scroll-margin-top: 6rem;
+  }
+
+  .prose-article h3 {
+    color: var(--color-ink);
+    font-size: var(--text-h3);
+    line-height: 1.3;
+    font-weight: 600;
+    margin-top: 2.25rem;
+    scroll-margin-top: 6rem;
+  }
+
+  .prose-article strong {
+    color: var(--color-ink);
+    font-weight: 600;
+  }
+
+  .prose-article a {
+    color: var(--color-accent);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-thickness: 1px;
+  }
+
+  .prose-article a:hover {
+    color: var(--color-accent-700);
+  }
+
+  .prose-article ul,
+  .prose-article ol {
+    padding-left: 1.5rem;
+  }
+
+  .prose-article ul {
+    list-style-type: disc;
+  }
+
+  .prose-article ol {
+    list-style-type: decimal;
+  }
+
+  .prose-article li + li {
+    margin-top: 0.625rem;
+  }
+
+  .prose-article li::marker {
+    color: var(--color-accent);
+  }
+
+  .prose-article blockquote {
+    border-left: 3px solid var(--color-accent);
+    padding-left: 1.25rem;
+    font-size: 1.125rem;
+    line-height: 1.6;
+    color: var(--color-ink-soft);
+  }
+
+  .prose-article code {
+    font-family: var(--font-mono);
+    font-size: 0.9em;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-line);
+    border-radius: 4px;
+    padding: 0.1em 0.35em;
+    color: var(--color-ink);
+  }
+}
+
+/* ==========================================================================
+   Utilities
+   ========================================================================== */
+
+@layer utilities {
+  /* Entrance animation for above-the-fold content. Deliberately small in
+     amplitude — this is an enterprise site, not a showcase. */
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  .animate-rise {
+    animation: rise 0.6s var(--ease-out-quint) both;
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+/* ==========================================================================
+   Home hero
+   --------------------------------------------------------------------------
+   Scoped to the home hero and prefixed `hero-`. Kept here rather than in a
+   CSS module to match the existing convention — .brand-gradient, .grid-field
+   and .prose-article all live in this file.
+
+   The background does not react to the pointer. Depth comes from the 3D
+   lattice canvas (heroScene.ts), which runs its own camera. The former
+   pointer-parallax custom properties and cursor-tracking glow are gone.
+   ========================================================================== */
+
+@layer components {
+  .hero-stack {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    opacity: 0;
+    animation: hero-bg-in 1.4s var(--ease-out-quint) forwards;
+  }
+
+  @keyframes hero-bg-in {
+    to {
+      opacity: 1;
+    }
+  }
+
+  /* --- 3D node lattice --------------------------------------------------- */
+  /* Masked toward the open right-hand column so the field reads where there
+     is room for it and never competes with the headline for contrast. */
+  .hero-canvas {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    -webkit-mask-image: radial-gradient(
+      92% 78% at 88% 30%,
+      #000 0%,
+      rgba(0, 0, 0, 0.72) 38%,
+      rgba(0, 0, 0, 0.22) 62%,
+      transparent 80%
+    );
+    mask-image: radial-gradient(
+      92% 78% at 88% 30%,
+      #000 0%,
+      rgba(0, 0, 0, 0.72) 38%,
+      rgba(0, 0, 0, 0.22) 62%,
+      transparent 80%
+    );
+  }
+
+  /* Text spans the full width below lg, so weight the field to the top
+     rather than to one side. */
+  @media (max-width: 1023px) {
+    .hero-canvas {
+      -webkit-mask-image: radial-gradient(
+        120% 70% at 60% 8%,
+        #000 0%,
+        rgba(0, 0, 0, 0.5) 45%,
+        transparent 78%
+      );
+      mask-image: radial-gradient(
+        120% 70% at 60% 8%,
+        #000 0%,
+        rgba(0, 0, 0, 0.5) 45%,
+        transparent 78%
+      );
+    }
+  }
+
+  /* --- Layer 2: primary blue bloom -------------------------------------- */
+  .hero-bloom-a {
+    position: absolute;
+    top: -10rem;
+    right: -8rem;
+    width: 38rem;
+    height: 38rem;
+    border-radius: 50%;
+    background: radial-gradient(
+      circle,
+      #00a0e0 0%,
+      #0868c4 45%,
+      transparent 70%
+    );
+    filter: blur(64px);
+    opacity: 0.13;
+    animation: hero-breathe-a 14s ease-in-out infinite;
+    will-change: opacity;
+  }
+
+  @keyframes hero-breathe-a {
+    0%,
+    100% {
+      opacity: 0.11;
+    }
+    50% {
+      opacity: 0.17;
+    }
+  }
+
+  /* --- Layer 3: cool secondary bloom ------------------------------------ */
+  .hero-bloom-b {
+    position: absolute;
+    bottom: -14rem;
+    left: -10rem;
+    width: 34rem;
+    height: 34rem;
+    border-radius: 50%;
+    background: radial-gradient(
+      circle,
+      #dbecfd 0%,
+      #eff7fe 40%,
+      transparent 72%
+    );
+    filter: blur(56px);
+    opacity: 0.85;
+    animation: hero-breathe-b 18s ease-in-out infinite;
+    will-change: transform;
+  }
+
+  @keyframes hero-breathe-b {
+    0%,
+    100% {
+      transform: scale(1);
+    }
+    50% {
+      transform: scale(1.07);
+    }
+  }
+
+  /* --- Entrance choreography -------------------------------------------- */
+  /* One primitive; the delay carries the sequence. */
+  .hero-reveal {
+    opacity: 0;
+    transform: translateY(14px);
+    animation: hero-reveal 0.85s var(--ease-out-quint) forwards;
+    animation-delay: var(--d, 0s);
+  }
+
+  @keyframes hero-reveal {
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  /* Headline groups rise from behind a mask rather than fading in place. */
+  .hero-line {
+    display: block;
+    overflow: hidden;
+    padding-bottom: 0.08em;
+  }
+
+  .hero-line > span {
+    display: block;
+    transform: translateY(105%);
+    animation: hero-line-up 1s var(--ease-out-quint) forwards;
+    animation-delay: var(--d, 0s);
+  }
+
+  @keyframes hero-line-up {
+    to {
+      transform: none;
+    }
+  }
+
+  /* --- Animated gradient text ------------------------------------------- */
+  /* Distinct from .brand-gradient-text, which stays static for use elsewhere.
+     Stops run deep to accent to light to accent to deep across 220%, so no
+     slice of the sweep is ever entirely at the light end. The lightest stop
+     is #0098D6 (3.25:1 on white), clearing the 3:1 large-text floor that the
+     brand #00A0E0 (2.96:1) misses. */
+  .hero-grad-text {
+    position: relative;
+    display: inline-block;
+    background-image: linear-gradient(
+      100deg,
+      #0a1a3c 0%,
+      #0868c4 22%,
+      #0098d6 38%,
+      #0868c4 56%,
+      #0a1a3c 78%,
+      #0868c4 100%
+    );
+    background-size: 220% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: hero-grad-flow 11s ease-in-out infinite;
+  }
+
+  @keyframes hero-grad-flow {
+    0%,
+    100% {
+      background-position: 0% 50%;
+    }
+    50% {
+      background-position: 100% 50%;
+    }
+  }
+
+  /* Occasional light sweep. Duplicates the text via data-text so the
+     highlight clips to the same glyphs. */
+  .hero-grad-text::after {
+    content: attr(data-text);
+    position: absolute;
+    inset: 0;
+    background-image: linear-gradient(
+      100deg,
+      transparent 42%,
+      rgba(255, 255, 255, 0.9) 50%,
+      transparent 58%
+    );
+    background-size: 220% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    pointer-events: none;
+    animation: hero-text-sweep 9s ease-in-out infinite;
+  }
+
+  @keyframes hero-text-sweep {
+    0%,
+    62% {
+      background-position: 150% 50%;
+    }
+    88%,
+    100% {
+      background-position: -50% 50%;
+    }
+  }
+
+  /* --- Badge dot --------------------------------------------------------- */
+  .hero-dot {
+    animation: hero-pulse 2.8s ease-in-out infinite;
+  }
+
+  @keyframes hero-pulse {
+    0%,
+    100% {
+      box-shadow: 0 0 0 0 rgba(8, 104, 196, 0.5);
+    }
+    70% {
+      box-shadow: 0 0 0 6px rgba(8, 104, 196, 0);
+    }
+  }
+
+  /* --- Cards ------------------------------------------------------------- */
+  .hero-card {
+    transition:
+      transform 0.45s var(--ease-spring),
+      border-color 0.3s ease,
+      box-shadow 0.45s var(--ease-out-quint);
+    will-change: transform;
+  }
+
+  .hero-card:hover,
+  .hero-card:focus-within {
+    transform: translateY(-4px) scale(1.012);
+  }
+
+  /* Cursor-tracked sheen, positioned by --mx / --my written on the card. */
+  .hero-card-sheen {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: radial-gradient(
+      18rem circle at var(--mx, 50%) var(--my, 0%),
+      rgba(8, 104, 196, 0.06),
+      transparent 65%
+    );
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    pointer-events: none;
+  }
+
+  .hero-card:hover .hero-card-sheen {
+    opacity: 1;
+  }
+
+  .hero-card-list li {
+    transition: transform 0.4s var(--ease-out-quint);
+  }
+
+  .hero-card:hover .hero-card-list li {
+    transform: translateX(3px);
+  }
+
+  .hero-card:hover .hero-card-list li:nth-child(2) {
+    transition-delay: 0.04s;
+  }
+
+  .hero-card:hover .hero-card-list li:nth-child(3) {
+    transition-delay: 0.08s;
+  }
+
+  /* --- Light sweep on gradient CTAs -------------------------------------- */
+  .cta-sweep::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: -60%;
+    width: 40%;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 255, 255, 0.28),
+      transparent
+    );
+    transform: skewX(-18deg);
+    pointer-events: none;
+  }
+
+  .cta-sweep:hover::before {
+    animation: cta-sweep 0.75s var(--ease-out-quint);
+  }
+
+  @keyframes cta-sweep {
+    to {
+      left: 130%;
+    }
+  }
+
+  /* --- Responsive damping ------------------------------------------------ */
+  /* The blooms are sized in rem, so on a narrow viewport they cover a much
+     larger share of the hero and the wash reads heavy. Scale them down and
+     lighten the shimmer so the effect stays proportional to the canvas. */
+  @media (max-width: 1023px) {
+    .hero-bloom-a {
+      top: -7rem;
+      right: -6rem;
+      width: 24rem;
+      height: 24rem;
+    }
+    .hero-bloom-b {
+      bottom: -9rem;
+      left: -7rem;
+      width: 22rem;
+      height: 22rem;
+      opacity: 0.6;
+    }
+  }
+
+  @media (max-width: 639px) {
+    .hero-bloom-a {
+      width: 19rem;
+      height: 19rem;
+      opacity: 0.1;
+    }
+    .hero-bloom-b {
+      opacity: 0.45;
+    }
+  }
+
+  /* --- Reduced motion ---------------------------------------------------- */
+  /* The global rule near the top of this file already collapses every
+     transition and animation to ~0ms. These declarations additionally settle
+     the hero into its final composition, so nothing is left mid-reveal or
+     translated off its own baseline. */
+  @media (prefers-reduced-motion: reduce) {
+    /* The lattice draws one static frame and never animates; see
+       heroScene.ts. Dimming it keeps that still frame subordinate. */
+    .hero-canvas {
+      opacity: 0.5;
+    }
+
+    .hero-stack {
+      opacity: 1;
+    }
+
+    .hero-reveal {
+      opacity: 1;
+      transform: none;
+    }
+
+    .hero-line > span {
+      transform: none;
+    }
+
+    .hero-grad-text {
+      background-position: 0 50%;
+    }
+
+    .hero-grad-text::after {
+      content: none;
+    }
+
+    .hero-card:hover,
+    .hero-card:focus-within {
+      transform: none;
+    }
+
+    .hero-card:hover .hero-card-list li {
+      transform: none;
+    }
+  }
+}

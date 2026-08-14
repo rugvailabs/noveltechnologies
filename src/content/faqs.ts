@@ -1,0 +1,88 @@
+import type { FaqItem } from '@/components/ui/Accordion'
+
+/** Contact-page FAQ. Split by audience so each visitor reads a short list. */
+
+export const individualFaqs: FaqItem[] = [
+  {
+    question: 'How do I know which programme is right for me?',
+    answer:
+      'Book an admissions call. We will review your background, ask what you want to be doing in two years, and recommend a track — or tell you plainly that the timing is wrong and what to do first. That conversation is free and carries no obligation.',
+  },
+  {
+    question: 'Do you offer payment plans?',
+    answer:
+      'Yes. Tuition can be paid in interest-free instalments across the programme duration. We publish the full cost before you enrol and we do not use income-share agreements, because we would rather you owned the decision outright.',
+  },
+  {
+    question: 'What if I am already working full-time?',
+    answer:
+      'Most participants are. Sessions run evenings and weekends, and the expected commitment is 12 to 15 hours a week including assignment work. It is demanding, and it is the normal case rather than the exception.',
+  },
+  {
+    question: 'Is placement support really unlimited?',
+    answer:
+      'Support continues until you accept an offer, with no end date. There is no cutoff after which you stop hearing from your placement lead. What we do not do is guarantee a job, because nobody can honestly guarantee a hiring outcome.',
+  },
+  {
+    question: 'Can I speak to someone who completed the programme?',
+    answer:
+      'Yes, and we encourage it. Ask on your admissions call and we will connect you with alumni from your track — including, if you ask, someone whose placement took longer than average.',
+  },
+]
+
+export const enterpriseFaqs: FaqItem[] = [
+  {
+    question: 'How quickly can you start?',
+    answer:
+      'Advisory engagements typically start within two to three weeks. Staffing shortlists take five to eight business days. Delivery teams depend on size and skill mix — usually three to five weeks for a standard pod.',
+  },
+  {
+    question: 'What is the smallest engagement you take?',
+    answer:
+      'A two-week architecture review or assessment. We would rather do a small piece of well-scoped work that proves useful than take on something large before either side knows whether the fit is right.',
+  },
+  {
+    question: 'Do you work with our existing vendors and internal teams?',
+    answer:
+      'Routinely, and it is usually the better arrangement. Blended teams are our default for delivery work, and we frequently operate alongside an incumbent partner. We will tell you if we think a vendor arrangement is not serving you, but we will not manufacture a reason to replace someone.',
+  },
+  {
+    question: 'How do you price engagements?',
+    answer:
+      'Fixed price where scope is genuinely well understood, time and materials where the work involves real discovery. We will tell you which one your project is, and we do not fixed-price discovery work — that only produces padded estimates or a change-order argument later.',
+  },
+  {
+    question: 'Do you sign NDAs and work under our contracts?',
+    answer:
+      'Yes to both. We can work under your master services agreement or provide ours. We carry professional liability and cyber coverage, and can supply certificates and security documentation during procurement.',
+  },
+  {
+    question: 'What happens to the code and documentation at the end?',
+    answer:
+      'It is yours, without qualification — source, documentation, infrastructure definitions and IP. We retain no licences or reuse rights over work you paid for, and this is written into every contract we sign.',
+  },
+]
+
+/** Shown on the home page — the questions both audiences ask first. */
+export const homeFaqs: FaqItem[] = [
+  {
+    question: 'Are you a training company or a consulting firm?',
+    answer:
+      'Both, deliberately. We started as a consultancy in 2014 and built training in 2016 to solve our own hiring problem. The two remain connected: our instructors deliver client work, which keeps the curriculum current, and our delivery teams have a talent pipeline because the training exists.',
+  },
+  {
+    question: 'Do you place your own graduates into your client engagements?',
+    answer:
+      'Sometimes, and we always disclose it. When we present an alumnus to a client, the submission says so. Passing our own graduates off as independently sourced candidates would compromise the screening process that is the actual product.',
+  },
+  {
+    question: 'Where are you located and where do you work?',
+    answer:
+      'Headquartered in Dallas, Texas, delivering across the United States. Training is live online, so participants join from anywhere in the country. Enterprise engagements are hybrid or remote depending on what the work requires.',
+  },
+  {
+    question: 'How do I get started?',
+    answer:
+      'Individuals should book an admissions call. Organisations should start with a scoping conversation — ninety minutes, no charge, and you leave with a written problem statement whether or not you engage us. Both start from the contact page.',
+  },
+]
