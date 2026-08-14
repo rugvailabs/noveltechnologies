@@ -43,12 +43,9 @@ export default function HomePage() {
       {/* Hero is deliberately excluded from the reveal system — it keeps its
           own on-load choreography. Everything below reveals on scroll.
 
-          KNOWN INCONSISTENCY, accepted deliberately: the hero still presents
-          training and enterprise solutions as equal parallel offers, while
-          everything below it now leads with IT consulting and applied AI and
-          treats training as the secondary offering that supplies the delivery
-          bench. Do not "fix" this by rewriting the hero — it is out of scope
-          until its copy is revisited as a task of its own. */}
+          The hero now carries the same hierarchy as the rest of the page:
+          consulting and applied AI lead, training is the secondary offering.
+          The temporary mismatch noted here previously has been resolved. */}
       <HomeHero />
       <RevealOnScroll />
 

@@ -28,14 +28,25 @@ import { Container } from '@/components/ui/Section'
  * styles are retained for when audited figures exist.
  */
 
-/** Order is meaningful: it is the order crawlers and no-JS readers see. */
+/**
+ * Order is meaningful: it is the order crawlers and no-JS readers see, and it
+ * follows the business hierarchy in content/services.ts — consulting and
+ * applied AI first, training last.
+ *
+ * Six of the eight services, not all of them: the rotation timing in
+ * globals.css hardcodes six nth-child delays across a 15s loop. Adding a
+ * seventh means retiming that animation.
+ *
+ * IT Consulting was previously absent from this list entirely, which could
+ * not stand once it became the lead offering.
+ */
 const services = [
-  'IT Training & Placement',
-  'AI & Generative AI Training',
+  'IT Consulting',
+  'Data, AI & Analytics',
+  'Enterprise Software Development',
   'Cloud & Infrastructure',
   'Digital Transformation',
-  'Enterprise Software Development',
-  'Data, AI & Analytics',
+  'IT Training & Placement',
 ]
 
 export function HomeHero() {
@@ -52,14 +63,23 @@ export function HomeHero() {
         <div className="mx-auto max-w-4xl">
           <p className="inline-flex items-center gap-2 rounded-[var(--radius-pill)] border border-white/20 bg-white/10 px-3.5 py-1.5 text-xs font-medium text-white/90 backdrop-blur-sm">
             <span className="hero-dot size-1.5 rounded-full bg-bright" aria-hidden="true" />
-            Training and consulting since 2014
+            IT consulting and AI since 2014
           </p>
 
           {/* Static. Weight contrast rather than size contrast: Inter is a
               variable face, so the first sentence sits at 300 and the second
-              at 650 without either changing size. */}
+              at 650 without either changing size.
+
+              The headline names capabilities then the outcome. It used to read
+              "Build Your Tech Career. / Transform Your Business.", which put a
+              training promise first and made the company read as a training
+              institute before a visitor reached anything else. Training is
+              still present above the fold — last in the rotating line, and as
+              the secondary call to action — but it no longer leads. */}
           <h1 className="hero-title mt-7">
-            <span className="hero-title-quiet ">Build Your Tech Career.</span>
+            <span className="hero-title-quiet ">
+              Consulting, Cloud and Applied AI.
+            </span>
             <span className="hero-title-loud">Transform Your Business.</span>
           </h1>
 
@@ -85,30 +105,32 @@ export function HomeHero() {
             className="hero-reveal mx-auto mt-5  leading-relaxed text-white/75"
             style={{ '--d': '0.66s' } as React.CSSProperties}
           >
-            Novel Technologies trains professionals to the standard our own
-            delivery teams hire to, and helps enterprises modernise with
-            consulting, cloud, software and AI. The same engineers do both.
+            Novel Technologies is an IT consulting and applied-AI partner for
+            organisations modernising what they run on — and we train the
+            engineers who deliver it.
           </p>
 
           <div
             className="hero-reveal mt-9 flex flex-wrap items-center justify-center gap-3"
             style={{ '--d': '0.86s' } as React.CSSProperties}
           >
+            {/* Enterprise enquiry is the primary action. Training keeps a
+                place above the fold, but as the secondary. */}
             <ButtonLink
-              href="/services/it-training-placement"
+              href="/contact"
               variant="inverse"
               size="lg"
               icon="arrow-right"
             >
-              Explore training
+              Talk to our team
             </ButtonLink>
             <ButtonLink
-              href="/services"
+              href="/services/it-training-placement"
               size="lg"
               variant="ghost"
               className="border border-white/30 bg-transparent text-white hover:bg-white/10 hover:text-white"
             >
-              Explore services
+              Explore training
             </ButtonLink>
           </div>
         </div>
