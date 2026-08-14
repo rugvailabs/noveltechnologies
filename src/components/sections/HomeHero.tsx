@@ -1,8 +1,6 @@
-import { CountUp } from '@/components/sections/hero/CountUp'
 import { HeroVideo } from '@/components/sections/hero/HeroVideo'
 import { ButtonLink } from '@/components/ui/Button'
 import { Container } from '@/components/ui/Section'
-import { stats } from '@/lib/site'
 
 /**
  * Home hero.
@@ -21,8 +19,13 @@ import { stats } from '@/lib/site'
  * See the rotating-service-line block in globals.css for how that avoids both
  * layout shift and a JavaScript dependency.
  *
- * Entrance choreography: rotator 0.45s · summary 0.66s · actions 0.86s
- * · stats 1.04s.
+ * Entrance choreography: rotator 0.45s · summary 0.66s · actions 0.86s.
+ *
+ * The hero ended on a four-figure statistics row until those figures could be
+ * sourced. It was removed rather than replaced: the numbers were doing a
+ * proof job, and the alternatives on offer all restated the duality the H1,
+ * the summary and the two CTAs already carry. CountUp and its `.countup`
+ * styles are retained for when audited figures exist.
  */
 
 /** Order is meaningful: it is the order crawlers and no-JS readers see. */
@@ -108,33 +111,6 @@ export function HomeHero() {
               Explore services
             </ButtonLink>
           </div>
-
-          <dl
-            className="hero-reveal mx-auto mt-14 grid max-w-3xl grid-cols-2 gap-x-6 gap-y-8 border-t border-white/15 pt-9 text-left lg:grid-cols-4"
-            style={{ '--d': '1.04s' } as React.CSSProperties}
-          >
-            {stats.map((stat, index) => (
-              // Source order stays dt → dd so assistive technology pairs them
-              // correctly; flex-col-reverse puts the value above the label
-              // visually. The label is rendered once — it used to appear both
-              // as an sr-only dt and as a visible span, so screen readers
-              // announced every figure's label twice.
-              <div key={stat.label} className="flex flex-col-reverse gap-2.5">
-                <dt className="text-sm leading-snug text-white/65">
-                  {stat.label}
-                </dt>
-                <dd>
-                  {/* Counting begins as the row finishes revealing (1.04s),
-                      staggered by 90ms so the four do not tick in lockstep. */}
-                  <CountUp
-                    value={stat.value}
-                    delay={1040 + index * 90}
-                    className="block text-[1.75rem] font-semibold leading-none tracking-tight tabular-nums text-white sm:text-[2rem]"
-                  />
-                </dd>
-              </div>
-            ))}
-          </dl>
         </div>
       </Container>
     </section>
