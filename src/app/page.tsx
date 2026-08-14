@@ -4,14 +4,13 @@ import Link from 'next/link'
 import { CtaBand, DualCtaBand } from '@/components/sections/CtaBand'
 import { HomeHero } from '@/components/sections/HomeHero'
 import { RevealOnScroll } from '@/components/sections/RevealOnScroll'
-import { TestimonialGrid } from '@/components/sections/Testimonials'
 import { FaqSchema } from '@/components/seo/JsonLd'
 import { Accordion } from '@/components/ui/Accordion'
 import { ButtonLink } from '@/components/ui/Button'
 import { LinkCard } from '@/components/ui/Card'
 import { Icon } from '@/components/ui/Icon'
 import { Section, SectionHeading } from '@/components/ui/Section'
-import { differentiators, testimonials } from '@/content/company'
+import { differentiators } from '@/content/company'
 import { homeFaqs } from '@/content/faqs'
 import { industries } from '@/content/industries'
 import { posts } from '@/content/blog'
@@ -26,14 +25,6 @@ export const metadata: Metadata = {
 }
 
 export default function HomePage() {
-  // Client-side quotes only. The three enterprise ones already carry the
-  // sharpest material — including the migration we told a client to cancel —
-  // and the section reads harder without the individual-side quotes diluting
-  // it. Individual voices still appear on the training service pages.
-  const enterpriseTestimonials = testimonials.filter(
-    (t) => t.audience === 'enterprises',
-  )
-
   const featured = posts.filter((p) => p.featured).slice(0, 2)
   const latest = posts.filter((p) => !p.featured).slice(0, 1)
   const highlighted = [...featured, ...latest]
@@ -241,22 +232,12 @@ export default function HomePage() {
         </ul>
       </Section>
 
-      {/* ---------------------------------------------------------------- */}
-      {/* Testimonials                                                      */}
-      {/* ---------------------------------------------------------------- */}
-      <Section tone="wash" spacing="normal" ariaLabelledby="testimonials-heading">
-        {/* The headline carries the argument now, so the standing description
-            has gone — it was restating what the quotes already say. */}
-        <SectionHeading
-          data-reveal="up"
-          id="testimonials-heading"
-          eyebrow="In their words"
-          title="Including the time we talked a client out of a project"
-        />
-        <div className="mt-12">
-          <TestimonialGrid items={enterpriseTestimonials} reveal />
-        </div>
-      </Section>
+      {/* The testimonials section that sat here has been removed. The quotes
+          were written for the build and attributed to invented people at
+          invented companies — there was no engagement feedback behind them,
+          so labelling them "composite" would have been its own untruth.
+          TestimonialGrid is still in the codebase, ready for real,
+          attributed, permissioned quotes. */}
 
       {/* ---------------------------------------------------------------- */}
       {/* Insights                                                          */}

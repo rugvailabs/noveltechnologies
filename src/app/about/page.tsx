@@ -3,18 +3,9 @@ import type { Metadata } from 'next'
 import { CtaBand } from '@/components/sections/CtaBand'
 import { PageHero } from '@/components/sections/PageHero'
 import { BreadcrumbSchema } from '@/components/seo/JsonLd'
-import { StatCard } from '@/components/ui/Card'
 import { Icon } from '@/components/ui/Icon'
 import { Section, SectionHeading } from '@/components/ui/Section'
-import {
-  leadership,
-  mission,
-  story,
-  timeline,
-  values,
-} from '@/content/company'
-import { stats } from '@/lib/site'
-import { initials } from '@/lib/utils'
+import { mission, story, timeline, values } from '@/content/company'
 
 export const metadata: Metadata = {
   title: 'About',
@@ -63,16 +54,10 @@ export default function AboutPage() {
           </div>
         </div>
 
-        <dl className="mt-16 grid grid-cols-2 gap-x-6 gap-y-8 border-t border-line pt-12 lg:grid-cols-4">
-          {stats.map((stat) => (
-            <div key={stat.label}>
-              <dt className="sr-only">{stat.label}</dt>
-              <dd>
-                <StatCard value={stat.value} label={stat.label} />
-              </dd>
-            </div>
-          ))}
-        </dl>
+        {/* The statistics block that sat here has been removed. Its figures
+            were unsourced placeholders, and there is no honest way to present
+            an unverifiable number as proof. Reinstate it — with StatCard —
+            once audited figures exist. */}
       </Section>
 
       {/* Mission */}
@@ -167,46 +152,12 @@ export default function AboutPage() {
         </ol>
       </Section>
 
-      {/* Leadership */}
-      <Section
-        tone="base"
-        texture="glow"
-        spacing="normal"
-        ariaLabelledby="leadership-heading"
-      >
-        <SectionHeading
-          id="leadership-heading"
-          eyebrow="Leadership"
-          title="The people accountable for the standard"
-          description="Everyone here still does the work — architecture reviews, cohort teaching, candidate screening. Titles do not exempt anyone from practice."
-        />
-
-        <ul className="mt-12 grid gap-5 sm:grid-cols-2">
-          {leadership.map((leader) => (
-            <li
-              key={leader.name}
-              className="flex gap-5 rounded-[var(--radius-card)] border border-line bg-base p-6 shadow-[var(--shadow-subtle)]"
-            >
-              <span
-                className="flex size-14 shrink-0 items-center justify-center rounded-full bg-accent-50 text-lg font-semibold text-accent-700 ring-1 ring-inset ring-accent-100"
-                aria-hidden="true"
-              >
-                {initials(leader.name)}
-              </span>
-              <div className="min-w-0">
-                <h3 className="font-semibold text-ink">{leader.name}</h3>
-                <p className="text-sm font-medium text-accent">{leader.role}</p>
-                <p className="mt-3 text-sm leading-relaxed text-muted">
-                  {leader.bio}
-                </p>
-                <p className="mt-3 font-mono text-xs uppercase tracking-[0.1em] text-muted">
-                  {leader.focus}
-                </p>
-              </div>
-            </li>
-          ))}
-        </ul>
-      </Section>
+      {/* The leadership section that sat here has been removed. It presented
+          four invented people with detailed biographies — the kind of claim a
+          visitor cannot verify and a competitor can trivially disprove. There
+          is no honest caveat for a leadership page, so it stays out until the
+          real team is ready to be named. The `leadership` shape and the
+          markup are recoverable from git history. */}
 
       <CtaBand
         surface="gradient"

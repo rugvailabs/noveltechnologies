@@ -239,7 +239,7 @@ const serviceDefinitions: Service[] = [
       {
         question: 'Is placement guaranteed?',
         answer:
-          'No, and be careful of anyone who guarantees it — hiring outcomes depend on the market, your work authorisation and your own interview performance. What we commit to in writing is that placement support continues with no end date until you accept an offer. Our published placement rate is 87% within six months of completing the placement track.',
+          'No, and be careful of anyone who guarantees it — hiring outcomes depend on the market, your work authorisation and your own interview performance. What we commit to in writing is that placement support continues with no end date until you accept an offer. Ask on your admissions call for current placement outcomes; we will give you the figures we can actually stand behind rather than a headline rate.',
       },
       {
         question: 'What does it cost?',
@@ -858,7 +858,7 @@ const serviceDefinitions: Service[] = [
       { label: 'Platforms', value: 'AWS, Azure, GCP' },
       { label: 'Approach', value: 'Wave-based migration' },
       { label: 'Everything', value: 'Infrastructure as code' },
-      { label: 'Typical saving', value: '20–35% run-rate' },
+      { label: 'Cost modelling', value: 'Before and after, per workload' },
     ],
     offerings: [
       {

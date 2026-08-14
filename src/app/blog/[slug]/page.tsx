@@ -214,7 +214,6 @@ export default async function ArticlePage({ params }: Params) {
         description={post.description}
         slug={post.slug}
         published={post.published}
-        author={post.author}
       />
       <BreadcrumbSchema items={crumbs} />
     </>

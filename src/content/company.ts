@@ -124,7 +124,7 @@ export const timeline: TimelineEntry[] = [
     year: 'Today',
     title: 'Two practices, one standard',
     description:
-      '3,400+ people trained and placed, 140+ enterprise engagements delivered, and instructors who are still shipping client software.',
+      'Consulting and applied AI as the primary business, delivered by engineers who also teach the cohorts that supply our bench.',
   },
 ]
 

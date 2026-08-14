@@ -98,13 +98,11 @@ export function ArticleSchema({
   description,
   slug,
   published,
-  author,
 }: {
   title: string
   description: string
   slug: string
   published: string
-  author: string
 }) {
   return (
     <JsonLd
@@ -116,7 +114,12 @@ export function ArticleSchema({
         url: `${site.url}/blog/${slug}`,
         datePublished: published,
         dateModified: published,
-        author: { '@type': 'Person', name: author },
+        // Authorship is credited to the organisation, not a Person. Emitting
+        // `Person` for a name we cannot stand behind publishes a
+        // machine-readable claim that a specific individual wrote this. When
+        // real named authors exist, take the name as a prop again and switch
+        // this back to Person.
+        author: { '@id': `${site.url}/#organization` },
         publisher: { '@id': `${site.url}/#organization` },
         mainEntityOfPage: `${site.url}/blog/${slug}`,
       }}

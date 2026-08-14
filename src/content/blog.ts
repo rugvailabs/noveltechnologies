@@ -1,4 +1,4 @@
-/**
+﻿/**
  * Blog content.
  *
  * Article bodies are modelled as typed blocks rather than MDX. For three
@@ -43,11 +43,11 @@ export const posts: Post[] = [
     slug: 'first-technical-role-without-a-cs-degree',
     title: 'Landing your first technical role without a CS degree',
     description:
-      'What actually moves the needle when you are changing careers into technology — and which widely-repeated advice quietly wastes your time.',
+      'What actually moves the needle when you are changing careers into technology â€” and which widely-repeated advice quietly wastes your time.',
     category: 'Career',
     audience: 'individuals',
-    author: 'Priya Raghunathan',
-    authorRole: 'Director of Training',
+    author: 'Novel Technologies',
+    authorRole: 'Training practice',
     published: '2026-06-24',
     words: 1680,
     featured: true,
@@ -56,7 +56,7 @@ export const posts: Post[] = [
     body: [
       {
         type: 'p',
-        text: 'Roughly half of every cohort we teach comes from outside computing — accounting, nursing, logistics, teaching, the military. Having watched several hundred of those transitions either succeed or stall, the difference between advice that works and advice that merely circulates has become unusually clear.',
+        text: 'Roughly half of every cohort we teach comes from outside computing â€” accounting, nursing, logistics, teaching, the military. Having watched several hundred of those transitions either succeed or stall, the difference between advice that works and advice that merely circulates has become unusually clear.',
       },
       {
         type: 'p',
@@ -83,7 +83,7 @@ export const posts: Post[] = [
         type: 'ul',
         items: [
           'A README that explains why you chose an approach, and what you rejected',
-          'Tests that cover the cases you thought were risky — and a note on why those',
+          'Tests that cover the cases you thought were risky â€” and a note on why those',
           'Commit history showing the work progressing, not one commit called "initial commit"',
           'Error handling for the failure you actually hit while building it',
           'An honest limitations section describing what it does not do',
@@ -91,7 +91,7 @@ export const posts: Post[] = [
       },
       {
         type: 'p',
-        text: 'The most effective portfolio project we see repeatedly is something built for a real person with a real problem — often from the applicant’s previous industry. A scheduling tool for the clinic you used to work at. A reconciliation script for the finance team you left. It is domain knowledge nobody else applying has, and it demonstrates you can work from an ambiguous requirement rather than a specification.',
+        text: 'The most effective portfolio project we see repeatedly is something built for a real person with a real problem â€” often from the applicantâ€™s previous industry. A scheduling tool for the clinic you used to work at. A reconciliation script for the finance team you left. It is domain knowledge nobody else applying has, and it demonstrates you can work from an ambiguous requirement rather than a specification.',
       },
       {
         type: 'callout',
@@ -109,11 +109,11 @@ export const posts: Post[] = [
       },
       {
         type: 'p',
-        text: 'What actually filters applications at that stage is not years. It is whether the résumé provides evidence for anything it claims.',
+        text: 'What actually filters applications at that stage is not years. It is whether the rÃ©sumÃ© provides evidence for anything it claims.',
       },
       {
         type: 'p',
-        text: 'Compare these two lines from real résumés we have helped rewrite:',
+        text: 'Compare these two lines from real rÃ©sumÃ©s we have helped rewrite:',
       },
       {
         type: 'quote',
@@ -125,7 +125,7 @@ export const posts: Post[] = [
       },
       {
         type: 'p',
-        text: 'The second is not a more impressive project. It is the same class of work, described in a way that can be verified and asked about. The first is unfalsifiable, which makes it worthless as a signal — and experienced reviewers read it as noise.',
+        text: 'The second is not a more impressive project. It is the same class of work, described in a way that can be verified and asked about. The first is unfalsifiable, which makes it worthless as a signal â€” and experienced reviewers read it as noise.',
       },
       {
         type: 'h2',
@@ -156,10 +156,10 @@ export const posts: Post[] = [
       {
         type: 'ul',
         items: [
-          'SQL — used in nearly every technical role and rarely taught properly',
-          'Version control beyond commit and push — branching, rebasing, resolving conflicts, reading history',
+          'SQL â€” used in nearly every technical role and rarely taught properly',
+          'Version control beyond commit and push â€” branching, rebasing, resolving conflicts, reading history',
           'Testing as a design activity, not a compliance step performed afterwards',
-          'Reading unfamiliar code — the actual daily activity of professional engineering',
+          'Reading unfamiliar code â€” the actual daily activity of professional engineering',
           'Debugging methodically rather than by changing things until symptoms move',
         ],
       },
@@ -179,9 +179,9 @@ export const posts: Post[] = [
       {
         type: 'ol',
         items: [
-          'Talking through your own projects under questioning — by far the most common failure, and entirely preventable',
+          'Talking through your own projects under questioning â€” by far the most common failure, and entirely preventable',
           'Explaining a technical decision to someone non-technical, which most roles require weekly',
-          'Basic system design at a realistic level — how would you structure this, where would it break',
+          'Basic system design at a realistic level â€” how would you structure this, where would it break',
           'Debugging live in front of someone without freezing',
           'Algorithm questions, which matter mainly at large technology companies',
         ],
@@ -206,7 +206,7 @@ export const posts: Post[] = [
       },
       {
         type: 'p',
-        text: 'That number varies with the market, your location, your work authorisation and how much time you can genuinely commit each week. But planning for nine months and finishing in six is a considerably better position than the reverse — and the people who plan for twelve weeks are the ones most likely to stop at month four.',
+        text: 'That number varies with the market, your location, your work authorisation and how much time you can genuinely commit each week. But planning for nine months and finishing in six is a considerably better position than the reverse â€” and the people who plan for twelve weeks are the ones most likely to stop at month four.',
       },
       {
         type: 'h2',
@@ -232,11 +232,11 @@ export const posts: Post[] = [
     slug: 'evaluating-ai-projects-before-they-start',
     title: 'How to evaluate an AI project before you fund it',
     description:
-      'Six questions that separate AI initiatives which reach production from the pilots that quietly stall — asked before the budget is committed.',
+      'Six questions that separate AI initiatives which reach production from the pilots that quietly stall â€” asked before the budget is committed.',
     category: 'AI & Data',
     audience: 'enterprises',
-    author: 'David Ferreira',
-    authorRole: 'Chief Technology Officer',
+    author: 'Novel Technologies',
+    authorRole: 'Engineering practice',
     published: '2026-07-15',
     words: 1740,
     featured: true,
@@ -249,7 +249,7 @@ export const posts: Post[] = [
       },
       {
         type: 'p',
-        text: 'Having reviewed a good number of these — some our own — the causes are almost always identifiable before any code is written. These are the six questions we ask in assessment, and the answers we have learned to be sceptical of.',
+        text: 'Having reviewed a good number of these â€” some our own â€” the causes are almost always identifiable before any code is written. These are the six questions we ask in assessment, and the answers we have learned to be sceptical of.',
       },
       {
         type: 'h2',
@@ -262,7 +262,7 @@ export const posts: Post[] = [
       },
       {
         type: 'p',
-        text: 'The strongest signal is a named person who currently makes the decision manually. That person can tell you what information they use, what makes a case difficult, and — critically — what a wrong answer costs. That last point determines almost everything about the design.',
+        text: 'The strongest signal is a named person who currently makes the decision manually. That person can tell you what information they use, what makes a case difficult, and â€” critically â€” what a wrong answer costs. That last point determines almost everything about the design.',
       },
       {
         type: 'p',
@@ -286,7 +286,7 @@ export const posts: Post[] = [
         items: [
           'Does the data contain the outcome you want to predict, historically and labelled?',
           'Is it available at prediction time, or only after the fact? This distinction kills more models than any other.',
-          'How consistently has it been captured — did the definition or the form change three years ago?',
+          'How consistently has it been captured â€” did the definition or the form change three years ago?',
           'What proportion of the critical fields are null, defaulted, or entered as free text?',
           'Can you legally use it for this purpose, given how it was collected?',
         ],
@@ -311,7 +311,7 @@ export const posts: Post[] = [
       },
       {
         type: 'p',
-        text: 'A recommendation engine that suggests a suboptimal product has a low error cost — the user ignores it. A system that denies a benefits claim has a high error cost with regulatory and human consequences. These require fundamentally different designs, not the same design with different accuracy thresholds.',
+        text: 'A recommendation engine that suggests a suboptimal product has a low error cost â€” the user ignores it. A system that denies a benefits claim has a high error cost with regulatory and human consequences. These require fundamentally different designs, not the same design with different accuracy thresholds.',
       },
       {
         type: 'p',
@@ -337,11 +337,11 @@ export const posts: Post[] = [
       {
         type: 'ol',
         items: [
-          'A query or report — the answer already exists in the data',
-          'Deterministic rules — the logic is known and stable',
-          'Classical ML — structured prediction on tabular data, which is where gradient boosting still dominates',
-          'Retrieval over language models — unstructured text where the answer exists in documents',
-          'Generative systems with tool use — genuinely open-ended tasks',
+          'A query or report â€” the answer already exists in the data',
+          'Deterministic rules â€” the logic is known and stable',
+          'Classical ML â€” structured prediction on tabular data, which is where gradient boosting still dominates',
+          'Retrieval over language models â€” unstructured text where the answer exists in documents',
+          'Generative systems with tool use â€” genuinely open-ended tasks',
         ],
       },
       {
@@ -363,7 +363,7 @@ export const posts: Post[] = [
       },
       {
         type: 'p',
-        text: 'Without this, quality assessment reduces to someone trying a few examples and forming an impression. That approach cannot detect a change that improves nine cases and breaks one — which is exactly the change that reaches production and causes an incident.',
+        text: 'Without this, quality assessment reduces to someone trying a few examples and forming an impression. That approach cannot detect a change that improves nine cases and breaks one â€” which is exactly the change that reaches production and causes an incident.',
       },
       {
         type: 'quote',
@@ -413,8 +413,8 @@ export const posts: Post[] = [
       'An honest assessment of what cloud certifications do and do not do for your career, and how to choose between them.',
     category: 'Cloud',
     audience: 'individuals',
-    author: 'Alan Whitfield',
-    authorRole: 'Director of Workforce Solutions',
+    author: 'Novel Technologies',
+    authorRole: 'Workforce practice',
     published: '2026-05-08',
     words: 1520,
     excerpt:
@@ -439,7 +439,7 @@ export const posts: Post[] = [
       },
       {
         type: 'p',
-        text: 'Second, they force breadth. Left alone, most engineers learn the fifteen percent of a platform their current work touches. Certification study forces exposure to services you would not otherwise encounter, and knowing that something exists is often the entire value — you cannot choose a tool you have never heard of.',
+        text: 'Second, they force breadth. Left alone, most engineers learn the fifteen percent of a platform their current work touches. Certification study forces exposure to services you would not otherwise encounter, and knowing that something exists is often the entire value â€” you cannot choose a tool you have never heard of.',
       },
       {
         type: 'p',
@@ -470,7 +470,7 @@ export const posts: Post[] = [
       },
       {
         type: 'p',
-        text: 'Choose the provider your target employers actually use, not the one with the largest market share nationally. Regional markets vary considerably — some metros are heavily Azure because of enterprise Microsoft relationships, others lean AWS. Fifteen job postings in your actual area will tell you more than any national statistic.',
+        text: 'Choose the provider your target employers actually use, not the one with the largest market share nationally. Regional markets vary considerably â€” some metros are heavily Azure because of enterprise Microsoft relationships, others lean AWS. Fifteen job postings in your actual area will tell you more than any national statistic.',
       },
       {
         type: 'h3',
@@ -479,7 +479,7 @@ export const posts: Post[] = [
       },
       {
         type: 'p',
-        text: 'Go directly to the associate-level architect or developer certification for your chosen provider. The foundational tier — Cloud Practitioner, AZ-900 and equivalents — is genuinely useful for non-technical roles in sales, project management or procurement, but for an engineering role it carries little weight and the associate exam is reachable with a few additional weeks of study.',
+        text: 'Go directly to the associate-level architect or developer certification for your chosen provider. The foundational tier â€” Cloud Practitioner, AZ-900 and equivalents â€” is genuinely useful for non-technical roles in sales, project management or procurement, but for an engineering role it carries little weight and the associate exam is reachable with a few additional weeks of study.',
       },
       {
         type: 'h3',
@@ -492,7 +492,7 @@ export const posts: Post[] = [
       },
       {
         type: 'p',
-        text: 'Kubernetes certifications deserve particular mention. The CKA and CKAD are performance-based — you are given a live cluster and a set of tasks with a time limit. You cannot pass by recognising answers, and reviewers know that. They carry more weight per hour of study than most multiple-choice exams.',
+        text: 'Kubernetes certifications deserve particular mention. The CKA and CKAD are performance-based â€” you are given a live cluster and a set of tasks with a time limit. You cannot pass by recognising answers, and reviewers know that. They carry more weight per hour of study than most multiple-choice exams.',
       },
       {
         type: 'h3',
@@ -502,7 +502,7 @@ export const posts: Post[] = [
       {
         type: 'ul',
         items: [
-          'A second foundational certification on a different provider — repeats effort without adding depth',
+          'A second foundational certification on a different provider â€” repeats effort without adding depth',
           'More than two certifications from the same provider at the same level',
           'Certifications in platforms you have no route to using in the next year',
           'Vendor certifications for products with narrow regional adoption, unless a specific employer requires it',
@@ -519,11 +519,11 @@ export const posts: Post[] = [
       },
       {
         type: 'p',
-        text: 'What works better: build something small in each major service area as you study it. Not a production system — an hour of hands-on work that makes the concept concrete. Deploy a container, configure a load balancer, set up a VPC with private subnets, break the permissions and fix them.',
+        text: 'What works better: build something small in each major service area as you study it. Not a production system â€” an hour of hands-on work that makes the concept concrete. Deploy a container, configure a load balancer, set up a VPC with private subnets, break the permissions and fix them.',
       },
       {
         type: 'p',
-        text: 'This roughly doubles study time and produces the thing certifications otherwise lack: something to talk about in an interview. "I passed the architect exam" is weak. "I passed it, and while studying I built a three-tier deployment where I got the NAT gateway configuration wrong twice — here is what I learned about private subnet routing" is a genuine conversation.',
+        text: 'This roughly doubles study time and produces the thing certifications otherwise lack: something to talk about in an interview. "I passed the architect exam" is weak. "I passed it, and while studying I built a three-tier deployment where I got the NAT gateway configuration wrong twice â€” here is what I learned about private subnet routing" is a genuine conversation.',
       },
       {
         type: 'h2',
@@ -532,7 +532,7 @@ export const posts: Post[] = [
       },
       {
         type: 'p',
-        text: 'Most cloud certifications expire in two to three years. Whether to renew depends entirely on whether it is doing work for you. If you are in contract roles where client requirements list it, renew — it directly affects which requirements you can be submitted for. If you are permanently employed and your recent project history speaks for itself, an expired certification matters very little.',
+        text: 'Most cloud certifications expire in two to three years. Whether to renew depends entirely on whether it is doing work for you. If you are in contract roles where client requirements list it, renew â€” it directly affects which requirements you can be submitted for. If you are permanently employed and your recent project history speaks for itself, an expired certification matters very little.',
       },
       {
         type: 'p',
@@ -545,7 +545,7 @@ export const posts: Post[] = [
       },
       {
         type: 'p',
-        text: 'Get one associate-level certification in the provider your target market uses. Build things while studying for it. Add a professional or specialty certification once you have real experience to attach to it. Then stop, and spend the time on project work instead — because past the second certification, that is where the return is.',
+        text: 'Get one associate-level certification in the provider your target market uses. Build things while studying for it. Add a professional or specialty certification once you have real experience to attach to it. Then stop, and spend the time on project work instead â€” because past the second certification, that is where the return is.',
       },
     ],
     related: ['evaluating-ai-projects-before-they-start', 'first-technical-role-without-a-cs-degree'],
@@ -561,7 +561,7 @@ export function postsByCategory(category: string): Post[] {
   return posts.filter((p) => p.category === category)
 }
 
-/** "AI & Data" → "ai-data". Used for the static category routes. */
+/** "AI & Data" â†’ "ai-data". Used for the static category routes. */
 export function categorySlug(category: string): string {
   return category
     .toLowerCase()

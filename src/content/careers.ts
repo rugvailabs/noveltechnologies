@@ -232,22 +232,26 @@ export const benefits: Benefit[] = [
       'Engagement teams are two to five people. You will be in the client conversation, not receiving instructions from someone who was.',
     icon: 'users',
   },
+  // Deliberately qualitative. These are terms a candidate would rely on when
+  // deciding, so nothing here states a figure until the real plan documents
+  // are confirmed. Specifics belong in the offer conversation, not on a
+  // marketing page.
   {
     title: 'Learning budget that gets used',
     description:
-      '$3,500 a year and five days of time. The time is the part most companies leave out, and the reason most budgets go unspent.',
+      'An annual budget and dedicated days to spend it. The time is the part most companies leave out, and the reason most budgets go unspent.',
     icon: 'briefcase',
   },
   {
     title: 'Health, dental and vision',
     description:
-      'Fully covered for employees, 75% for dependants. HSA option with company contribution.',
+      'Employer-contributed cover for employees and dependants, with an HSA option. Exact contributions are confirmed in the offer.',
     icon: 'health',
   },
   {
     title: 'Retirement matching',
     description:
-      '4% match, vested immediately. No cliff, because a vesting cliff is a retention mechanism rather than a benefit.',
+      'Employer match with immediate vesting. No cliff, because a vesting cliff is a retention mechanism rather than a benefit.',
     icon: 'shield-check',
   },
   {
