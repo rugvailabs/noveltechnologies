@@ -61,13 +61,45 @@ export function RevealOnScroll() {
         })
     })
 
+    // `will-change: opacity, transform` is set in CSS while an element is
+    // hidden, which is the only time it helps. Left in place it keeps every
+    // revealed element on its own compositor layer for the life of the page —
+    // 40 of them on the home page. Drop the hint once the element has landed.
+    const timers = new Set<number>()
+    const release = (el: HTMLElement) => {
+      el.style.willChange = 'auto'
+    }
+    const releaseAfterTransition = (el: HTMLElement) => {
+      const onEnd = (event: TransitionEvent) => {
+        // Opacity is the longer of the two transitions, so it lands last.
+        if (event.target !== el || event.propertyName !== 'opacity') return
+        el.removeEventListener('transitionend', onEnd)
+        release(el)
+      }
+      el.addEventListener('transitionend', onEnd)
+      // transitionend never fires in a throttled or backgrounded tab. Clear
+      // the hint anyway once the transition could not still be running.
+      const timer = window.setTimeout(() => {
+        el.removeEventListener('transitionend', onEnd)
+        release(el)
+        timers.delete(timer)
+      }, 2600)
+      timers.add(timer)
+    }
+
+    const reveal = (el: HTMLElement, animated: boolean) => {
+      el.classList.add('is-revealed')
+      // Reveal once and stay revealed — no re-hiding on scroll up.
+      observer.unobserve(el)
+      if (animated) releaseAfterTransition(el)
+      else release(el)
+    }
+
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
           if (!entry.isIntersecting) continue
-          entry.target.classList.add('is-revealed')
-          // Reveal once and stay revealed — no re-hiding on scroll up.
-          observer.unobserve(entry.target)
+          reveal(entry.target as HTMLElement, true)
         }
       },
       { threshold: THRESHOLD },
@@ -81,10 +113,9 @@ export function RevealOnScroll() {
     // restored scroll position) may never produce an intersection event.
     requestAnimationFrame(() => {
       targets.forEach((el) => {
-        if (el.getBoundingClientRect().bottom < 0) {
-          el.classList.add('is-revealed')
-          observer.unobserve(el)
-        }
+        // Already above the viewport, so the transition is never seen — no
+        // reason to hold a compositor layer for it.
+        if (el.getBoundingClientRect().bottom < 0) reveal(el, false)
       })
     })
 
@@ -99,15 +130,13 @@ export function RevealOnScroll() {
       if (document.querySelector('[data-reveal].is-revealed')) return
       targets.forEach((el) => {
         const rect = el.getBoundingClientRect()
-        if (rect.top < window.innerHeight && rect.bottom > 0) {
-          el.classList.add('is-revealed')
-          observer.unobserve(el)
-        }
+        if (rect.top < window.innerHeight && rect.bottom > 0) reveal(el, true)
       })
     }, 1200)
 
     return () => {
       window.clearTimeout(fallback)
+      timers.forEach((timer) => window.clearTimeout(timer))
       observer.disconnect()
     }
   }, [])

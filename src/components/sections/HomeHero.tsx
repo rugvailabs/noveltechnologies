@@ -82,9 +82,9 @@ export function HomeHero() {
             className="hero-reveal mx-auto mt-5  leading-relaxed text-white/75"
             style={{ '--d': '0.66s' } as React.CSSProperties}
           >
-            Novel Technologies trains and places professionals into real tech
-            roles, and helps enterprises modernise with consulting, cloud,
-            software and AI — one technology partner, two clear paths forward.
+            Novel Technologies trains professionals to the standard our own
+            delivery teams hire to, and helps enterprises modernise with
+            consulting, cloud, software and AI. The same engineers do both.
           </p>
 
           <div
@@ -114,8 +114,15 @@ export function HomeHero() {
             style={{ '--d': '1.04s' } as React.CSSProperties}
           >
             {stats.map((stat, index) => (
-              <div key={stat.label}>
-                <dt className="sr-only">{stat.label}</dt>
+              // Source order stays dt → dd so assistive technology pairs them
+              // correctly; flex-col-reverse puts the value above the label
+              // visually. The label is rendered once — it used to appear both
+              // as an sr-only dt and as a visible span, so screen readers
+              // announced every figure's label twice.
+              <div key={stat.label} className="flex flex-col-reverse gap-2.5">
+                <dt className="text-sm leading-snug text-white/65">
+                  {stat.label}
+                </dt>
                 <dd>
                   {/* Counting begins as the row finishes revealing (1.04s),
                       staggered by 90ms so the four do not tick in lockstep. */}
@@ -124,9 +131,6 @@ export function HomeHero() {
                     delay={1040 + index * 90}
                     className="block text-[1.75rem] font-semibold leading-none tracking-tight tabular-nums text-white sm:text-[2rem]"
                   />
-                  <span className="mt-2.5 block text-sm leading-snug text-white/65">
-                    {stat.label}
-                  </span>
                 </dd>
               </div>
             ))}

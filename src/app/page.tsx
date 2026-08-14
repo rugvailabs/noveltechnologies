@@ -245,11 +245,12 @@ export default function HomePage() {
           className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between"
           data-reveal="up"
         >
+          {/* No description: it said "written by the engineers and leads who
+              run these engagements", which is the heading restated. */}
           <SectionHeading
             id="insights-heading"
             eyebrow="Insights"
             title="Writing from the people doing the work"
-            description="Practical pieces on careers, AI delivery and cloud — written by the engineers and leads who run these engagements."
           />
           <ButtonLink
             href="/blog"
@@ -287,12 +288,14 @@ export default function HomePage() {
       {/* ---------------------------------------------------------------- */}
       <Section spacing="normal" ariaLabelledby="faq-heading">
         <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr]">
+          {/* The old description — "Longer answers live on the service and
+              contact pages" — was a footnote rather than a subheading, so it
+              has moved down to sit with the other footnote. */}
           <SectionHeading
             data-reveal="left"
             id="faq-heading"
             eyebrow="Common questions"
             title="The things people ask first"
-            description="Longer answers live on the service and contact pages."
           />
           <div data-reveal="right">
             <Accordion items={homeFaqs} name="home-faq" />
@@ -303,8 +306,8 @@ export default function HomePage() {
                 className="font-semibold text-accent underline-offset-4 hover:underline"
               >
                 Ask us directly
-              </Link>
-              .
+              </Link>{' '}
+              — or find longer answers on the service and contact pages.
             </p>
           </div>
         </div>

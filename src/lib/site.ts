@@ -22,6 +22,9 @@ export const site = {
     trainingEmail: 'admissions@noveltechnologies.com',
     enterpriseEmail: 'solutions@noveltechnologies.com',
     careersEmail: 'careers@noveltechnologies.com',
+    // Not merely invented — 555-01XX is the reserved fictional-number range,
+    // so this is recognisable as fake to anyone who checks. Highest-priority
+    // replacement of the placeholders in this file.
     phone: '+1 (972) 555-0180',
     phoneHref: '+19725550180',
     hours: 'Monday–Friday, 8:00 AM – 6:00 PM CT',
@@ -46,12 +49,19 @@ export const site = {
 /**
  * Proof points shown on the home page and reused in About. Figures are
  * illustrative placeholders — swap for audited numbers before launch.
+ *
+ * The years figure is derived from `founded` rather than written out: it was
+ * hardcoded as '11 yrs' and had been wrong since January. Note that these
+ * pages are statically prerendered, so this resolves at BUILD time — it stays
+ * correct as long as the site is rebuilt at least once a year.
  */
+const yearsOperating = new Date().getFullYear() - site.founded
+
 export const stats = [
   { value: '3,400+', label: 'Professionals trained and placed' },
   { value: '87%', label: 'Placement rate within 6 months' },
   { value: '140+', label: 'Enterprise engagements delivered' },
-  { value: '11 yrs', label: 'Operating since 2014' },
+  { value: `${yearsOperating} yrs`, label: `Operating since ${site.founded}` },
 ] as const
 
 export type NavLink = {
