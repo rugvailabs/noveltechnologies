@@ -4,6 +4,8 @@ import { useEffect, useId, useRef, useState } from 'react'
 
 import { cn } from '@/lib/utils'
 
+import { Container } from './Section'
+
 export type TabItem = {
   id: string
   label: string
@@ -25,6 +27,10 @@ export type TabItem = {
  * panel content in the prerendered HTML — so search engines and readers
  * without JavaScript get the full page — at the cost of a slightly larger
  * document, which is the right trade for content this size.
+ *
+ * The tab list is wrapped in a Container but the panels are not, so panel
+ * content can render its own full-bleed <Section> bands. Constraining the
+ * panels is what forced Careers into a single 3,500px block.
  */
 export function Tabs({
   items,
@@ -117,51 +123,53 @@ export function Tabs({
 
   return (
     <div className={className}>
-      <div
-        role="tablist"
-        aria-label="Choose an audience"
-        className="grid grid-cols-1 gap-3 sm:grid-cols-2"
-      >
-        {items.map((item) => {
-          const selected = item.id === active
-          return (
-            <button
-              key={item.id}
-              ref={(el) => {
-                refs.current[item.id] = el
-              }}
-              type="button"
-              role="tab"
-              id={`${baseId}-tab-${item.id}`}
-              aria-selected={selected}
-              aria-controls={`${baseId}-panel-${item.id}`}
-              tabIndex={item.id === focused ? 0 : -1}
-              onClick={() => select(item.id)}
-              onKeyDown={onKeyDown}
-              className={cn(
-                'rounded-[var(--radius-card)] border p-5 text-left transition-all duration-300 ease-[var(--ease-out-quint)]',
-                selected
-                  ? 'border-accent bg-accent-50 shadow-[var(--shadow-subtle)]'
-                  : 'border-line bg-base hover:border-line-strong hover:bg-surface',
-              )}
-            >
-              <span
+      <Container className="py-14 sm:py-16">
+        <div
+          role="tablist"
+          aria-label="Choose an audience"
+          className="grid grid-cols-1 gap-3 sm:grid-cols-2"
+        >
+          {items.map((item) => {
+            const selected = item.id === active
+            return (
+              <button
+                key={item.id}
+                ref={(el) => {
+                  refs.current[item.id] = el
+                }}
+                type="button"
+                role="tab"
+                id={`${baseId}-tab-${item.id}`}
+                aria-selected={selected}
+                aria-controls={`${baseId}-panel-${item.id}`}
+                tabIndex={item.id === focused ? 0 : -1}
+                onClick={() => select(item.id)}
+                onKeyDown={onKeyDown}
                 className={cn(
-                  'block font-semibold',
-                  selected ? 'text-accent-700' : 'text-ink',
+                  'rounded-[var(--radius-card)] border p-5 text-left transition-all duration-300 ease-[var(--ease-out-quint)]',
+                  selected
+                    ? 'border-accent bg-accent-50 shadow-[var(--shadow-subtle)]'
+                    : 'border-line bg-base hover:border-line-strong hover:bg-surface',
                 )}
               >
-                {item.label}
-              </span>
-              {item.hint ? (
-                <span className="mt-1 block text-sm text-muted">
-                  {item.hint}
+                <span
+                  className={cn(
+                    'block font-semibold',
+                    selected ? 'text-accent-700' : 'text-ink',
+                  )}
+                >
+                  {item.label}
                 </span>
-              ) : null}
-            </button>
-          )
-        })}
-      </div>
+                {item.hint ? (
+                  <span className="mt-1 block text-sm text-muted">
+                    {item.hint}
+                  </span>
+                ) : null}
+              </button>
+            )
+          })}
+        </div>
+      </Container>
 
       {items.map((item) => (
         <div
@@ -171,7 +179,7 @@ export function Tabs({
           aria-labelledby={`${baseId}-tab-${item.id}`}
           hidden={item.id !== active}
           tabIndex={0}
-          className="mt-10 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+          className="focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-accent"
         >
           {item.content}
         </div>

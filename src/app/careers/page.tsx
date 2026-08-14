@@ -38,25 +38,28 @@ export default function CareersPage() {
         crumbs={crumbs}
       />
 
-      <Section tone="base" texture="glow" spacing="normal">
-        <Tabs
-          paramKey="tab"
-          items={[
-            {
-              id: 'team',
-              label: 'Join our team',
-              hint: `${openRoles.length} open roles at Novel Technologies`,
-              content: <TeamPanel />,
-            },
-            {
-              id: 'placement',
-              label: 'Placement opportunities',
-              hint: `${placementRoles.length} client roles we are staffing now`,
-              content: <PlacementPanel />,
-            },
-          ]}
-        />
-      </Section>
+      {/* Tabs is not wrapped in a Section: its panels render their own
+          full-bleed bands, which is what breaks this page out of the single
+          3,500px block it used to be. The tab list carries its own container
+          and padding. */}
+      <Tabs
+        className="bg-base"
+        paramKey="tab"
+        items={[
+          {
+            id: 'team',
+            label: 'Join our team',
+            hint: `${openRoles.length} open roles at Novel Technologies`,
+            content: <TeamPanel />,
+          },
+          {
+            id: 'placement',
+            label: 'Placement opportunities',
+            hint: `${placementRoles.length} client roles we are staffing now`,
+            content: <PlacementPanel />,
+          },
+        ]}
+      />
 
       <CtaBand
         surface="gradient"
@@ -78,15 +81,16 @@ export default function CareersPage() {
 
 function TeamPanel() {
   return (
-    <div>
-      <SectionHeading
-        eyebrow="Join our team"
-        title="Most technical roles here include teaching"
-        description="It is the mechanism that keeps our curriculum honest, and it makes people markedly better engineers. If that sounds like a distraction rather than a draw, we are probably not the right fit."
-        as="h2"
-      />
+    <>
+      <Section tone="base" texture="glow" spacing="normal">
+        <SectionHeading
+          eyebrow="Join our team"
+          title="Most technical roles here include teaching"
+          description="It is the mechanism that keeps our curriculum honest, and it makes people markedly better engineers. If that sounds like a distraction rather than a draw, we are probably not the right fit."
+          as="h2"
+        />
 
-      {/* Benefits */}
+        {/* Benefits */}
       <ul className="mt-12 grid gap-px overflow-hidden rounded-[var(--radius-card)] border border-line bg-line md:grid-cols-2 lg:grid-cols-3">
         {benefits.map((benefit) => (
           <li key={benefit.title} className="bg-base p-6">
@@ -102,12 +106,12 @@ function TeamPanel() {
             </p>
           </li>
         ))}
-      </ul>
+        </ul>
+      </Section>
 
-      {/* Open roles */}
-      <div className="mt-16">
+      <Section tone="cool" texture="grid" spacing="normal">
         <h3 className="text-h3 font-semibold text-ink">Open roles</h3>
-        <ul className="mt-6 space-y-4">
+        <ul className="mt-8 space-y-4">
           {openRoles.map((role) => (
             <li key={role.id}>
               <article className="rounded-[var(--radius-card)] border border-line bg-base p-6 shadow-[var(--shadow-subtle)] transition-[border-color,box-shadow] hover:border-accent-200 hover:shadow-[var(--shadow-card)]">
@@ -196,17 +200,18 @@ function TeamPanel() {
             </li>
           ))}
         </ul>
-      </div>
+      </Section>
 
-      {/* Hiring process */}
-      <div className="mt-16 rounded-[var(--radius-card)] border border-line bg-surface p-8">
+      {/* Hiring process. The section now provides the surface the bordered
+          card used to, so the card chrome has gone. */}
+      <Section tone="wash" spacing="normal">
         <h3 className="text-h3 font-semibold text-ink">Our hiring process</h3>
         <p className="mt-2 max-w-2xl text-[0.9375rem] text-muted">
           Five steps, roughly three weeks end to end. No unpaid work, no
           take-home longer than two hours, and an answer either way.
         </p>
 
-        <ol className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-5">
+        <ol className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-5">
           {hiringProcess.map((step, index) => (
             <li key={step.title}>
               <span
@@ -224,8 +229,8 @@ function TeamPanel() {
             </li>
           ))}
         </ol>
-      </div>
-    </div>
+      </Section>
+    </>
   )
 }
 
@@ -235,23 +240,26 @@ function TeamPanel() {
 
 function PlacementPanel() {
   return (
-    <div>
-      <SectionHeading
-        eyebrow="Placement opportunities"
-        title="Roles we are actively staffing"
-        description="These are client positions, not roles at Novel Technologies. Graduates of our training programmes are submitted to these first — and every submission carries a written technical assessment."
-        as="h2"
-      />
+    <>
+      <Section tone="base" texture="glow" spacing="normal">
+        <SectionHeading
+          eyebrow="Placement opportunities"
+          title="Roles we are actively staffing"
+          description="These are client positions, not roles at Novel Technologies. Graduates of our training programmes are submitted to these first — and every submission carries a written technical assessment."
+          as="h2"
+        />
 
-      <div className="mt-8 flex flex-wrap items-center gap-3 rounded-lg border border-accent-100 bg-accent-50 p-4">
-        <Icon name="shield-check" className="size-5 shrink-0 text-accent" />
-        <p className="text-sm text-accent-800">
-          We never charge candidates a placement fee, and we disclose to
-          clients when a candidate trained with us.
-        </p>
-      </div>
+        <div className="mt-8 flex flex-wrap items-center gap-3 rounded-lg border border-accent-100 bg-accent-50 p-4">
+          <Icon name="shield-check" className="size-5 shrink-0 text-accent" />
+          <p className="text-sm text-accent-800">
+            We never charge candidates a placement fee, and we disclose to
+            clients when a candidate trained with us.
+          </p>
+        </div>
+      </Section>
 
-      <ul className="mt-10 grid gap-5 md:grid-cols-2">
+      <Section tone="cool" texture="grid" spacing="normal">
+        <ul className="grid gap-5 md:grid-cols-2">
         {placementRoles.map((role) => (
           <li key={role.id}>
             <article className="flex h-full flex-col rounded-[var(--radius-card)] border border-line bg-base p-6 shadow-[var(--shadow-subtle)] transition-[border-color,box-shadow] hover:border-accent-200 hover:shadow-[var(--shadow-card)]">
@@ -312,9 +320,10 @@ function PlacementPanel() {
             </article>
           </li>
         ))}
-      </ul>
+        </ul>
+      </Section>
 
-      <div className="mt-12 rounded-[var(--radius-card)] border border-line bg-surface p-8">
+      <Section tone="wash" spacing="normal">
         <h3 className="text-h3 font-semibold text-ink">
           Not qualified for these yet?
         </h3>
@@ -336,7 +345,7 @@ function PlacementPanel() {
             AI & GenAI training
           </ButtonLink>
         </div>
-      </div>
-    </div>
+      </Section>
+    </>
   )
 }
