@@ -26,6 +26,14 @@ export const metadata: Metadata = {
 }
 
 export default function HomePage() {
+  // Client-side quotes only. The three enterprise ones already carry the
+  // sharpest material — including the migration we told a client to cancel —
+  // and the section reads harder without the individual-side quotes diluting
+  // it. Individual voices still appear on the training service pages.
+  const enterpriseTestimonials = testimonials.filter(
+    (t) => t.audience === 'enterprises',
+  )
+
   const featured = posts.filter((p) => p.featured).slice(0, 2)
   const latest = posts.filter((p) => !p.featured).slice(0, 1)
   const highlighted = [...featured, ...latest]
@@ -224,15 +232,16 @@ export default function HomePage() {
       {/* Testimonials                                                      */}
       {/* ---------------------------------------------------------------- */}
       <Section spacing="normal" ariaLabelledby="testimonials-heading">
+        {/* The headline carries the argument now, so the standing description
+            has gone — it was restating what the quotes already say. */}
         <SectionHeading
           data-reveal="up"
           id="testimonials-heading"
           eyebrow="In their words"
-          title="From both sides of the business"
-          description="Graduates who were placed, and clients who kept calling us back — including one who came back because we told them to cancel a programme."
+          title="Including the time we talked a client out of a project"
         />
         <div className="mt-12">
-          <TestimonialGrid items={testimonials} reveal />
+          <TestimonialGrid items={enterpriseTestimonials} reveal />
         </div>
       </Section>
 
