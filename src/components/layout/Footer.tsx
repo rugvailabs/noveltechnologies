@@ -18,7 +18,9 @@ export function Footer() {
   return (
     <footer className="border-t border-line bg-surface">
       <div className="mx-auto w-full max-w-[76rem] px-5 py-16 sm:px-8">
-        <div className="grid gap-12 lg:grid-cols-[1.1fr_2fr]">
+        {/* The link area carries four columns now, so it takes more of the
+            width than it did with three. */}
+        <div className="grid gap-12 lg:grid-cols-[0.95fr_2.55fr]">
           {/* Identity */}
           <div>
             {/* Full lockup here: the footer has the vertical room the header
@@ -32,33 +34,7 @@ export function Footer() {
               same engineering standard.
             </p>
 
-            <address className="mt-6 space-y-2.5 not-italic text-sm text-muted">
-              <a
-                href={`mailto:${site.contact.email}`}
-                className="flex items-center gap-2.5 rounded-md transition-colors hover:text-accent"
-              >
-                <Icon name="mail" className="size-4 text-accent" />
-                {site.contact.email}
-              </a>
-              <a
-                href={`tel:${site.contact.phoneHref}`}
-                className="flex items-center gap-2.5 rounded-md transition-colors hover:text-accent"
-              >
-                <Icon name="phone" className="size-4 text-accent" />
-                {site.contact.phone}
-              </a>
-              <p className="flex items-start gap-2.5">
-                <Icon name="map-pin" className="mt-0.5 size-4 text-accent" />
-                <span>
-                  {site.address.street}
-                  <br />
-                  {site.address.city}, {site.address.region}{' '}
-                  {site.address.postalCode}
-                </span>
-              </p>
-            </address>
-
-            <ul className="mt-6 flex items-center gap-2">
+            <ul className="mt-7 flex items-center gap-2">
               {socials.map((social) => (
                 <li key={social.label}>
                   <a
@@ -78,8 +54,10 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* Link columns */}
-          <div className="grid gap-10 sm:grid-cols-3">
+          {/* Link columns, plus Contact as a peer column. The address used to
+              sit under the identity paragraph, where it read as a caption on
+              the logo rather than as a way to reach anyone. */}
+          <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
             {footerNav.map((group) => (
               <nav key={group.title} aria-labelledby={`footer-${group.title}`}>
                 <h2
@@ -102,6 +80,54 @@ export function Footer() {
                 </ul>
               </nav>
             ))}
+
+            <div>
+              <h2
+                id="footer-contact"
+                className="text-xs font-semibold uppercase tracking-[0.12em] text-ink"
+              >
+                Contact
+              </h2>
+              <address
+                aria-labelledby="footer-contact"
+                className="mt-4 space-y-3 not-italic text-sm text-muted"
+              >
+                <a
+                  href={`mailto:${site.contact.email}`}
+                  className="flex items-start gap-2.5 rounded-md transition-colors hover:text-accent"
+                >
+                  <Icon
+                    name="mail"
+                    className="mt-0.5 size-4 shrink-0 text-accent"
+                  />
+                  {/* break-words, not break-all: the address should wrap at
+                      the @ rather than mid-word. */}
+                  <span className="break-words">{site.contact.email}</span>
+                </a>
+                <a
+                  href={`tel:${site.contact.phoneHref}`}
+                  className="flex items-start gap-2.5 rounded-md transition-colors hover:text-accent"
+                >
+                  <Icon
+                    name="phone"
+                    className="mt-0.5 size-4 shrink-0 text-accent"
+                  />
+                  {site.contact.phone}
+                </a>
+                <p className="flex items-start gap-2.5">
+                  <Icon
+                    name="map-pin"
+                    className="mt-0.5 size-4 shrink-0 text-accent"
+                  />
+                  <span>
+                    {site.address.street}
+                    <br />
+                    {site.address.city}, {site.address.region}{' '}
+                    {site.address.postalCode}
+                  </span>
+                </p>
+              </address>
+            </div>
           </div>
         </div>
 
