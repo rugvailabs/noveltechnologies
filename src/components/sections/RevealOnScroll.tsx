@@ -44,12 +44,19 @@ export function RevealOnScroll() {
     // page-wide sequence would make the third service category inherit a delay
     // from the first.
     document.querySelectorAll<HTMLElement>('[data-reveal-group]').forEach((group) => {
+      // A group can tighten the cascade for itself. The homepage services grid
+      // is eight cards in one group: at the default 120ms it would still be
+      // starting cards when the first has finished, so it runs at 70ms with no
+      // cap. Everything else keeps the defaults.
+      const step = Number(group.dataset.revealStagger) || STAGGER_MS
+      const cap = Number(group.dataset.revealCap) || STAGGER_CAP
+
       group
         .querySelectorAll<HTMLElement>('[data-reveal]')
         .forEach((el, index) => {
           el.style.setProperty(
             '--reveal-delay',
-            `${Math.min(index, STAGGER_CAP) * STAGGER_MS}ms`,
+            `${Math.min(index, cap) * step}ms`,
           )
         })
     })

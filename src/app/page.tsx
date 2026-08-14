@@ -8,14 +8,14 @@ import { TestimonialGrid } from '@/components/sections/Testimonials'
 import { FaqSchema } from '@/components/seo/JsonLd'
 import { Accordion } from '@/components/ui/Accordion'
 import { ButtonLink } from '@/components/ui/Button'
-import { Badge, LinkCard } from '@/components/ui/Card'
+import { LinkCard } from '@/components/ui/Card'
 import { Icon } from '@/components/ui/Icon'
 import { Section, SectionHeading } from '@/components/ui/Section'
 import { differentiators, testimonials } from '@/content/company'
 import { homeFaqs } from '@/content/faqs'
 import { industries } from '@/content/industries'
 import { posts } from '@/content/blog'
-import { serviceCategories, servicesByCategory } from '@/content/services'
+import { services } from '@/content/services'
 import { formatDate, readingTime } from '@/lib/utils'
 
 export const metadata: Metadata = {
@@ -46,72 +46,64 @@ export default function HomePage() {
       <RevealOnScroll />
 
       {/* ---------------------------------------------------------------- */}
-      {/* Services by category                                              */}
+      {/* Services                                                          */}
       {/* ---------------------------------------------------------------- */}
+      {/* One flat grid of eight. The three category blocks that used to break
+          this up were carrying the "For individuals / For enterprises" badges,
+          so the audience signal moves to the card rail plus the legend below
+          the heading — see LinkCard's `rail` prop. */}
       <Section tone="surface" spacing="normal" ariaLabelledby="services-heading">
         <SectionHeading
           data-reveal="up"
           id="services-heading"
           eyebrow="What we do"
-          title="Eight services across three practices"
-          description="Two practices serve organisations. One serves the people who will staff them. The engineering standard is the same across all three."
+          title="Eight services, one engineering standard"
+          description="Two of them build careers. Six of them build systems. The people are the same either way — our instructors deliver client work, and our delivery teams hire from the training pipeline."
         />
 
-        <div className="mt-14 space-y-14">
-          {serviceCategories.map((category) => {
-            const items = servicesByCategory(category.id)
-            return (
-              <div key={category.id}>
-                <div
-                  className="flex flex-col gap-3 border-b border-line pb-5 sm:flex-row sm:items-end sm:justify-between"
-                  data-reveal="up"
-                >
-                  <div className="flex items-start gap-3.5">
-                    <span
-                      className="mt-0.5 inline-flex size-10 shrink-0 items-center justify-center rounded-lg bg-base text-accent ring-1 ring-inset ring-line"
-                      aria-hidden="true"
-                    >
-                      <Icon name={category.icon} className="size-5" />
-                    </span>
-                    <div>
-                      <div className="flex flex-wrap items-center gap-2.5">
-                        <h3 className="text-h3 font-semibold text-ink">
-                          {category.label}
-                        </h3>
-                        <Badge tone={category.audience}>
-                          {category.audience === 'individuals'
-                            ? 'For individuals'
-                            : 'For enterprises'}
-                        </Badge>
-                      </div>
-                      <p className="mt-2 max-w-2xl text-[0.9375rem] leading-relaxed text-muted">
-                        {category.description}
-                      </p>
-                    </div>
-                  </div>
-                </div>
-
-                <ul
-                  className="mt-7 grid gap-5 md:grid-cols-2 lg:grid-cols-3"
-                  data-reveal-group
-                >
-                  {items.map((service) => (
-                    <li key={service.slug} className="flex" data-reveal="up">
-                      <LinkCard
-                        className="w-full"
-                        href={`/services/${service.slug}`}
-                        icon={service.icon}
-                        title={service.title}
-                        description={service.summary}
-                        cta="Service detail"
-                      />
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            )
-          })}
+        <div
+          className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-2.5 text-[0.8125rem] font-medium text-muted"
+          data-reveal="up"
+        >
+          <span className="inline-flex items-center gap-2">
+            <span
+              aria-hidden="true"
+              className="h-[3px] w-6 rounded-full bg-gradient-to-r from-accent to-bright"
+            />
+            For individuals
+          </span>
+          <span className="inline-flex items-center gap-2">
+            <span
+              aria-hidden="true"
+              className="h-[3px] w-6 rounded-full bg-gradient-to-r from-deep to-[#2f4d86]"
+            />
+            For enterprises
+          </span>
         </div>
+
+        {/* Four across only from xl. At lg the columns are narrow enough to
+            wrap the longest title onto three lines, so it stays two-up. */}
+        <ul
+          className="mt-7 grid gap-5 sm:grid-cols-2 xl:grid-cols-4"
+          data-reveal-group
+          data-reveal-stagger="70"
+          data-reveal-cap="8"
+        >
+          {services.map((service) => (
+            <li key={service.slug} className="flex" data-reveal="up">
+              <LinkCard
+                dense
+                rail={service.audience}
+                className="w-full"
+                href={`/services/${service.slug}`}
+                icon={service.icon}
+                title={service.title}
+                description={service.cardSummary}
+                cta="Service detail"
+              />
+            </li>
+          ))}
+        </ul>
 
         <div className="mt-12" data-reveal="up">
           <ButtonLink href="/services" variant="secondary" icon="arrow-right">

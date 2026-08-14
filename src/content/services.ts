@@ -64,8 +64,14 @@ export type Service = {
   categoryId: string
   audience: Audience
   icon: IconName
-  /** One line, used on cards and in nav flyouts. */
+  /** One line, used on the services page and in nav flyouts. */
   summary: string
+  /**
+   * Tighter one-liner for the four-up grid on the homepage. Not redundant with
+   * `summary`: at 285px wide, `summary` runs to three lines and eight cards
+   * become a wall of text. This is card copy; `summary` is page copy.
+   */
+  cardSummary: string
   /** Hero paragraph on the detail page. */
   intro: string
   /** Short qualifier chips under the hero. */
@@ -97,6 +103,8 @@ export const services: Service[] = [
     icon: 'cap',
     summary:
       'Instructor-led training in high-demand engineering skills, followed by structured placement support until you sign an offer.',
+    cardSummary:
+      'Instructor-led training in the stack employers hire for, then placement support until you sign an offer.',
     intro:
       'Most training programmes end at the certificate. Ours ends when you start work. You learn the stack that employers are actually hiring for, build it under review from a working engineer, and then move into a placement track where we prepare you for interviews and put you in front of our client network.',
     facts: [
@@ -252,6 +260,8 @@ export const services: Service[] = [
     icon: 'spark',
     summary:
       'Applied training in machine learning and generative AI engineering — building and evaluating real systems, not prompt tips.',
+    cardSummary:
+      'Applied ML and generative AI engineering — retrieval, evaluation and production, not prompt tips.',
     intro:
       'There is a large gap between using an AI tool and engineering an AI system. This programme is about the second one: retrieval pipelines that return the right context, evaluations that catch regressions before users do, and the operational discipline to run all of it in production without surprises.',
     facts: [
@@ -398,6 +408,8 @@ export const services: Service[] = [
     icon: 'compass',
     summary:
       'Technology strategy, architecture review and delivery assurance from senior practitioners who still build systems.',
+    cardSummary:
+      'Strategy, architecture review and delivery assurance from practitioners who still build systems.',
     intro:
       'Advisory work is only worth what it changes. We do assessments that produce decisions, architecture that survives contact with a delivery team, and roadmaps sequenced by dependency and risk rather than by wishful quarter. Every engagement is led by someone who has personally shipped the kind of system under discussion.',
     facts: [
@@ -540,6 +552,8 @@ export const services: Service[] = [
     icon: 'users',
     summary:
       'Vetted engineers, delivered as individual placements or complete teams — screened by engineers, not by keyword match.',
+    cardSummary:
+      'Vetted engineers and complete delivery teams, screened by engineers rather than by keyword match.',
     intro:
       'Most staffing failures are screening failures: a résumé matched a keyword and nobody technical checked. Every candidate we present has been interviewed by an engineer who works in that discipline, and you receive that engineer’s written assessment alongside the CV.',
     facts: [
@@ -682,6 +696,8 @@ export const services: Service[] = [
     icon: 'transform',
     summary:
       'Modernising the processes and platforms a business runs on — sequenced so value arrives early and the organisation can absorb it.',
+    cardSummary:
+      'Modernisation sequenced in slices, so something usable ships inside the first 90 days.',
     intro:
       'Transformation programmes fail for organisational reasons far more often than technical ones. We run them in slices: each phase ships something usable, proves its value, and funds confidence in the next. No eighteen-month build before anyone sees a result.',
     facts: [
@@ -824,6 +840,8 @@ export const services: Service[] = [
     icon: 'cloud',
     summary:
       'Cloud migration, platform engineering and cost optimisation — infrastructure that is reproducible, observable and affordable.',
+    cardSummary:
+      'Migration, platform engineering and cost control — infrastructure that is reproducible and observable.',
     intro:
       'Cloud programmes go wrong in two predictable ways: lifting workloads unchanged and being surprised by the bill, or rebuilding everything at once and never finishing. We assess each workload on its merits, migrate in waves, and treat cost as an engineering constraint from the first design session.',
     facts: [
@@ -966,6 +984,8 @@ export const services: Service[] = [
     icon: 'code',
     summary:
       'Custom platforms and applications built to be maintained — tested, documented and handed over to your team.',
+    cardSummary:
+      'Custom platforms built to be maintained: tested, documented and handed over to your team.',
     intro:
       'We build the systems that are too specific to buy. The engineering standard is the one we would want to inherit: meaningful test coverage, documented decisions, deployable by anyone on the team, and no dependency on the people who wrote it.',
     facts: [
@@ -1108,6 +1128,8 @@ export const services: Service[] = [
     icon: 'chart',
     summary:
       'Data platforms, analytics and production AI systems — built on foundations trustworthy enough to make decisions from.',
+    cardSummary:
+      'Data platforms and production AI on foundations solid enough to make decisions from.',
     intro:
       'AI projects fail on data quality far more often than on model choice. We start by making the data trustworthy — pipelines that are tested, lineage that is traceable, definitions that are agreed — and then build analytics and AI on top of a foundation that will hold.',
     facts: [
