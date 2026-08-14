@@ -1,3 +1,4 @@
+import { CountUp } from '@/components/sections/hero/CountUp'
 import { HeroVideo } from '@/components/sections/hero/HeroVideo'
 import { ButtonLink } from '@/components/ui/Button'
 import { Container } from '@/components/ui/Section'
@@ -112,13 +113,17 @@ export function HomeHero() {
             className="hero-reveal mx-auto mt-14 grid max-w-3xl grid-cols-2 gap-x-6 gap-y-8 border-t border-white/15 pt-9 text-left lg:grid-cols-4"
             style={{ '--d': '1.04s' } as React.CSSProperties}
           >
-            {stats.map((stat) => (
+            {stats.map((stat, index) => (
               <div key={stat.label}>
                 <dt className="sr-only">{stat.label}</dt>
                 <dd>
-                  <span className="block text-[1.75rem] font-semibold leading-none tracking-tight tabular-nums text-white sm:text-[2rem]">
-                    {stat.value}
-                  </span>
+                  {/* Counting begins as the row finishes revealing (1.04s),
+                      staggered by 90ms so the four do not tick in lockstep. */}
+                  <CountUp
+                    value={stat.value}
+                    delay={1040 + index * 90}
+                    className="block text-[1.75rem] font-semibold leading-none tracking-tight tabular-nums text-white sm:text-[2rem]"
+                  />
                   <span className="mt-2.5 block text-sm leading-snug text-white/65">
                     {stat.label}
                   </span>

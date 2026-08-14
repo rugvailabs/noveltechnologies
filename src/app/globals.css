@@ -535,6 +535,24 @@
     }
   }
 
+
+  /* --- Counting statistics ---------------------------------------------- */
+  /* A hidden copy of the final value shares one grid cell with the animated
+     one, so the box is always sized to the end state. Counting from "0" to
+     "3,400+" would otherwise widen the element on nearly every frame — layout
+     shift on the largest contentful paint. */
+  .countup {
+    display: inline-grid;
+  }
+
+  .countup > * {
+    grid-area: 1 / 1;
+  }
+
+  .countup-sizer {
+    visibility: hidden;
+  }
+
   /* --- Entrance --------------------------------------------------------- */
   .hero-reveal {
     opacity: 0;
