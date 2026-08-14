@@ -1,5 +1,8 @@
 'use server'
 
+import { sendContactEmail } from '@/lib/email'
+import { site } from '@/lib/site'
+
 /**
  * Contact form submission.
  *
@@ -7,14 +10,10 @@
  * only to give faster feedback. Field errors are returned keyed by field so
  * the form can render them inline and associate them via aria-describedby.
  *
- * ─────────────────────────────────────────────────────────────────────────
- * NOT WIRED TO A DELIVERY MECHANISM.
- *
- * The submission is validated and logged, then reported as successful. Before
- * launch, replace the marked block below with a real destination — a
- * transactional email provider, a CRM endpoint, or a database write. Until
- * that is done, submissions are not reaching anyone.
- * ─────────────────────────────────────────────────────────────────────────
+ * Delivery is SMTP, configured entirely by environment variable — see
+ * lib/email.ts and .env.example. If it is unconfigured or the send fails, the
+ * form says so and offers the direct address. It never reports success for a
+ * message that was not delivered, which is what it used to do.
  */
 
 export type ContactState = {
@@ -119,17 +118,39 @@ export async function submitContact(
     }
   }
 
-  // ── Replace this block with real delivery ──────────────────────────────
-  // e.g. await resend.emails.send({ ... }) or a CRM API call. Throwing here
-  // should be caught and surfaced as a status: 'error' result rather than an
-  // unhandled server error.
-  console.info('[contact] validated submission', {
-    audience: values.audience,
-    topic: values.topic,
-    email: values.email,
-    receivedAt: new Date().toISOString(),
+  const audienceLabel =
+    values.audience === 'individual' ? 'Individual' : 'Enterprise'
+
+  const sent = await sendContactEmail({
+    // Reply goes to the visitor. `from` stays a domain we control — see
+    // lib/email.ts for why that distinction matters.
+    replyTo: values.email,
+    subject: `[${audienceLabel}] ${values.topic} — ${values.name}`,
+    text: [
+      `Audience:     ${audienceLabel}`,
+      `Topic:        ${values.topic}`,
+      `Name:         ${values.name}`,
+      `Email:        ${values.email}`,
+      `Organisation: ${values.organisation || '—'}`,
+      `Received:     ${new Date().toISOString()}`,
+      '',
+      'Message',
+      '-------',
+      values.message,
+    ].join('\n'),
   })
-  // ───────────────────────────────────────────────────────────────────────
+
+  if (!sent.ok) {
+    // The visitor is not left stranded: they get the address to write to
+    // directly, and their text is echoed back so nothing they typed is lost.
+    return {
+      status: 'error',
+      message:
+        `We could not send your message just now. Please email us directly at ` +
+        `${site.contact.email} and we will pick it up from there.`,
+      values,
+    }
+  }
 
   return {
     status: 'success',
