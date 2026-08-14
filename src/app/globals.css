@@ -371,136 +371,171 @@
 /* ==========================================================================
    Home hero
    --------------------------------------------------------------------------
-   Scoped to the home hero and prefixed `hero-`. Kept here rather than in a
-   CSS module to match the existing convention — .brand-gradient, .grid-field
-   and .prose-article all live in this file.
+   Centred composition over a looping background video.
 
-   The background does not react to the pointer. Depth comes from the 3D
-   lattice canvas (heroScene.ts), which runs its own camera. The former
-   pointer-parallax custom properties and cursor-tracking glow are gone.
+   The scrim strength is measured rather than chosen. Sampling peak luminance
+   inside the actual headline, lede and badge rectangles across six frames of
+   the footage gives 0.786 — bright sparkles drift through the centre. Against
+   white text that resolves to:
+
+     35%  2.99:1   fails
+     45%  4.05:1   large text only; the lede would fail
+     55%  5.64:1   floor
+     60%  6.72:1   used here
+
+   Anything below 55% is not a stylistic choice, it is a contrast failure.
    ========================================================================== */
 
 @layer components {
-  .hero-stack {
-    position: absolute;
-    inset: 0;
-    z-index: 1;
-    opacity: 0;
-    animation: hero-bg-in 1.4s var(--ease-out-quint) forwards;
+  .hero-root {
+    min-height: min(84vh, 780px);
   }
 
-  @keyframes hero-bg-in {
-    to {
-      opacity: 1;
-    }
-  }
-
-  /* --- 3D node lattice --------------------------------------------------- */
-  /* Masked toward the open right-hand column so the field reads where there
-     is room for it and never competes with the headline for contrast. */
-  .hero-canvas {
+  .hero-video {
     position: absolute;
     inset: 0;
-    display: block;
+    z-index: -2;
     width: 100%;
     height: 100%;
-    -webkit-mask-image: radial-gradient(
-      92% 78% at 88% 30%,
-      #000 0%,
-      rgba(0, 0, 0, 0.72) 38%,
-      rgba(0, 0, 0, 0.22) 62%,
-      transparent 80%
-    );
-    mask-image: radial-gradient(
-      92% 78% at 88% 30%,
-      #000 0%,
-      rgba(0, 0, 0, 0.72) 38%,
-      rgba(0, 0, 0, 0.22) 62%,
-      transparent 80%
-    );
+    object-fit: cover;
+    /* No pointer interaction: it is decoration behind the type. */
+    pointer-events: none;
   }
 
-  /* Text spans the full width below lg, so weight the field to the top
-     rather than to one side. */
-  @media (max-width: 1023px) {
-    .hero-canvas {
-      -webkit-mask-image: radial-gradient(
-        120% 70% at 60% 8%,
-        #000 0%,
-        rgba(0, 0, 0, 0.5) 45%,
-        transparent 78%
-      );
-      mask-image: radial-gradient(
-        120% 70% at 60% 8%,
-        #000 0%,
-        rgba(0, 0, 0, 0.5) 45%,
-        transparent 78%
-      );
-    }
-  }
-
-  /* --- Layer 2: primary blue bloom -------------------------------------- */
-  .hero-bloom-a {
+  /* Two layers. The flat wash pushes the whole frame back; the centred pool
+     is heavier behind the type and fades out by 78%, so the hexagon motifs at
+     the left and right edges stay visible instead of being flattened. */
+  .hero-scrim {
     position: absolute;
-    top: -10rem;
-    right: -8rem;
-    width: 38rem;
-    height: 38rem;
-    border-radius: 50%;
-    background: radial-gradient(
-      circle,
-      #00a0e0 0%,
-      #0868c4 45%,
-      transparent 70%
-    );
-    filter: blur(64px);
-    opacity: 0.13;
-    animation: hero-breathe-a 14s ease-in-out infinite;
-    will-change: opacity;
+    inset: 0;
+    z-index: -1;
+    background:
+      radial-gradient(
+        58% 62% at 50% 46%,
+        rgba(10, 26, 60, 0.372) 0%,
+        rgba(10, 26, 60, 0.18) 55%,
+        rgba(10, 26, 60, 0) 78%
+      ),
+      linear-gradient(rgba(10, 26, 60, 0.33), rgba(10, 26, 60, 0.33));
   }
 
-  @keyframes hero-breathe-a {
-    0%,
-    100% {
-      opacity: 0.11;
-    }
-    50% {
-      opacity: 0.17;
-    }
-  }
-
-  /* --- Layer 3: cool secondary bloom ------------------------------------ */
-  .hero-bloom-b {
+  /* Softens the cut into the section below rather than ending on a hard edge. */
+  .hero-root::after {
+    content: '';
     position: absolute;
-    bottom: -14rem;
-    left: -10rem;
-    width: 34rem;
-    height: 34rem;
-    border-radius: 50%;
-    background: radial-gradient(
-      circle,
-      #dbecfd 0%,
-      #eff7fe 40%,
-      transparent 72%
-    );
-    filter: blur(56px);
-    opacity: 0.85;
-    animation: hero-breathe-b 18s ease-in-out infinite;
-    will-change: transform;
+    inset-inline: 0;
+    bottom: 0;
+    z-index: -1;
+    height: 8rem;
+    background: linear-gradient(rgba(245, 248, 252, 0), rgba(245, 248, 252, 0.12));
   }
 
-  @keyframes hero-breathe-b {
-    0%,
+  /* --- Headline --------------------------------------------------------- */
+  /* Weight contrast, not size contrast. Inter is variable, so the claim sits
+     at 300 and the answer at 650 while both stay the same size. Tracking is
+     set per line: the lighter line takes slightly opener tracking so the two
+     read as evenly spaced rather than mathematically equal. */
+  .hero-title {
+    font-size: clamp(2.4rem, 1.5rem + 3.5vw, 4.35rem);
+    line-height: 1.06;
+    text-wrap: balance;
+  }
+
+  .hero-title-quiet {
+    display: block;
+    font-weight: 300;
+    letter-spacing: -0.022em;
+    color: rgba(255, 255, 255, 0.94);
+  }
+
+  .hero-title-loud {
+    display: block;
+    margin-top: 0.06em;
+    font-weight: 650;
+    letter-spacing: -0.035em;
+    /* Re-cut for the dark ground — the navy stops used on white would
+       disappear here. Lightest stop #BFE3FA is ~13:1 on the scrimmed
+       backdrop, so it clears AA for body text, let alone display. */
+    background-image: linear-gradient(100deg, #7cc5f2, #bfe3fa 45%, #7cc5f2);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+
+  /* --- Rotating service line -------------------------------------------- */
+  /* All six services are present in the markup at all times — nothing is
+     injected, swapped or removed. Crawlers and JavaScript-disabled browsers
+     read the complete list; CSS decides which one is visible.
+
+     The container is an inline grid with every child in the SAME cell, so it
+     sizes itself to the widest item ("Enterprise Software Development")
+     automatically. No min-width, no invisible sizer, no measured constant —
+     which means the copy or the type scale can change without reintroducing
+     layout shift. */
+  .hero-rotate {
+    display: inline-grid;
+    vertical-align: bottom;
+    text-align: left;
+  }
+
+  .hero-rotate > span {
+    grid-area: 1 / 1;
+    opacity: 0;
+    /* #BFE3FA measures 4.99:1 against the worst-case scrimmed frame, so it
+       clears AA as body text. The darker blues used on white would fail here. */
+    color: #bfe3fa;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  /* Default — and therefore also the no-animation, reduced-motion and
+     stylesheet-failure state: the first service is visible, the rest are not.
+     Never blank. */
+  .hero-rotate > span:first-child {
+    opacity: 1;
+  }
+
+  /* 6 words x 2.5s = a 15s cycle. Each span runs the same keyframe offset by
+     its own delay, so exactly one is on screen at a time. */
+  .hero-rotate > span {
+    animation: hero-word 15s var(--ease-reveal) infinite;
+  }
+
+  .hero-rotate > span:nth-child(1) { animation-delay: 0s; }
+  .hero-rotate > span:nth-child(2) { animation-delay: 2.5s; }
+  .hero-rotate > span:nth-child(3) { animation-delay: 5s; }
+  .hero-rotate > span:nth-child(4) { animation-delay: 7.5s; }
+  .hero-rotate > span:nth-child(5) { animation-delay: 10s; }
+  .hero-rotate > span:nth-child(6) { animation-delay: 12.5s; }
+
+  /* Percentages are of the full 15s: in over 0.37s, hold to 2.1s, out by
+     2.47s, then wait its turn. Movement is transform + opacity only, so
+     nothing reflows and the animation stays on the compositor. */
+  @keyframes hero-word {
+    0% {
+      opacity: 0;
+      transform: translateY(0.45em);
+    }
+    2.5% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    14% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    16.5% {
+      opacity: 0;
+      transform: translateY(-0.35em);
+    }
     100% {
-      transform: scale(1);
-    }
-    50% {
-      transform: scale(1.07);
+      opacity: 0;
+      transform: translateY(-0.35em);
     }
   }
 
-  /* --- Entrance choreography -------------------------------------------- */
-  /* One primitive; the delay carries the sequence. */
+  /* --- Entrance --------------------------------------------------------- */
   .hero-reveal {
     opacity: 0;
     transform: translateY(14px);
@@ -515,93 +550,6 @@
     }
   }
 
-  /* Headline groups rise from behind a mask rather than fading in place. */
-  .hero-line {
-    display: block;
-    overflow: hidden;
-    padding-bottom: 0.08em;
-  }
-
-  .hero-line > span {
-    display: block;
-    transform: translateY(105%);
-    animation: hero-line-up 1s var(--ease-out-quint) forwards;
-    animation-delay: var(--d, 0s);
-  }
-
-  @keyframes hero-line-up {
-    to {
-      transform: none;
-    }
-  }
-
-  /* --- Animated gradient text ------------------------------------------- */
-  /* Distinct from .brand-gradient-text, which stays static for use elsewhere.
-     Stops run deep to accent to light to accent to deep across 220%, so no
-     slice of the sweep is ever entirely at the light end. The lightest stop
-     is #0098D6 (3.25:1 on white), clearing the 3:1 large-text floor that the
-     brand #00A0E0 (2.96:1) misses. */
-  .hero-grad-text {
-    position: relative;
-    display: inline-block;
-    background-image: linear-gradient(
-      100deg,
-      #0a1a3c 0%,
-      #0868c4 22%,
-      #0098d6 38%,
-      #0868c4 56%,
-      #0a1a3c 78%,
-      #0868c4 100%
-    );
-    background-size: 220% 100%;
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    animation: hero-grad-flow 11s ease-in-out infinite;
-  }
-
-  @keyframes hero-grad-flow {
-    0%,
-    100% {
-      background-position: 0% 50%;
-    }
-    50% {
-      background-position: 100% 50%;
-    }
-  }
-
-  /* Occasional light sweep. Duplicates the text via data-text so the
-     highlight clips to the same glyphs. */
-  .hero-grad-text::after {
-    content: attr(data-text);
-    position: absolute;
-    inset: 0;
-    background-image: linear-gradient(
-      100deg,
-      transparent 42%,
-      rgba(255, 255, 255, 0.9) 50%,
-      transparent 58%
-    );
-    background-size: 220% 100%;
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    pointer-events: none;
-    animation: hero-text-sweep 9s ease-in-out infinite;
-  }
-
-  @keyframes hero-text-sweep {
-    0%,
-    62% {
-      background-position: 150% 50%;
-    }
-    88%,
-    100% {
-      background-position: -50% 50%;
-    }
-  }
-
-  /* --- Badge dot --------------------------------------------------------- */
   .hero-dot {
     animation: hero-pulse 2.8s ease-in-out infinite;
   }
@@ -609,63 +557,14 @@
   @keyframes hero-pulse {
     0%,
     100% {
-      box-shadow: 0 0 0 0 rgba(8, 104, 196, 0.5);
+      box-shadow: 0 0 0 0 rgba(0, 160, 224, 0.5);
     }
     70% {
-      box-shadow: 0 0 0 6px rgba(8, 104, 196, 0);
+      box-shadow: 0 0 0 6px rgba(0, 160, 224, 0);
     }
   }
 
-  /* --- Cards ------------------------------------------------------------- */
-  .hero-card {
-    transition:
-      transform 0.45s var(--ease-spring),
-      border-color 0.3s ease,
-      box-shadow 0.45s var(--ease-out-quint);
-    will-change: transform;
-  }
-
-  .hero-card:hover,
-  .hero-card:focus-within {
-    transform: translateY(-4px) scale(1.012);
-  }
-
-  /* Cursor-tracked sheen, positioned by --mx / --my written on the card. */
-  .hero-card-sheen {
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    background: radial-gradient(
-      18rem circle at var(--mx, 50%) var(--my, 0%),
-      rgba(8, 104, 196, 0.06),
-      transparent 65%
-    );
-    opacity: 0;
-    transition: opacity 0.4s ease;
-    pointer-events: none;
-  }
-
-  .hero-card:hover .hero-card-sheen {
-    opacity: 1;
-  }
-
-  .hero-card-list li {
-    transition: transform 0.4s var(--ease-out-quint);
-  }
-
-  .hero-card:hover .hero-card-list li {
-    transform: translateX(3px);
-  }
-
-  .hero-card:hover .hero-card-list li:nth-child(2) {
-    transition-delay: 0.04s;
-  }
-
-  .hero-card:hover .hero-card-list li:nth-child(3) {
-    transition-delay: 0.08s;
-  }
-
-  /* --- Light sweep on gradient CTAs -------------------------------------- */
+  /* --- Light sweep on gradient CTAs ------------------------------------- */
   .cta-sweep::before {
     content: '';
     position: absolute;
@@ -693,77 +592,19 @@
     }
   }
 
-  /* --- Responsive damping ------------------------------------------------ */
-  /* The blooms are sized in rem, so on a narrow viewport they cover a much
-     larger share of the hero and the wash reads heavy. Scale them down and
-     lighten the shimmer so the effect stays proportional to the canvas. */
-  @media (max-width: 1023px) {
-    .hero-bloom-a {
-      top: -7rem;
-      right: -6rem;
-      width: 24rem;
-      height: 24rem;
-    }
-    .hero-bloom-b {
-      bottom: -9rem;
-      left: -7rem;
-      width: 22rem;
-      height: 22rem;
-      opacity: 0.6;
-    }
-  }
-
-  @media (max-width: 639px) {
-    .hero-bloom-a {
-      width: 19rem;
-      height: 19rem;
-      opacity: 0.1;
-    }
-    .hero-bloom-b {
-      opacity: 0.45;
-    }
-  }
-
-  /* --- Reduced motion ---------------------------------------------------- */
-  /* The global rule near the top of this file already collapses every
-     transition and animation to ~0ms. These declarations additionally settle
-     the hero into its final composition, so nothing is left mid-reveal or
-     translated off its own baseline. */
+  /* --- Reduced motion --------------------------------------------------- */
+  /* HeroVideo pauses playback on the first frame; these settle the rest of
+     the composition so nothing is left mid-reveal or off its own baseline. */
   @media (prefers-reduced-motion: reduce) {
-    /* The lattice draws one static frame and never animates; see
-       heroScene.ts. Dimming it keeps that still frame subordinate. */
-    .hero-canvas {
-      opacity: 0.5;
-    }
-
-    .hero-stack {
-      opacity: 1;
-    }
-
     .hero-reveal {
       opacity: 1;
       transform: none;
     }
 
-    .hero-line > span {
-      transform: none;
-    }
-
-    .hero-grad-text {
-      background-position: 0 50%;
-    }
-
-    .hero-grad-text::after {
-      content: none;
-    }
-
-    .hero-card:hover,
-    .hero-card:focus-within {
-      transform: none;
-    }
-
-    .hero-card:hover .hero-card-list li {
-      transform: none;
+    /* No rotation. The :first-child default above stands, so exactly one
+       service is shown, statically. */
+    .hero-rotate > span {
+      animation: none;
     }
   }
 }

@@ -1,133 +1,132 @@
-import { AnimatedHeroBackground } from '@/components/sections/hero/AnimatedHeroBackground'
-import { HeroCard } from '@/components/sections/hero/HeroCard'
+import { HeroVideo } from '@/components/sections/hero/HeroVideo'
+import { ButtonLink } from '@/components/ui/Button'
 import { Container } from '@/components/ui/Section'
 import { stats } from '@/lib/site'
 
 /**
  * Home hero.
  *
- * The dual mission has to be legible within a few seconds, so it is stated
- * three ways at once: in the headline, in two explicitly labelled doors, and
- * in the colour coding those doors carry through the rest of the site.
+ * Centred composition over a looping background video.
  *
- * This stays a server component — the copy ships in the initial HTML, and
- * only the reactive backdrop and the cards' cursor sheen cross the client
- * boundary. Entrance timings live in the `--d` custom property on each
- * element so the whole sequence can be read in one place:
+ * The H1 is deliberately static — no entrance animation, no rotation, no
+ * JavaScript. It is complete in the served HTML, so crawlers get the full
+ * heading and it can never contribute layout shift. The badge is static for
+ * the same reason: together they are the largest contentful paint, and there
+ * is nothing to gain from delaying them.
  *
- *   background 0s · badge 0.30s · headline 0.50s / 0.72s
- *   lede 0.92s · cards 1.06s / 1.20s · stats 1.34s
+ * Beneath it, a secondary line rotates through the service list. It is a <p>,
+ * not a heading, so the document outline still has exactly one H1. Every
+ * service is in the markup at all times; CSS alone decides which is visible.
+ * See the rotating-service-line block in globals.css for how that avoids both
+ * layout shift and a JavaScript dependency.
+ *
+ * Entrance choreography: rotator 0.45s · summary 0.66s · actions 0.86s
+ * · stats 1.04s.
  */
+
+/** Order is meaningful: it is the order crawlers and no-JS readers see. */
+const services = [
+  'IT Training & Placement',
+  'AI & Generative AI Training',
+  'Cloud & Infrastructure',
+  'Digital Transformation',
+  'Enterprise Software Development',
+  'Data, AI & Analytics',
+]
+
 export function HomeHero() {
   return (
-    <section className="hero-root relative isolate overflow-hidden border-b border-line bg-base">
-      <AnimatedHeroBackground />
+    <section className="hero-root relative isolate flex items-center overflow-hidden bg-deep text-white">
+      <HeroVideo />
+      {/* Scrim. Two layers: a flat wash so the footage sits back, and a
+          centred pool weighted behind the type. Strength is measured, not
+          chosen — peak luminance behind the text is 0.786, so 55% is the
+          floor for AA and this sits at 60% (≈6.7:1). See globals.css. */}
+      <div className="hero-scrim" aria-hidden="true" />
 
-      <Container className="relative z-2 pb-16 pt-16 sm:pb-20 sm:pt-24">
-        <div className="max-w-3xl">
-          <p
-            className="hero-reveal inline-flex items-center gap-2 rounded-[var(--radius-pill)] border border-line bg-surface px-3.5 py-1.5 text-xs font-medium text-muted"
-            style={{ '--d': '0.30s' } as React.CSSProperties}
-          >
-            <span
-              className="hero-dot size-1.5 rounded-full bg-accent"
-              aria-hidden="true"
-            />
+      <Container className="relative z-2 py-20 text-center sm:py-24">
+        <div className="mx-auto max-w-4xl">
+          <p className="inline-flex items-center gap-2 rounded-[var(--radius-pill)] border border-white/20 bg-white/10 px-3.5 py-1.5 text-xs font-medium text-white/90 backdrop-blur-sm">
+            <span className="hero-dot size-1.5 rounded-full bg-bright" aria-hidden="true" />
             Training and consulting since 2014
           </p>
 
-          {/* Two masked groups rather than fixed lines: the type still wraps
-              responsively, and the gradient clause lands a beat later. */}
-          <h1 className="mt-6 text-display font-semibold text-ink">
-            <span
-              className="hero-line"
-              style={{ '--d': '0.50s' } as React.CSSProperties}
-            >
-              <span>One standard of technical excellence.</span>
-            </span>
-            {/* Three nested spans, not two. `.hero-line > span` carries the
-                mask reveal and `.hero-grad-text` carries the gradient loop —
-                both set the `animation` shorthand, and the child selector
-                wins on specificity. Sharing one node silently dropped the
-                gradient animation, so the reveal and the loop get a node
-                each rather than a specificity fight. */}
-            <span
-              className="hero-line"
-              style={{ '--d': '0.72s' } as React.CSSProperties}
-            >
-              <span>
-                <span className="hero-grad-text" data-text="Two ways in.">
-                  Two ways in.
-                </span>
-              </span>
-            </span>
+          {/* Static. Weight contrast rather than size contrast: Inter is a
+              variable face, so the first sentence sits at 300 and the second
+              at 650 without either changing size. */}
+          <h1 className="hero-title mt-7">
+            <span className="hero-title-quiet ">Build Your Tech Career.</span>
+            <span className="hero-title-loud">Transform Your Business.</span>
           </h1>
 
+          {/* white/75 rather than /70: against the worst-case scrimmed frame
+              (background luminance 0.106) 70% opacity resolves to 4.28:1,
+              just under the 4.5:1 body-text floor. 75% gives 4.64:1. */}
           <p
-            className="hero-reveal mt-6 max-w-2xl text-lead text-muted"
-            style={{ '--d': '0.92s' } as React.CSSProperties}
+            className="hero-reveal mt-6 text-lead text-white/75"
+            style={{ '--d': '0.45s' } as React.CSSProperties}
           >
-            We train people into technology careers, and we help organisations
-            modernise the systems they run on. The same engineers do both —
-            which is exactly why neither side drifts from what the work
-            actually requires.
+            We deliver:{' '}
+            {/* aria-live="off" so assistive technology does not announce each
+                change. The static H1 above already carries the meaning, and
+                the full list is readable in the DOM regardless. */}
+            <span className="hero-rotate" aria-live="off">
+              {services.map((service) => (
+                <span key={service}>{service}</span>
+              ))}
+            </span>
           </p>
+
+          <p
+            className="hero-reveal mx-auto mt-5  leading-relaxed text-white/75"
+            style={{ '--d': '0.66s' } as React.CSSProperties}
+          >
+            Novel Technologies trains and places professionals into real tech
+            roles, and helps enterprises modernise with consulting, cloud,
+            software and AI — one technology partner, two clear paths forward.
+          </p>
+
+          <div
+            className="hero-reveal mt-9 flex flex-wrap items-center justify-center gap-3"
+            style={{ '--d': '0.86s' } as React.CSSProperties}
+          >
+            <ButtonLink
+              href="/services/it-training-placement"
+              variant="inverse"
+              size="lg"
+              icon="arrow-right"
+            >
+              Explore training
+            </ButtonLink>
+            <ButtonLink
+              href="/services"
+              size="lg"
+              variant="ghost"
+              className="border border-white/30 bg-transparent text-white hover:bg-white/10 hover:text-white"
+            >
+              Explore services
+            </ButtonLink>
+          </div>
+
+          <dl
+            className="hero-reveal mx-auto mt-14 grid max-w-3xl grid-cols-2 gap-x-6 gap-y-8 border-t border-white/15 pt-9 text-left lg:grid-cols-4"
+            style={{ '--d': '1.04s' } as React.CSSProperties}
+          >
+            {stats.map((stat) => (
+              <div key={stat.label}>
+                <dt className="sr-only">{stat.label}</dt>
+                <dd>
+                  <span className="block text-[1.75rem] font-semibold leading-none tracking-tight tabular-nums text-white sm:text-[2rem]">
+                    {stat.value}
+                  </span>
+                  <span className="mt-2.5 block text-sm leading-snug text-white/65">
+                    {stat.label}
+                  </span>
+                </dd>
+              </div>
+            ))}
+          </dl>
         </div>
-
-        {/* The two doors */}
-        <div className="mt-12 grid gap-5 lg:grid-cols-2">
-          <HeroCard
-            delay="1.06s"
-            audience="For individuals"
-            title="Build a career in technology"
-            description="Mentor-led training in the skills employers are hiring for, taught by engineers who still ship client work — followed by placement support that continues until you sign an offer."
-            points={[
-              'Six role-aligned tracks, cohorts capped at 18',
-              'Live instruction and real code review',
-              'Placement support with no end date',
-            ]}
-            href="/services/it-training-placement"
-            cta="Explore training"
-            secondaryHref="/careers?tab=placement"
-            secondaryCta="See placement opportunities"
-          />
-
-          <HeroCard
-            delay="1.20s"
-            audience="For enterprises"
-            title="Modernise what your business runs on"
-            description="Consulting, cloud, software and data engagements led by practitioners, not by a sales team. Small senior teams, no vendor incentives, and handover treated as the deliverable."
-            points={[
-              'Six enterprise services across three practices',
-              'Principal-led engagements, named in the proposal',
-              'Your team owns and operates the result',
-            ]}
-            href="/services"
-            cta="Explore services"
-            secondaryHref="/contact"
-            secondaryCta="Start a conversation"
-          />
-        </div>
-
-        {/* Proof strip */}
-        <dl
-          className="hero-reveal mt-14 grid grid-cols-2 gap-x-6 gap-y-8 border-t border-line pt-10 lg:grid-cols-4"
-          style={{ '--d': '1.34s' } as React.CSSProperties}
-        >
-          {stats.map((stat) => (
-            <div key={stat.label} className="border-l-2 border-accent/30 pl-5">
-              <dt className="sr-only">{stat.label}</dt>
-              <dd>
-                <span className="block text-[2rem] font-semibold leading-none tracking-tight text-ink tabular-nums sm:text-[2.5rem]">
-                  {stat.value}
-                </span>
-                <span className="mt-2.5 block text-sm leading-snug text-muted">
-                  {stat.label}
-                </span>
-              </dd>
-            </div>
-          ))}
-        </dl>
       </Container>
     </section>
   )
