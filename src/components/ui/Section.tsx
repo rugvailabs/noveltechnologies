@@ -88,6 +88,7 @@ export function SectionHeading({
   id,
   className,
   as: Tag = 'h2',
+  'data-reveal': dataReveal,
 }: {
   eyebrow?: string
   title: ReactNode
@@ -97,10 +98,18 @@ export function SectionHeading({
   id?: string
   className?: string
   as?: 'h1' | 'h2' | 'h3'
+  /**
+   * Scroll-reveal direction, forwarded to the root element. Declared
+   * explicitly because this component does not spread arbitrary props — an
+   * unforwarded attribute would fail silently, leaving the heading hidden
+   * forever once the reveal system arms.
+   */
+  'data-reveal'?: 'up' | 'left' | 'right'
 }) {
   const dark = tone === 'dark'
   return (
     <div
+      data-reveal={dataReveal}
       className={cn(
         'flex flex-col',
         align === 'center' && 'items-center text-center',

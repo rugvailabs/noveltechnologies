@@ -12,12 +12,18 @@ export function CtaBand({
   description,
   primary,
   secondary,
+  reveal = false,
 }: {
   eyebrow?: string
   title: string
   description: string
   primary: { label: string; href: string }
   secondary?: { label: string; href: string }
+  /**
+   * Opt into scroll reveal. Off by default so the inner pages, which render
+   * this band without the reveal system on the page, are unaffected.
+   */
+  reveal?: boolean
 }) {
   return (
     <section className="relative isolate overflow-hidden bg-deep">
@@ -32,7 +38,7 @@ export function CtaBand({
 
       <Container className="relative py-16 sm:py-20">
         <div className="flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-center">
-          <div className="max-w-2xl">
+          <div className="max-w-2xl" data-reveal={reveal ? 'up' : undefined}>
             {eyebrow ? (
               <div className="flex items-center gap-3">
                 <span className="brand-rule" aria-hidden="true" />
@@ -45,7 +51,10 @@ export function CtaBand({
             <p className="mt-4 text-lead text-white/70">{description}</p>
           </div>
 
-          <div className="flex shrink-0 flex-col gap-3 sm:flex-row">
+          <div
+            className="flex shrink-0 flex-col gap-3 sm:flex-row"
+            data-reveal={reveal ? 'up' : undefined}
+          >
             <ButtonLink href={primary.href} variant="inverse" size="lg" icon="arrow-right">
               {primary.label}
             </ButtonLink>
@@ -67,12 +76,15 @@ export function CtaBand({
 }
 
 /** Two-door closing CTA used on the home page and services overview. */
-export function DualCtaBand() {
+export function DualCtaBand({ reveal = false }: { reveal?: boolean }) {
   return (
     <section className="relative isolate overflow-hidden bg-deep">
       <div className="grid-field-dark absolute inset-0" aria-hidden="true" />
       <Container className="relative py-16 sm:py-24">
-        <div className="mx-auto max-w-2xl text-center">
+        <div
+          className="mx-auto max-w-2xl text-center"
+          data-reveal={reveal ? 'up' : undefined}
+        >
           <h2 className="text-h2 font-semibold text-white">
             Two ways in. Same standard either way.
           </h2>
@@ -83,8 +95,14 @@ export function DualCtaBand() {
           </p>
         </div>
 
-        <div className="mx-auto mt-12 grid max-w-4xl gap-5 sm:grid-cols-2">
-          <div className="rounded-[var(--radius-card)] border border-white/12 bg-white/[0.04] p-7">
+        <div
+          className="mx-auto mt-12 grid max-w-4xl gap-5 sm:grid-cols-2"
+          data-reveal-group={reveal ? '' : undefined}
+        >
+          <div
+            className="rounded-[var(--radius-card)] border border-white/12 bg-white/[0.04] p-7"
+            data-reveal={reveal ? 'up' : undefined}
+          >
             <p className="text-xs font-semibold uppercase tracking-[0.14em] text-bright">
               For individuals
             </p>
@@ -105,7 +123,10 @@ export function DualCtaBand() {
             </ButtonLink>
           </div>
 
-          <div className="rounded-[var(--radius-card)] border border-white/12 bg-white/[0.04] p-7">
+          <div
+            className="rounded-[var(--radius-card)] border border-white/12 bg-white/[0.04] p-7"
+            data-reveal={reveal ? 'up' : undefined}
+          >
             <p className="text-xs font-semibold uppercase tracking-[0.14em] text-bright">
               For enterprises
             </p>

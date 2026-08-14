@@ -76,7 +76,34 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${inter.variable} ${jetbrains.variable}`}>
+    <html
+      lang="en"
+      className={`${inter.variable} ${jetbrains.variable}`}
+      // The script below adds a class to this element before React hydrates,
+      // so the client's className legitimately differs from the server's.
+      // This is the documented escape hatch for pre-hydration DOM mutation
+      // (the same pattern theme scripts use). It suppresses the warning for
+      // THIS element's own attributes only — one level deep — so real
+      // mismatches anywhere in the tree are still reported.
+      suppressHydrationWarning
+    >
+      <head>
+        {/*
+          Arms the scroll-reveal hidden state before first paint.
+
+          Content is authored visible; this class is what hides it. So if
+          JavaScript is disabled or fails, the class is never added and every
+          section renders normally — rather than a blank page below the hero.
+          Running it here (not in an effect) means no flash of visible content
+          before it hides. Skipped entirely under reduced motion.
+        */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('js-reveal')}}catch(e){}",
+          }}
+        />
+      </head>
       <body className="flex min-h-dvh flex-col bg-base antialiased">
         <a
           href="#main"

@@ -89,6 +89,12 @@
   /* Slight overshoot — used for the hero cards' hover lift so they settle
      rather than stop dead. Kept mild; this is not a bouncy interface. */
   --ease-spring: cubic-bezier(0.34, 1.4, 0.5, 1);
+  /* Scroll reveals only. Gentler than out-quint, which front-loads most of
+     its travel and reads as a snap over a longer duration. This distributes
+     the movement more evenly, so a 900ms reveal glides instead of darting
+     and then floating. Deliberately a separate token: out-quint still drives
+     the hero, and that timing is not being changed. */
+  --ease-reveal: cubic-bezier(0.33, 1, 0.68, 1);
 }
 
 /* ==========================================================================
@@ -758,6 +764,84 @@
 
     .hero-card:hover .hero-card-list li {
       transform: none;
+    }
+  }
+}
+
+/* ==========================================================================
+   Scroll reveal
+   --------------------------------------------------------------------------
+   Applied to content below the hero. The hero keeps its own load
+   choreography and is never tagged.
+
+   Elements are VISIBLE by default. The hidden state only applies under
+   `html.js-reveal`, a class added by an inline script in layout.tsx that runs
+   before first paint — and only when JavaScript is alive and the user has not
+   asked for reduced motion.
+
+   That ordering matters: if elements shipped hidden and JS failed, was
+   blocked, or the observer never fired, every section below the hero would
+   render blank, and crawlers would see the same. This way, no JS simply means
+   no animation.
+
+   Directions:
+     up     default — most text and cards
+     left   text column of a two-column split, entering from its own side
+     right  the companion column of that split
+   ========================================================================== */
+
+@layer components {
+  html.js-reveal [data-reveal] {
+    opacity: 0;
+    will-change: opacity, transform;
+  }
+
+  html.js-reveal [data-reveal='up'] {
+    transform: translateY(24px);
+  }
+
+  /* 28px rather than 24px: lateral movement reads less at the same distance. */
+  html.js-reveal [data-reveal='left'] {
+    transform: translateX(-28px);
+  }
+
+  html.js-reveal [data-reveal='right'] {
+    transform: translateX(28px);
+  }
+
+  /* Below lg the split sections stack into one column, so horizontal entry no
+     longer describes the layout — it just looks like sideways drift. Collapse
+     both directions to the default rise. */
+  @media (max-width: 1023px) {
+    html.js-reveal [data-reveal='left'],
+    html.js-reveal [data-reveal='right'] {
+      transform: translateY(24px);
+    }
+  }
+
+  html.js-reveal [data-reveal].is-revealed {
+    opacity: 1;
+    transform: none;
+    /* Opacity runs a touch longer than the movement, so an element has
+       settled into place while still finishing its fade — the tail reads as
+       softer than matching both durations exactly. */
+    transition:
+      opacity 1000ms var(--ease-reveal),
+      transform 900ms var(--ease-reveal);
+    /* A short beat before anything moves, so a reveal feels deliberate
+       rather than tripped. --reveal-delay is the per-item stagger, set by
+       RevealOnScroll for elements inside a [data-reveal-group]. */
+    transition-delay: calc(90ms + var(--reveal-delay, 0ms));
+  }
+
+  /* Belt and braces: the global reduced-motion rule near the top of this file
+     already collapses transitions, but this guarantees the end state even if
+     the arming script somehow ran. */
+  @media (prefers-reduced-motion: reduce) {
+    [data-reveal] {
+      opacity: 1 !important;
+      transform: none !important;
+      transition: none !important;
     }
   }
 }

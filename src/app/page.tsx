@@ -3,6 +3,7 @@ import Link from 'next/link'
 
 import { CtaBand, DualCtaBand } from '@/components/sections/CtaBand'
 import { HomeHero } from '@/components/sections/HomeHero'
+import { RevealOnScroll } from '@/components/sections/RevealOnScroll'
 import { TestimonialGrid } from '@/components/sections/Testimonials'
 import { FaqSchema } from '@/components/seo/JsonLd'
 import { Accordion } from '@/components/ui/Accordion'
@@ -31,13 +32,17 @@ export default function HomePage() {
 
   return (
     <>
+      {/* Hero is deliberately excluded from the reveal system — it keeps its
+          own on-load choreography. Everything below reveals on scroll. */}
       <HomeHero />
+      <RevealOnScroll />
 
       {/* ---------------------------------------------------------------- */}
       {/* Services by category                                              */}
       {/* ---------------------------------------------------------------- */}
       <Section tone="surface" spacing="normal" ariaLabelledby="services-heading">
         <SectionHeading
+          data-reveal="up"
           id="services-heading"
           eyebrow="What we do"
           title="Eight services across three practices"
@@ -49,7 +54,10 @@ export default function HomePage() {
             const items = servicesByCategory(category.id)
             return (
               <div key={category.id}>
-                <div className="flex flex-col gap-3 border-b border-line pb-5 sm:flex-row sm:items-end sm:justify-between">
+                <div
+                  className="flex flex-col gap-3 border-b border-line pb-5 sm:flex-row sm:items-end sm:justify-between"
+                  data-reveal="up"
+                >
                   <div className="flex items-start gap-3.5">
                     <span
                       className="mt-0.5 inline-flex size-10 shrink-0 items-center justify-center rounded-lg bg-base text-accent ring-1 ring-inset ring-line"
@@ -75,9 +83,12 @@ export default function HomePage() {
                   </div>
                 </div>
 
-                <ul className="mt-7 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+                <ul
+                  className="mt-7 grid gap-5 md:grid-cols-2 lg:grid-cols-3"
+                  data-reveal-group
+                >
                   {items.map((service) => (
-                    <li key={service.slug} className="flex">
+                    <li key={service.slug} className="flex" data-reveal="up">
                       <LinkCard
                         className="w-full"
                         href={`/services/${service.slug}`}
@@ -94,7 +105,7 @@ export default function HomePage() {
           })}
         </div>
 
-        <div className="mt-12">
+        <div className="mt-12" data-reveal="up">
           <ButtonLink href="/services" variant="secondary" icon="arrow-right">
             Compare all services
           </ButtonLink>
@@ -106,7 +117,7 @@ export default function HomePage() {
       {/* ---------------------------------------------------------------- */}
       <Section spacing="normal" ariaLabelledby="why-heading">
         <div className="grid gap-14 lg:grid-cols-[0.9fr_1.1fr]">
-          <div>
+          <div data-reveal="left">
             <SectionHeading
               id="why-heading"
               eyebrow="Why both"
@@ -135,11 +146,12 @@ export default function HomePage() {
             </div>
           </div>
 
-          <ul className="grid gap-5 sm:grid-cols-2">
+          <ul className="grid gap-5 sm:grid-cols-2" data-reveal-group>
             {differentiators.map((item) => (
               <li
                 key={item.title}
                 className="rounded-[var(--radius-card)] border border-line bg-base p-6 shadow-[var(--shadow-subtle)]"
+                data-reveal="right"
               >
                 <span
                   className="inline-flex size-10 items-center justify-center rounded-lg bg-accent-50 text-accent ring-1 ring-inset ring-accent-100"
@@ -161,7 +173,10 @@ export default function HomePage() {
       {/* Industries                                                        */}
       {/* ---------------------------------------------------------------- */}
       <Section tone="surface" spacing="normal" ariaLabelledby="industries-heading">
-        <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+        <div
+          className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between"
+          data-reveal="up"
+        >
           <SectionHeading
             id="industries-heading"
             eyebrow="Sector experience"
@@ -178,9 +193,12 @@ export default function HomePage() {
           </ButtonLink>
         </div>
 
-        <ul className="mt-12 grid gap-px overflow-hidden rounded-[var(--radius-card)] border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
+        <ul
+          className="mt-12 grid gap-px overflow-hidden rounded-[var(--radius-card)] border border-line bg-line sm:grid-cols-2 lg:grid-cols-4"
+          data-reveal-group
+        >
           {industries.map((industry) => (
-            <li key={industry.slug}>
+            <li key={industry.slug} data-reveal="up">
               <Link
                 href={`/industries#${industry.slug}`}
                 className="group flex h-full flex-col bg-base p-6 transition-colors hover:bg-accent-50"
@@ -207,13 +225,14 @@ export default function HomePage() {
       {/* ---------------------------------------------------------------- */}
       <Section spacing="normal" ariaLabelledby="testimonials-heading">
         <SectionHeading
+          data-reveal="up"
           id="testimonials-heading"
           eyebrow="In their words"
           title="From both sides of the business"
           description="Graduates who were placed, and clients who kept calling us back — including one who came back because we told them to cancel a programme."
         />
         <div className="mt-12">
-          <TestimonialGrid items={testimonials} />
+          <TestimonialGrid items={testimonials} reveal />
         </div>
       </Section>
 
@@ -221,7 +240,10 @@ export default function HomePage() {
       {/* Insights                                                          */}
       {/* ---------------------------------------------------------------- */}
       <Section tone="surface" spacing="normal" ariaLabelledby="insights-heading">
-        <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+        <div
+          className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between"
+          data-reveal="up"
+        >
           <SectionHeading
             id="insights-heading"
             eyebrow="Insights"
@@ -238,9 +260,9 @@ export default function HomePage() {
           </ButtonLink>
         </div>
 
-        <ul className="mt-12 grid gap-5 md:grid-cols-3">
+        <ul className="mt-12 grid gap-5 md:grid-cols-3" data-reveal-group>
           {highlighted.map((post) => (
-            <li key={post.slug} className="flex">
+            <li key={post.slug} className="flex" data-reveal="up">
               <LinkCard
                 className="w-full"
                 href={`/blog/${post.slug}`}
@@ -265,12 +287,13 @@ export default function HomePage() {
       <Section spacing="normal" ariaLabelledby="faq-heading">
         <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr]">
           <SectionHeading
+            data-reveal="left"
             id="faq-heading"
             eyebrow="Common questions"
             title="The things people ask first"
             description="Longer answers live on the service and contact pages."
           />
-          <div>
+          <div data-reveal="right">
             <Accordion items={homeFaqs} name="home-faq" />
             <p className="mt-6 text-sm text-muted">
               Something else?{' '}
@@ -286,9 +309,10 @@ export default function HomePage() {
         </div>
       </Section>
 
-      <DualCtaBand />
+      <DualCtaBand reveal />
 
       <CtaBand
+        reveal
         eyebrow="Not sure which side you need"
         title="Start with the question, not the service"
         description="Most useful conversations begin with a problem rather than a product. Tell us what you are trying to do and we will point you to the right half of the business — including when that is neither."

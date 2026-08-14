@@ -8,9 +8,22 @@ import { initials } from '@/lib/utils'
  * photography — an invented headshot next to an invented name would be a
  * fabricated person, and initials read as deliberate rather than missing.
  */
-export function TestimonialGrid({ items }: { items: Testimonial[] }) {
+export function TestimonialGrid({
+  items,
+  reveal = false,
+}: {
+  items: Testimonial[]
+  /**
+   * Opt into scroll reveal. Off by default so any future use on a page
+   * without the reveal system stays visible.
+   */
+  reveal?: boolean
+}) {
   return (
-    <ul className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+    <ul
+      className="grid gap-5 md:grid-cols-2 lg:grid-cols-3"
+      data-reveal-group={reveal ? '' : undefined}
+    >
       {items.map((item) => (
         <li
           key={item.name}
@@ -18,6 +31,7 @@ export function TestimonialGrid({ items }: { items: Testimonial[] }) {
           // so without it the card refuses to shrink below its min-content
           // width and overflows the track on narrow viewports.
           className="flex min-w-0 flex-col rounded-[var(--radius-card)] border border-line bg-base p-6 shadow-[var(--shadow-subtle)]"
+          data-reveal={reveal ? 'up' : undefined}
         >
           <Icon
             name="quote"
