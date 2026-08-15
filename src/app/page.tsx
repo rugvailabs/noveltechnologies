@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 
-import { CtaBand, DualCtaBand } from '@/components/sections/CtaBand'
+import { DualCtaBand } from '@/components/sections/CtaBand'
 import { HomeHero } from '@/components/sections/HomeHero'
 import { RevealOnScroll } from '@/components/sections/RevealOnScroll'
 import { FaqSchema } from '@/components/seo/JsonLd'
@@ -325,17 +325,11 @@ export default function HomePage() {
         </div>
       </Section>
 
-      <DualCtaBand reveal />
-
-      <CtaBand
-        reveal
-        surface="gradient"
-        eyebrow="Not sure which side you need"
-        title="Start with the question, not the service"
-        description="Most useful conversations begin with a problem rather than a product. Tell us what you are trying to do and we will point you to the right half of the business — including when that is neither."
-        primary={{ label: 'Talk to our team', href: '/contact' }}
-        secondary={{ label: 'About Novel Technologies', href: '/about' }}
-      />
+      {/* A second CTA band sat here duplicating this one — same primary
+          action, same argument, immediately after it. Removed. Its only
+          unique element was the link to /about, which now hangs off the
+          band above via `aboutLink`. */}
+      <DualCtaBand reveal aboutLink />
 
       <FaqSchema items={homeFaqs} />
     </>

@@ -1,4 +1,7 @@
+import Link from 'next/link'
+
 import { ButtonLink } from '@/components/ui/Button'
+import { Icon } from '@/components/ui/Icon'
 import { Container } from '@/components/ui/Section'
 import { cn } from '@/lib/utils'
 
@@ -113,10 +116,18 @@ export function CtaBand({
 export function DualCtaBand({
   reveal = false,
   surface = 'deep',
+  aboutLink = false,
 }: {
   reveal?: boolean
   /** See CtaBand — the ramp stops at `accent` so labels stay above 4.5:1. */
   surface?: 'deep' | 'gradient'
+  /**
+   * Adds a quiet link to /about beneath the two cards. Off by default: this
+   * exists because the home page's second CTA band was removed as a
+   * duplicate, and that band held the only route to /about from the bottom of
+   * the page. The services page has its own paths there and does not need it.
+   */
+  aboutLink?: boolean
 }) {
   const gradient = surface === 'gradient'
   return (
@@ -225,6 +236,26 @@ export function DualCtaBand({
             </ButtonLink>
           </div>
         </div>
+
+        {aboutLink ? (
+          <p
+            className="mt-10 text-center"
+            data-reveal={reveal ? 'up' : undefined}
+          >
+            <Link
+              href="/about"
+              className={cn(
+                'inline-flex items-center gap-1.5 rounded-md text-sm font-semibold transition-colors',
+                gradient
+                  ? 'text-white hover:text-white/80'
+                  : 'text-bright hover:text-white',
+              )}
+            >
+              About Novel Technologies
+              <Icon name="arrow-right" className="size-4" />
+            </Link>
+          </p>
+        ) : null}
       </Container>
     </section>
   )
