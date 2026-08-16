@@ -79,27 +79,15 @@ export function PageHero({
   facts?: { label: string; value: string }[]
 }) {
   return (
-    <section className="relative isolate overflow-hidden bg-deep">
-      {/* Decorative ground */}
+    <section className="deep-ground relative isolate overflow-hidden">
+      {/* Decorative ground. The blurred radial that used to sit here — the one
+          inline hex pair in this file — is now part of `.deep-ground`, which
+          builds the whole surface from three offset stops plus grain rather
+          than a flat fill with one bloom on top. */}
       <div className="grid-field-dark absolute inset-0" aria-hidden="true" />
-      <div
-        className="absolute -right-40 -top-56 size-[42rem] rounded-full opacity-25 blur-3xl"
-        style={{
-          background:
-            'radial-gradient(circle, #00A0E0 0%, #0868C4 40%, transparent 70%)',
-        }}
-        aria-hidden="true"
-      />
-      <div
-        className="absolute inset-x-0 bottom-0 h-px"
-        style={{
-          background:
-            'linear-gradient(90deg, transparent, #0868C4 30%, #00A0E0 70%, transparent)',
-        }}
-        aria-hidden="true"
-      />
+      <div className="edge-rule absolute inset-x-0 bottom-0 h-px" aria-hidden="true" />
 
-      <Container className="relative py-14 sm:py-20">
+      <Container className="relative py-[var(--space-section-compact)]">
         {crumbs ? (
           <div className="mb-8">
             <Breadcrumbs items={crumbs} tone="dark" />
@@ -110,29 +98,32 @@ export function PageHero({
           {eyebrow ? (
             <div className="flex items-center gap-3">
               <span className="brand-rule" aria-hidden="true" />
-              <span className="text-xs font-semibold uppercase tracking-[0.14em] text-bright">
-                {eyebrow}
-              </span>
+              <span className="eyebrow text-bright">{eyebrow}</span>
             </div>
           ) : null}
 
           <h1 className="mt-5 text-h1 font-semibold text-white">{title}</h1>
 
           {description ? (
-            <p className="mt-5 text-lead text-white/70">{description}</p>
+            <p className="measure-lead mt-5 text-lead text-white/70">
+              {description}
+            </p>
           ) : null}
 
           {children ? <div className="mt-8">{children}</div> : null}
         </div>
 
+        {/* The facts are data, so the values are set in the mono face with
+            tabular figures — a row of "6–12 weeks", "12–18 people", "10 days"
+            lines up on the digit instead of drifting. The cells sit on a
+            translucent deep so they read as inset panels in the ground rather
+            than as opaque tiles pasted over it. */}
         {facts?.length ? (
-          <dl className="mt-12 grid gap-px overflow-hidden rounded-[var(--radius-card)] border border-white/10 bg-white/10 sm:grid-cols-2 lg:grid-cols-4">
+          <dl className="mt-[var(--space-block)] grid gap-px overflow-hidden rounded-[var(--radius-card)] border border-white/10 bg-white/10 sm:grid-cols-2 lg:grid-cols-4">
             {facts.map((fact) => (
-              <div key={fact.label} className="bg-deep px-5 py-4">
-                <dt className="text-xs font-semibold uppercase tracking-[0.12em] text-bright">
-                  {fact.label}
-                </dt>
-                <dd className="mt-1.5 text-[0.9375rem] font-medium text-white">
+              <div key={fact.label} className="bg-deep/85 px-5 py-4">
+                <dt className="eyebrow text-bright">{fact.label}</dt>
+                <dd className="mt-1.5 font-mono text-[0.9375rem] font-medium tabular-nums text-white">
                   {fact.value}
                 </dd>
               </div>

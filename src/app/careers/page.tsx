@@ -67,7 +67,7 @@ export default function CareersPage() {
         title="Not sure which of these applies to you"
         description="If you are considering a career change, start with an admissions conversation. If you are an experienced engineer looking at our own openings, apply directly — we read every application."
         primary={{ label: 'Contact us', href: '/contact' }}
-        secondary={{ label: 'Explore training', href: '/services/it-training-placement' }}
+        secondary={{ label: 'Explore training', href: '/services/it-training' }}
       />
 
       <BreadcrumbSchema items={crumbs} />
@@ -82,7 +82,7 @@ export default function CareersPage() {
 function TeamPanel() {
   return (
     <>
-      <Section tone="base" texture="glow" spacing="normal">
+      <Section tone="base" texture="glow" spacing="default">
         <SectionHeading
           eyebrow="Join our team"
           title="Most technical roles here include teaching"
@@ -91,9 +91,9 @@ function TeamPanel() {
         />
 
         {/* Benefits */}
-      <ul className="mt-12 grid gap-px overflow-hidden rounded-[var(--radius-card)] border border-line bg-line md:grid-cols-2 lg:grid-cols-3">
+      <ul className="mt-[var(--space-block)] grid gap-px overflow-hidden rounded-[var(--radius-card)] border border-line bg-line md:grid-cols-2 lg:grid-cols-3">
         {benefits.map((benefit) => (
-          <li key={benefit.title} className="bg-base p-6">
+          <li key={benefit.title} className="bg-base p-[var(--space-card)]">
             <span
               className="inline-flex size-10 items-center justify-center rounded-lg bg-accent-50 text-accent ring-1 ring-inset ring-accent-100"
               aria-hidden="true"
@@ -101,7 +101,7 @@ function TeamPanel() {
               <Icon name={benefit.icon} className="size-5" />
             </span>
             <h3 className="mt-4 font-semibold text-ink">{benefit.title}</h3>
-            <p className="mt-2 text-sm leading-relaxed text-muted">
+            <p className="mt-2 text-sm leading-[1.5] text-muted">
               {benefit.description}
             </p>
           </li>
@@ -109,12 +109,12 @@ function TeamPanel() {
         </ul>
       </Section>
 
-      <Section tone="cool" texture="grid" spacing="normal">
+      <Section tone="surface" texture="grid" spacing="default">
         <h3 className="text-h3 font-semibold text-ink">Open roles</h3>
         <ul className="mt-8 space-y-4">
           {openRoles.map((role) => (
             <li key={role.id}>
-              <article className="rounded-[var(--radius-card)] border border-line bg-base p-6 shadow-[var(--shadow-subtle)] transition-[border-color,box-shadow] hover:border-accent-200 hover:shadow-[var(--shadow-card)]">
+              <article className="elev-resting rounded-[var(--radius-card)] bg-base p-[var(--space-card)]">
                 <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
                   <div className="min-w-0">
                     <div className="flex flex-wrap items-center gap-2.5">
@@ -123,7 +123,7 @@ function TeamPanel() {
                       </h4>
                       <Badge tone="accent">{role.team}</Badge>
                     </div>
-                    <p className="mt-2.5 max-w-2xl text-[0.9375rem] leading-relaxed text-muted">
+                    <p className="mt-2.5 max-w-2xl text-[0.9375rem] leading-[1.6] text-muted">
                       {role.summary}
                     </p>
                     <ul className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-muted">
@@ -156,14 +156,14 @@ function TeamPanel() {
 
                 <div className="mt-6 grid gap-6 border-t border-line pt-6 sm:grid-cols-2">
                   <div>
-                    <h5 className="text-xs font-semibold uppercase tracking-[0.12em] text-ink">
+                    <h5 className="eyebrow text-ink">
                       What you would do
                     </h5>
                     <ul className="mt-3 space-y-2">
                       {role.responsibilities.map((item) => (
                         <li
                           key={item}
-                          className="flex gap-2.5 text-sm leading-relaxed text-muted"
+                          className="flex gap-2.5 text-sm leading-[1.5] text-muted"
                         >
                           <Icon
                             name="check"
@@ -176,14 +176,14 @@ function TeamPanel() {
                     </ul>
                   </div>
                   <div>
-                    <h5 className="text-xs font-semibold uppercase tracking-[0.12em] text-ink">
+                    <h5 className="eyebrow text-ink">
                       What we are looking for
                     </h5>
                     <ul className="mt-3 space-y-2">
                       {role.requirements.map((item) => (
                         <li
                           key={item}
-                          className="flex gap-2.5 text-sm leading-relaxed text-muted"
+                          className="flex gap-2.5 text-sm leading-[1.5] text-muted"
                         >
                           <Icon
                             name="check"
@@ -204,14 +204,14 @@ function TeamPanel() {
 
       {/* Hiring process. The section now provides the surface the bordered
           card used to, so the card chrome has gone. */}
-      <Section tone="wash" spacing="normal">
+      <Section tone="base" spacing="default">
         <h3 className="text-h3 font-semibold text-ink">Our hiring process</h3>
         <p className="mt-2 max-w-2xl text-[0.9375rem] text-muted">
           Five steps, roughly three weeks end to end. No unpaid work, no
           take-home longer than two hours, and an answer either way.
         </p>
 
-        <ol className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-5">
+        <ol className="mt-[var(--space-block)] grid gap-6 sm:grid-cols-2 lg:grid-cols-5">
           {hiringProcess.map((step, index) => (
             <li key={step.title}>
               <span
@@ -223,7 +223,7 @@ function TeamPanel() {
               <h4 className="mt-3 text-sm font-semibold text-ink">
                 {step.title}
               </h4>
-              <p className="mt-1.5 text-sm leading-relaxed text-muted">
+              <p className="mt-1.5 text-sm leading-[1.5] text-muted">
                 {step.description}
               </p>
             </li>
@@ -241,7 +241,7 @@ function TeamPanel() {
 function PlacementPanel() {
   return (
     <>
-      <Section tone="base" texture="glow" spacing="normal">
+      <Section tone="surface" texture="glow" spacing="default">
         <SectionHeading
           eyebrow="Placement opportunities"
           title="Roles we are actively staffing"
@@ -249,7 +249,7 @@ function PlacementPanel() {
           as="h2"
         />
 
-        <div className="mt-8 flex flex-wrap items-center gap-3 rounded-lg border border-accent-100 bg-accent-50 p-4">
+        <div className="mt-8 flex flex-wrap items-center gap-3 rounded-lg border border-accent-100 bg-accent-50 p-[var(--space-control)]">
           <Icon name="shield-check" className="size-5 shrink-0 text-accent" />
           <p className="text-sm text-accent-800">
             We never charge candidates a placement fee, and we disclose to
@@ -258,11 +258,11 @@ function PlacementPanel() {
         </div>
       </Section>
 
-      <Section tone="cool" texture="grid" spacing="normal">
-        <ul className="grid gap-5 md:grid-cols-2">
+      <Section tone="base" texture="grid" spacing="default">
+        <ul className="grid gap-[var(--space-grid-gap)] md:grid-cols-2">
         {placementRoles.map((role) => (
           <li key={role.id}>
-            <article className="flex h-full flex-col rounded-[var(--radius-card)] border border-line bg-base p-6 shadow-[var(--shadow-subtle)] transition-[border-color,box-shadow] hover:border-accent-200 hover:shadow-[var(--shadow-card)]">
+            <article className="flex h-full flex-col elev-resting rounded-[var(--radius-card)] bg-base p-[var(--space-card)]">
               <div className="flex items-start justify-between gap-3">
                 <h3 className="text-[1.0625rem] font-semibold text-ink">
                   {role.title}
@@ -270,7 +270,7 @@ function PlacementPanel() {
                 <Badge tone="accent">{role.experience}</Badge>
               </div>
 
-              <p className="mt-2.5 flex-1 text-sm leading-relaxed text-muted">
+              <p className="mt-2.5 flex-1 text-sm leading-[1.5] text-muted">
                 {role.summary}
               </p>
 
@@ -323,11 +323,11 @@ function PlacementPanel() {
         </ul>
       </Section>
 
-      <Section tone="wash" spacing="normal">
+      <Section tone="surface" spacing="default">
         <h3 className="text-h3 font-semibold text-ink">
           Not qualified for these yet?
         </h3>
-        <p className="mt-3 max-w-2xl text-[0.9375rem] leading-relaxed text-muted">
+        <p className="mt-3 max-w-2xl text-[0.9375rem] leading-[1.6] text-muted">
           That is the normal starting point, and it is what the training
           programmes exist for. Most people in these placements were in a
           different career eighteen months earlier. Start with an admissions
@@ -336,7 +336,7 @@ function PlacementPanel() {
         </p>
         <div className="mt-6 flex flex-wrap gap-3">
           <ButtonLink
-            href="/services/it-training-placement"
+            href="/services/it-training"
             icon="arrow-right"
           >
             Explore IT training

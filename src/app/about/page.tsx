@@ -6,6 +6,7 @@ import { BreadcrumbSchema } from '@/components/seo/JsonLd'
 import { Icon } from '@/components/ui/Icon'
 import { Section, SectionHeading } from '@/components/ui/Section'
 import { mission, story, timeline, values } from '@/content/company'
+import { cn } from '@/lib/utils'
 
 export const metadata: Metadata = {
   title: 'About',
@@ -33,7 +34,7 @@ export default function AboutPage() {
       <Section
         tone="base"
         texture="glow"
-        spacing="normal"
+        spacing="default"
         ariaLabelledby="story-heading"
       >
         <div className="grid gap-14 lg:grid-cols-[0.85fr_1.15fr]">
@@ -61,11 +62,11 @@ export default function AboutPage() {
       </Section>
 
       {/* Mission */}
-      <Section tone="deep" spacing="normal" ariaLabelledby="mission-heading">
+      <Section tone="deep" spacing="default" ariaLabelledby="mission-heading">
         <div className="mx-auto max-w-3xl text-center">
           <div className="flex items-center justify-center gap-3">
             <span className="brand-rule" aria-hidden="true" />
-            <span className="text-xs font-semibold uppercase tracking-[0.14em] text-bright">
+            <span className="eyebrow text-bright">
               Our mission
             </span>
           </div>
@@ -80,7 +81,7 @@ export default function AboutPage() {
       </Section>
 
       {/* Values */}
-      <Section tone="wash" spacing="normal" ariaLabelledby="values-heading">
+      <Section tone="surface" spacing="default" ariaLabelledby="values-heading">
         <SectionHeading
           id="values-heading"
           eyebrow="How we operate"
@@ -88,9 +89,9 @@ export default function AboutPage() {
           description="These are operating constraints rather than aspirations — each one costs us something, which is the only reason they are worth stating."
         />
 
-        <ul className="mt-12 grid gap-px overflow-hidden rounded-[var(--radius-card)] border border-line bg-line md:grid-cols-2 lg:grid-cols-3">
+        <ul className="mt-[var(--space-block)] grid gap-px overflow-hidden rounded-[var(--radius-card)] border border-line bg-line md:grid-cols-2 lg:grid-cols-3">
           {values.map((value) => (
-            <li key={value.title} className="flex flex-col bg-base p-7">
+            <li key={value.title} className="flex flex-col bg-base p-[var(--space-card-feature)]">
               <span
                 className="inline-flex size-11 items-center justify-center rounded-lg bg-accent-50 text-accent ring-1 ring-inset ring-accent-100"
                 aria-hidden="true"
@@ -100,7 +101,7 @@ export default function AboutPage() {
               <h3 className="mt-5 text-[1.0625rem] font-semibold text-ink">
                 {value.title}
               </h3>
-              <p className="mt-2.5 text-sm leading-relaxed text-muted">
+              <p className="mt-2.5 text-sm leading-[1.5] text-muted">
                 {value.description}
               </p>
             </li>
@@ -110,9 +111,9 @@ export default function AboutPage() {
 
       {/* Timeline */}
       <Section
-        tone="cool"
+        tone="base"
         texture="grid"
-        spacing="normal"
+        spacing="default"
         ariaLabelledby="timeline-heading"
       >
         <SectionHeading
@@ -121,21 +122,23 @@ export default function AboutPage() {
           title="Eleven years, in order"
         />
 
-        <ol className="mt-12 space-y-0">
+        <ol className="mt-[var(--space-block)] space-y-0">
           {timeline.map((entry, index) => (
             <li
               key={entry.year}
               className="relative grid gap-3 border-l-2 border-line pb-10 pl-8 last:border-transparent last:pb-0 sm:grid-cols-[7rem_1fr] sm:gap-8"
             >
-              {/* Node */}
+              {/* Node. The two brand hexes that used to be written inline here
+                  were the last colour values declared outside the theme file;
+                  `brand-rule` already carries exactly this accent → bright
+                  ramp, so the current entry reuses it. */}
               <span
-                className="absolute -left-[7px] top-1.5 size-3 rounded-full ring-4 ring-surface"
-                style={{
-                  background:
-                    index === timeline.length - 1
-                      ? 'linear-gradient(135deg,#0868C4,#00A0E0)'
-                      : '#C9D6E6',
-                }}
+                className={cn(
+                  'absolute -left-[7px] top-1.5 size-3 rounded-full ring-4 ring-surface',
+                  index === timeline.length - 1
+                    ? 'brand-fill'
+                    : 'bg-line-strong',
+                )}
                 aria-hidden="true"
               />
               <div className="font-mono text-sm font-medium tracking-tight text-accent">
@@ -143,7 +146,7 @@ export default function AboutPage() {
               </div>
               <div>
                 <h3 className="font-semibold text-ink">{entry.title}</h3>
-                <p className="mt-2 max-w-2xl text-[0.9375rem] leading-relaxed text-muted">
+                <p className="mt-2 max-w-2xl text-[0.9375rem] leading-[1.6] text-muted">
                   {entry.description}
                 </p>
               </div>

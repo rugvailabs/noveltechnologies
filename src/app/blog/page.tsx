@@ -29,7 +29,7 @@ export default function BlogPage() {
         crumbs={crumbs}
       />
 
-      <Section tone="base" texture="glow" spacing="normal">
+      <Section tone="base" texture="glow" spacing="default">
         <div className="flex flex-col gap-6 border-b border-line pb-8 sm:flex-row sm:items-center sm:justify-between">
           <CategoryNav categories={categories} active="All" />
           <p className="text-sm text-muted">
@@ -37,7 +37,7 @@ export default function BlogPage() {
           </p>
         </div>
 
-        <div className="mt-12">
+        <div className="mt-[var(--space-block)]">
           <PostGrid posts={posts} featureFirst />
         </div>
       </Section>

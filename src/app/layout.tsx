@@ -30,7 +30,7 @@ export const metadata: Metadata = {
   description: site.description,
   applicationName: site.name,
   keywords: [
-    'IT training and placement',
+    'IT training',
     'AI and GenAI training',
     'IT consulting',
     'digital transformation',
@@ -44,18 +44,37 @@ export const metadata: Metadata = {
   publisher: site.legalName,
   formatDetection: { telephone: true, address: false, email: true },
   alternates: { canonical: '/' },
+  /*
+   * Shared social card. Every page inherits this and can override per-page via
+   * its own `openGraph` / `twitter` metadata.
+   *
+   * INTERIM ASSET. `novel-tech-lockup.png` is 410×320 — it resolves and is
+   * better than the bare text card that shipped before, but it is below the
+   * 1200×630 that LinkedIn, Slack and X expect, so it will render small and
+   * may be cropped. Replace with a purpose-made 1200×630 image and update the
+   * width/height below. See the report for what is needed.
+   */
   openGraph: {
     type: 'website',
-    locale: 'en_US',
+    locale: 'en_GB',
     url: site.url,
     siteName: site.name,
     title: `${site.name} — Technology Training & Enterprise Consulting`,
     description: site.description,
+    images: [
+      {
+        url: '/novel-tech-lockup.png',
+        width: 410,
+        height: 320,
+        alt: `${site.name} logo`,
+      },
+    ],
   },
   twitter: {
     card: 'summary_large_image',
     title: `${site.name} — Technology Training & Enterprise Consulting`,
     description: site.description,
+    images: ['/novel-tech-lockup.png'],
   },
   robots: {
     index: true,
@@ -77,7 +96,12 @@ export default function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html
-      lang="en"
+      // en-GB, not en-US: `lang` describes the content, and the prose is
+      // consistently British (modernising, optimisation, programme,
+      // organisation). The registered office is in Dover, Delaware, so this is
+      // still flagged for a human decision — if the copy moves to US
+      // spellings, this and the openGraph locale change with it.
+      lang="en-GB"
       className={`${inter.variable} ${jetbrains.variable}`}
       // The script below adds a class to this element before React hydrates,
       // so the client's className legitimately differs from the server's.

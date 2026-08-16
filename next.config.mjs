@@ -11,6 +11,25 @@ const nextConfig = {
     formats: ['image/avif', 'image/webp'],
   },
 
+  async redirects() {
+    return [
+      {
+        // The training service dropped placement in the 2026 repositioning and
+        // moved to /services/it-training. This path was live, linked from the
+        // footer on every page, and is in the sitemap Google already has, so
+        // it has to keep resolving.
+        //
+        // `permanent: true` emits a 308, which preserves the request method.
+        // A 301 is the more familiar status but browsers are permitted to
+        // downgrade a POST to GET on one; nothing POSTs here today, and 308 is
+        // the correct choice regardless.
+        source: '/services/it-training-placement',
+        destination: '/services/it-training',
+        permanent: true,
+      },
+    ]
+  },
+
   async headers() {
     return [
       {

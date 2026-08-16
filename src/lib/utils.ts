@@ -1,12 +1,31 @@
+import { clsx, type ClassValue } from 'clsx'
+import { extendTailwindMerge } from 'tailwind-merge'
+
 /**
- * Minimal class-name joiner. The component surface here is small and fully
- * owned, so a full clsx/tailwind-merge dependency isn't warranted — variant
- * maps below never emit conflicting utilities for the same property.
+ * Class-name joiner with real Tailwind conflict resolution.
+ *
+ * This used to be `values.filter(Boolean).join(' ')`, on the assumption that
+ * components never emit conflicting utilities for the same property. That
+ * assumption broke: Icon renders `size-6` as its default and then appends the
+ * caller's `size-4`, and since Tailwind resolves conflicts by stylesheet
+ * order rather than attribute order, the default always won. Every icon on
+ * the site rendered at 24px regardless of what was asked for.
+ *
+ * The custom font-size scale has to be declared. Out of the box, tailwind-merge
+ * treats `text-h3` as a text *colour* — so `text-h3 text-ink` would silently
+ * drop the size and every heading would collapse to body size. Declaring the
+ * scale as a font-size group keeps size and colour in separate conflict groups.
  */
-export function cn(
-  ...values: Array<string | false | null | undefined>
-): string {
-  return values.filter(Boolean).join(' ')
+const twMerge = extendTailwindMerge({
+  extend: {
+    classGroups: {
+      'font-size': [{ text: ['display', 'h1', 'h2', 'h3', 'lead'] }],
+    },
+  },
+})
+
+export function cn(...values: ClassValue[]): string {
+  return twMerge(clsx(values))
 }
 
 /** "2026-02-18" → "February 18, 2026" */

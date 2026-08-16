@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 
 import { CtaBand } from '@/components/sections/CtaBand'
+import { DetailBand } from '@/components/sections/DetailBand'
 import { PageHero } from '@/components/sections/PageHero'
 import {
   BreadcrumbSchema,
@@ -15,6 +16,8 @@ import { Badge, LinkCard } from '@/components/ui/Card'
 import { Icon } from '@/components/ui/Icon'
 import { Section, SectionHeading } from '@/components/ui/Section'
 import { getCategory, getService, services } from '@/content/services'
+import { socialImage } from '@/lib/site'
+import { cn } from '@/lib/utils'
 
 type Params = { params: Promise<{ slug: string }> }
 
@@ -37,6 +40,9 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
       description: service.summary,
       url: `/services/${service.slug}`,
       type: 'website',
+      // Next replaces the parent openGraph object wholesale, so the default
+      // image has to be restated here or this page ships without one.
+      images: [socialImage],
     },
   }
 }
@@ -58,6 +64,24 @@ export default async function ServiceDetailPage({ params }: Params) {
   ]
 
   const isTraining = service.audience === 'individuals'
+
+  /*
+   * Eight service pages share one eight-section template. The structure and
+   * the copy are identical by design — the pages are meant to be comparable —
+   * but rendering them identically means that by the third page a reader is
+   * looking at the same shapes in the same order for the fourth time.
+   *
+   * So three of the repeated blocks — what's included, the process, and the
+   * outcomes — each have two visual treatments, and adjacent pages alternate
+   * between them. Nothing is added, removed or reworded; only the arrangement
+   * changes.
+   *
+   * Keyed on the service's position in the catalogue rather than on the slug,
+   * because that order is the one the nav and the home grid present, which
+   * makes "adjacent" mean what a visitor experiences as adjacent.
+   */
+  const alternate =
+    services.findIndex((item) => item.slug === service.slug) % 2 === 1
 
   return (
     <>
@@ -87,7 +111,7 @@ export default async function ServiceDetailPage({ params }: Params) {
       <Section
         tone="base"
         texture="glow"
-        spacing="normal"
+        spacing="default"
         ariaLabelledby="offerings-heading"
       >
         <SectionHeading
@@ -100,19 +124,57 @@ export default async function ServiceDetailPage({ params }: Params) {
           }
         />
 
-        <ul className="mt-12 grid gap-px overflow-hidden rounded-[var(--radius-card)] border border-line bg-line md:grid-cols-2 lg:grid-cols-3">
+        {/* Treatment A — one hairline field, the mark stacked above the title.
+            Treatment B — discrete bordered cards, the mark inline beside the
+            title so each entry reads as a single line item. Both are on the
+            flat rung: this is static content and nothing here lifts. */}
+        {/* As with the stack band, treatment A draws its hairlines as inset
+            outlines on the cells rather than as a gap over a coloured
+            container: the offering count varies per service, so a gap leaves
+            a stray coloured block wherever the last row is short. */}
+        <ul
+          className={cn(
+            'mt-[var(--space-block)] grid md:grid-cols-2 lg:grid-cols-3',
+            alternate
+              ? 'gap-[var(--space-grid-gap)]'
+              : 'overflow-hidden rounded-[var(--radius-card)] border border-line',
+          )}
+        >
           {service.offerings.map((offering) => (
-            <li key={offering.title} className="flex flex-col bg-base p-7">
-              <span
-                className="inline-flex size-11 items-center justify-center rounded-lg bg-accent-50 text-accent ring-1 ring-inset ring-accent-100"
-                aria-hidden="true"
+            <li
+              key={offering.title}
+              className={cn(
+                'flex flex-col bg-base p-[var(--space-card-feature)]',
+                alternate
+                  ? 'elev-flat rounded-[var(--radius-card)]'
+                  : 'outline outline-1 -outline-offset-1 outline-line',
+              )}
+            >
+              <div
+                className={cn(
+                  alternate && 'flex items-center gap-3.5',
+                )}
               >
-                <Icon name={offering.icon} className="size-5" />
-              </span>
-              <h3 className="mt-5 text-[1.0625rem] font-semibold text-ink">
-                {offering.title}
-              </h3>
-              <p className="mt-2.5 text-sm leading-relaxed text-muted">
+                <span
+                  className="inline-flex size-11 shrink-0 items-center justify-center rounded-[0.625rem] bg-accent-100 text-accent-800 ring-1 ring-inset ring-accent-200"
+                  aria-hidden="true"
+                >
+                  <Icon
+                    name={offering.icon}
+                    className="size-[1.375rem]"
+                    strokeWidth={1.75}
+                  />
+                </span>
+                <h3
+                  className={cn(
+                    'text-[1.0625rem] font-semibold leading-[1.3] text-ink',
+                    alternate ? 'min-w-0' : 'mt-5',
+                  )}
+                >
+                  {offering.title}
+                </h3>
+              </div>
+              <p className="mt-2.5 text-sm leading-[1.5] text-muted">
                 {offering.description}
               </p>
             </li>
@@ -122,12 +184,12 @@ export default async function ServiceDetailPage({ params }: Params) {
 
       {/* Process */}
       <Section
-        tone="cool"
+        tone="surface"
         texture="grid"
-        spacing="normal"
+        spacing="compact"
         ariaLabelledby="process-heading"
       >
-        <div className="grid gap-14 lg:grid-cols-[0.8fr_1.2fr]">
+        <div className="grid gap-[var(--space-grid-gap-wide)] lg:grid-cols-[0.8fr_1.2fr]">
           <SectionHeading
             id="process-heading"
             eyebrow="Process"
@@ -135,48 +197,96 @@ export default async function ServiceDetailPage({ params }: Params) {
             description="Written down so you can hold us to it."
           />
 
-          <ol className="space-y-0">
-            {service.process.map((step, index) => (
-              <li
-                key={step.title}
-                className="relative border-l-2 border-line pb-9 pl-8 last:border-transparent last:pb-0"
-              >
-                <span
-                  className="absolute -left-[13px] top-0 flex size-6 items-center justify-center rounded-full bg-base font-mono text-[0.6875rem] font-medium text-accent ring-2 ring-accent/30"
-                  aria-hidden="true"
+          {/* Treatment A — a connected timeline: the rule between the markers
+              is the point, so the steps read as one sequence.
+              Treatment B — a hairline stack led by large mono numerals, where
+              each step reads as its own entry and the count is what carries
+              the sequence. */}
+          {alternate ? (
+            <ol className="grid gap-px overflow-hidden rounded-[var(--radius-card)] border border-line bg-line">
+              {service.process.map((step, index) => (
+                <li
+                  key={step.title}
+                  className="grid grid-cols-[auto_1fr] items-start gap-[var(--space-grid-gap)] bg-base p-[var(--space-card)]"
                 >
-                  {index + 1}
-                </span>
-                <h3 className="text-[1.0625rem] font-semibold text-ink">
-                  {step.title}
-                </h3>
-                <p className="mt-2 text-[0.9375rem] leading-relaxed text-muted">
-                  {step.description}
-                </p>
-              </li>
-            ))}
-          </ol>
+                  <span
+                    className="font-mono text-[1.75rem] font-semibold leading-none tabular-nums tracking-tight text-accent-200"
+                    aria-hidden="true"
+                  >
+                    {String(index + 1).padStart(2, '0')}
+                  </span>
+                  <div className="min-w-0">
+                    <h3 className="text-[1.0625rem] font-semibold leading-[1.3] text-ink">
+                      {step.title}
+                    </h3>
+                    <p className="mt-1.5 text-[0.9375rem] leading-[1.6] text-muted">
+                      {step.description}
+                    </p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          ) : (
+            <ol className="space-y-0">
+              {service.process.map((step, index) => (
+                <li
+                  key={step.title}
+                  className="relative border-l-2 border-line pb-9 pl-8 last:border-transparent last:pb-0"
+                >
+                  <span
+                    className="absolute -left-[13px] top-0 flex size-6 items-center justify-center rounded-full bg-base font-mono text-[0.6875rem] font-medium tabular-nums text-accent ring-2 ring-accent/30"
+                    aria-hidden="true"
+                  >
+                    {index + 1}
+                  </span>
+                  <h3 className="text-[1.0625rem] font-semibold leading-[1.3] text-ink">
+                    {step.title}
+                  </h3>
+                  <p className="mt-2 text-[0.9375rem] leading-[1.6] text-muted">
+                    {step.description}
+                  </p>
+                </li>
+              ))}
+            </ol>
+          )}
         </div>
       </Section>
 
       {/* Outcomes */}
-      <Section tone="wash" spacing="normal" ariaLabelledby="outcomes-heading">
-        <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr]">
+      <Section tone="base" spacing="default" ariaLabelledby="outcomes-heading">
+        <div className="grid gap-[var(--space-grid-gap-wide)] lg:grid-cols-[0.8fr_1.2fr]">
           <SectionHeading
             id="outcomes-heading"
             eyebrow="Outcomes"
             title={service.outcomesTitle}
           />
-          <ul className="grid gap-x-8 gap-y-4 sm:grid-cols-2">
+          {/* Treatment A — two columns of ticked items, scanned as a set.
+              Treatment B — a single ruled column, read as a list. The single
+              column also gives the longer outcome strings a sane measure
+              instead of wrapping them three times inside a half-width cell. */}
+          <ul
+            className={cn(
+              'grid',
+              alternate
+                ? 'gap-0 border-l-2 border-line'
+                : 'gap-x-8 gap-y-4 sm:grid-cols-2',
+            )}
+          >
             {service.outcomes.map((outcome) => (
-              <li key={outcome} className="flex gap-3">
+              <li
+                key={outcome}
+                className={cn(
+                  'flex gap-3',
+                  alternate && 'py-3 pl-6 first:pt-0 last:pb-0',
+                )}
+              >
                 <span
-                  className="mt-0.5 inline-flex size-5 shrink-0 items-center justify-center rounded-full bg-accent-50 text-accent ring-1 ring-inset ring-accent-100"
+                  className="mt-0.5 inline-flex size-5 shrink-0 items-center justify-center rounded-full bg-accent-100 text-accent-800 ring-1 ring-inset ring-accent-200"
                   aria-hidden="true"
                 >
                   <Icon name="check" className="size-3" strokeWidth={2.5} />
                 </span>
-                <span className="text-[0.9375rem] leading-relaxed text-muted">
+                <span className="text-[0.9375rem] leading-[1.6] text-muted">
                   {outcome}
                 </span>
               </li>
@@ -185,45 +295,36 @@ export default async function ServiceDetailPage({ params }: Params) {
         </div>
       </Section>
 
-      {/* Stack / curriculum */}
-      <Section tone="deep" spacing="normal" ariaLabelledby="stack-heading">
-        <SectionHeading
-          id="stack-heading"
-          eyebrow="Detail"
-          title={service.stackTitle}
-          tone="dark"
-        />
+      {/* ------------------------------------------------------------------ */}
+      {/* Detail — the page's statement moment                               */}
+      {/* ------------------------------------------------------------------ */}
+      {/*
+        The one band on this page that is not a contained column at one of the
+        two ordinary rhythms: spacious spacing, a centred heading at display
+        scale, a lit dark ground and hairline rules top and bottom. Same
+        content in the same position — what it gains is a spine, so the page
+        has a middle instead of eight equal beats.
 
-        <div className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-          {service.stack.map((group) => (
-            <div
-              key={group.group}
-              className="rounded-[var(--radius-card)] border border-white/12 bg-white/[0.04] p-6"
-            >
-              <h3 className="font-semibold text-white">{group.group}</h3>
-              <ul className="mt-4 flex flex-wrap gap-1.5">
-                {group.items.map((item) => (
-                  <li
-                    key={item}
-                    className="rounded-[var(--radius-pill)] bg-white/10 px-2.5 py-1 font-mono text-xs text-white/80"
-                  >
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
-      </Section>
+        The grid inside it derives its own column count from how many groups it
+        is given. That has to happen in the component: a template cannot pick a
+        column count that divides into 4, 5 AND 6 groups, and a constant one
+        left seven of the eight pages with a half-empty final row. No page
+        passes layout information here.
+      */}
+      <DetailBand
+        id="stack-heading"
+        title={service.stackTitle}
+        groups={service.stack}
+      />
 
       {/* FAQs */}
       <Section
         tone="base"
         texture="glow"
-        spacing="normal"
+        spacing="compact"
         ariaLabelledby="service-faq-heading"
       >
-        <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr]">
+        <div className="grid gap-[var(--space-grid-gap-wide)] lg:grid-cols-[0.8fr_1.2fr]">
           <SectionHeading
             id="service-faq-heading"
             eyebrow="Questions"
@@ -251,7 +352,7 @@ export default async function ServiceDetailPage({ params }: Params) {
         <Section
           tone="surface"
           texture="grid"
-          spacing="normal"
+          spacing="default"
           ariaLabelledby="related-heading"
         >
           <SectionHeading
@@ -259,7 +360,7 @@ export default async function ServiceDetailPage({ params }: Params) {
             eyebrow="Related"
             title="Services that usually accompany this one"
           />
-          <ul className="mt-12 grid gap-5 md:grid-cols-3">
+          <ul className="mt-[var(--space-block)] grid gap-[var(--space-grid-gap)] md:grid-cols-3">
             {related.map((item) => (
               <li key={item.slug} className="flex">
                 <LinkCard

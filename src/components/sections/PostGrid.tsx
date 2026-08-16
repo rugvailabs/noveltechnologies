@@ -67,7 +67,7 @@ export function PostGrid({
           <li key={post.slug} className={wide ? 'lg:col-span-2' : undefined}>
             <article
               className={cn(
-                'group relative flex h-full flex-col rounded-[var(--radius-card)] border border-line bg-base p-7',
+                'group relative flex h-full flex-col rounded-[var(--radius-card)] border border-line bg-base p-[var(--space-card-feature)]',
                 'shadow-[var(--shadow-subtle)] transition-[border-color,box-shadow,transform] duration-300',
                 'hover:-translate-y-0.5 hover:border-accent-200 hover:shadow-[var(--shadow-card)]',
               )}
@@ -96,7 +96,7 @@ export function PostGrid({
 
               <p
                 className={cn(
-                  'mt-3 flex-1 text-[0.9375rem] leading-relaxed text-muted',
+                  'mt-3 flex-1 text-[0.9375rem] leading-[1.6] text-muted',
                   wide && 'max-w-3xl',
                 )}
               >

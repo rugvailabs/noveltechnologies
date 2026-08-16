@@ -9,6 +9,7 @@ import { Badge, LinkCard } from '@/components/ui/Card'
 import { Icon } from '@/components/ui/Icon'
 import { Container, Section, SectionHeading } from '@/components/ui/Section'
 import { getPost, posts, type Block } from '@/content/blog'
+import { socialImage } from '@/lib/site'
 import { formatDate, initials, readingTime } from '@/lib/utils'
 
 type Params = { params: Promise<{ slug: string }> }
@@ -33,6 +34,8 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
       url: `/blog/${post.slug}`,
       publishedTime: post.published,
       authors: [post.author],
+      // See socialImage — the parent openGraph is replaced, not merged.
+      images: [socialImage],
     },
     twitter: {
       card: 'summary_large_image',
@@ -66,7 +69,7 @@ export default async function ArticlePage({ params }: Params) {
     <>
       {/* Article header */}
       <section className="border-b border-line bg-surface">
-        <Container className="py-12 sm:py-16">
+        <Container className="py-[var(--space-section-compact)]">
           <Breadcrumbs items={crumbs} />
 
           <div className="mt-8 max-w-3xl">
@@ -104,7 +107,7 @@ export default async function ArticlePage({ params }: Params) {
       </section>
 
       {/* Body */}
-      <Container className="py-14 sm:py-20">
+      <Container className="py-[var(--space-section-default)]">
         <div className="grid gap-14 lg:grid-cols-[1fr_16rem] lg:gap-16">
           <article className="prose-article max-w-[46rem] min-w-0">
             {post.body.map((block, index) => (
@@ -115,7 +118,7 @@ export default async function ArticlePage({ params }: Params) {
           {/* Contents */}
           <aside className="order-first lg:order-none">
             <div className="lg:sticky lg:top-24">
-              <h2 className="text-xs font-semibold uppercase tracking-[0.12em] text-ink">
+              <h2 className="eyebrow text-ink">
                 On this page
               </h2>
               <nav aria-label="Article contents" className="mt-4">
@@ -133,13 +136,13 @@ export default async function ArticlePage({ params }: Params) {
                 </ul>
               </nav>
 
-              <div className="mt-8 rounded-[var(--radius-card)] border border-line bg-surface p-5">
+              <div className="mt-8 rounded-[var(--radius-card)] border border-line bg-surface p-[var(--space-card)]">
                 <p className="text-sm font-semibold text-ink">
                   {post.audience === 'individuals'
                     ? 'Considering a career change?'
                     : 'Facing this problem?'}
                 </p>
-                <p className="mt-2 text-sm leading-relaxed text-muted">
+                <p className="mt-2 text-sm leading-[1.5] text-muted">
                   {post.audience === 'individuals'
                     ? 'Book an admissions call for a straight answer about timing and fit.'
                     : 'A scoping conversation costs nothing and ends with a written problem statement.'}
@@ -160,9 +163,9 @@ export default async function ArticlePage({ params }: Params) {
       {/* Related */}
       {related.length ? (
         <Section
-          tone="cool"
+          tone="surface"
           texture="grid"
-          spacing="normal"
+          spacing="default"
           ariaLabelledby="related-reading"
         >
           <SectionHeading
@@ -170,7 +173,7 @@ export default async function ArticlePage({ params }: Params) {
             eyebrow="Keep reading"
             title="Related articles"
           />
-          <ul className="mt-12 grid gap-5 md:grid-cols-2">
+          <ul className="mt-[var(--space-block)] grid gap-[var(--space-grid-gap)] md:grid-cols-2">
             {related.map((item) => (
               <li key={item.slug} className="flex">
                 <LinkCard
@@ -264,12 +267,12 @@ function BlockRenderer({ block }: { block: Block }) {
 
     case 'callout':
       return (
-        <aside className="rounded-[var(--radius-card)] border border-accent-100 bg-accent-50 p-6">
+        <aside className="rounded-[var(--radius-card)] border border-accent-100 bg-accent-50 p-[var(--space-card)]">
           <p className="flex items-center gap-2 text-sm font-semibold text-accent-800">
             <Icon name="target" className="size-4" />
             {block.title}
           </p>
-          <p className="mt-2.5 text-[0.9375rem] leading-relaxed text-ink-soft">
+          <p className="mt-2.5 text-[0.9375rem] leading-[1.6] text-ink-soft">
             {block.text}
           </p>
         </aside>

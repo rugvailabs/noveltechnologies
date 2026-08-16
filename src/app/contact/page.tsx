@@ -31,7 +31,7 @@ export default function ContactPage() {
         crumbs={crumbs}
       />
 
-      <Section tone="base" texture="glow" spacing="normal">
+      <Section tone="base" texture="glow" spacing="default">
         {/* min-w-0 on both columns: grid items default to min-width:auto, so
             without it the longest unbreakable content sets the track width. */}
         <div className="grid gap-14 lg:grid-cols-[1.25fr_0.75fr] lg:gap-16">
@@ -42,14 +42,14 @@ export default function ContactPage() {
               title="One form, both audiences"
               description="Your first answer routes the enquiry, so it reaches someone who can actually help rather than a general inbox."
             />
-            <div className="mt-10">
+            <div className="mt-[var(--space-block)]">
               <ContactForm />
             </div>
           </div>
 
           {/* Direct details */}
           <aside className="min-w-0 space-y-5">
-            <div className="rounded-[var(--radius-card)] border border-line bg-surface p-6">
+            <div className="rounded-[var(--radius-card)] border border-line bg-surface p-[var(--space-card)]">
               <h2 className="font-semibold text-ink">Prefer to go direct</h2>
               <ul className="mt-5 space-y-5">
                 <ContactRow
@@ -79,9 +79,9 @@ export default function ContactPage() {
               </ul>
             </div>
 
-            <div className="rounded-[var(--radius-card)] border border-line bg-base p-6 shadow-[var(--shadow-subtle)]">
+            <div className="elev-flat rounded-[var(--radius-card)] bg-base p-[var(--space-card)]">
               <h2 className="font-semibold text-ink">Office</h2>
-              <address className="mt-4 flex gap-3 not-italic text-[0.9375rem] leading-relaxed text-muted">
+              <address className="mt-4 flex gap-3 not-italic text-[0.9375rem] leading-[1.6] text-muted">
                 <Icon name="map-pin" className="mt-0.5 size-4 shrink-0 text-accent" />
                 <span>
                   {site.address.street}
@@ -98,12 +98,12 @@ export default function ContactPage() {
               </p>
             </div>
 
-            <div className="rounded-[var(--radius-card)] border border-accent-100 bg-accent-50 p-6">
+            <div className="rounded-[var(--radius-card)] border border-accent-100 bg-accent-50 p-[var(--space-card)]">
               <p className="flex items-center gap-2 text-sm font-semibold text-accent-800">
                 <Icon name="clock" className="size-4" />
                 Response time
               </p>
-              <p className="mt-2.5 text-sm leading-relaxed text-ink-soft">
+              <p className="mt-2.5 text-sm leading-[1.5] text-ink-soft">
                 We reply to every enquiry within one business day. Enquiries
                 arriving over a weekend are answered on Monday morning.
               </p>
@@ -114,9 +114,9 @@ export default function ContactPage() {
 
       {/* FAQs — split by audience */}
       <Section
-        tone="cool"
+        tone="surface"
         texture="grid"
-        spacing="normal"
+        spacing="default"
         ariaLabelledby="contact-faq-heading"
       >
         <SectionHeading
@@ -126,7 +126,7 @@ export default function ContactPage() {
           description="Split by audience, because the two sides of the business get asked very different things."
         />
 
-        <div className="mt-12 grid gap-12 lg:grid-cols-2">
+        <div className="mt-[var(--space-block)] grid gap-12 lg:grid-cols-2">
           <div>
             <h3 className="flex items-center gap-2.5 text-h3 font-semibold text-ink">
               <Icon name="cap" className="size-5 text-accent" />
@@ -171,7 +171,7 @@ function ContactRow({
         <Icon name={icon} className="size-[1.125rem]" />
       </span>
       <span className="min-w-0">
-        <span className="block text-xs font-semibold uppercase tracking-[0.1em] text-muted">
+        <span className="block eyebrow text-muted">
           {label}
         </span>
         {/* These are email addresses, so truncating would hide the domain.

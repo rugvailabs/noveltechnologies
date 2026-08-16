@@ -5,20 +5,33 @@ import { cn } from '@/lib/utils'
 
 import { Icon, type IconName } from './Icon'
 
-/** Neutral surface card. */
+/**
+ * Neutral surface card.
+ *
+ * Static content, so it sits on the flat rung of the elevation ladder: a
+ * border and no shadow. It used to carry `--shadow-subtle`, which put it at
+ * the same elevation as the interactive cards and made the difference between
+ * "this responds to you" and "this does not" invisible.
+ */
 export function Card({
   className,
   children,
   as: Tag = 'div',
+  feature = false,
 }: {
   className?: string
   children: ReactNode
   as?: 'div' | 'article' | 'li'
+  /** Feature padding (28px) for cards carrying a heading, body and action. */
+  feature?: boolean
 }) {
   return (
     <Tag
       className={cn(
-        'rounded-[var(--radius-card)] border border-line bg-base p-6 shadow-[var(--shadow-subtle)]',
+        'elev-flat rounded-[var(--radius-card)] bg-base',
+        feature
+          ? 'p-[var(--space-card-feature)]'
+          : 'p-[var(--space-card)]',
         className,
       )}
     >
@@ -42,7 +55,6 @@ export function LinkCard({
   cta = 'Learn more',
   className,
   dense = false,
-  rail,
 }: {
   href: string
   icon?: IconName
@@ -57,55 +69,43 @@ export function LinkCard({
    * and 15px body are too heavy at ~285px wide.
    */
   dense?: boolean
-  /**
-   * Audience stripe along the top edge. Used on the homepage services grid,
-   * where the per-category headings that used to carry the dual-mission
-   * badges have been removed — this is what replaces that signal.
-   */
-  rail?: 'individuals' | 'enterprises'
 }) {
   return (
     <article
       className={cn(
-        'group relative flex flex-col rounded-[var(--radius-card)] border border-line bg-base p-6 shadow-[var(--shadow-subtle)]',
-        'transition-[border-color,box-shadow,transform] duration-300 ease-[var(--ease-out-quint)]',
-        'hover:-translate-y-0.5 hover:border-accent-200 hover:shadow-[var(--shadow-card)]',
-        'focus-within:border-accent-200 focus-within:shadow-[var(--shadow-card)]',
-        rail && 'overflow-hidden',
+        // One hover treatment for every LinkCard grid on the site. The `glass`
+        // opt-in that gave the home page services grid its own frosted lift is
+        // gone — see the note where `.card-glass` used to live.
+        'elev-resting group relative flex flex-col rounded-[var(--radius-card)] bg-base',
+        dense
+          ? 'p-[var(--space-card)]'
+          : 'p-[var(--space-card-feature)]',
         className,
       )}
     >
-      {rail ? (
-        <span
-          aria-hidden="true"
-          className={cn(
-            'absolute inset-x-0 top-0 h-[3px]',
-            rail === 'individuals'
-              ? 'bg-gradient-to-r from-accent to-bright'
-              : // No token for this lift — deep-soft is too close to deep to
-                // read as a gradient at 3px.
-                'bg-gradient-to-r from-deep to-[#2f4d86]',
-          )}
-        />
-      ) : null}
-
       {icon ? (
         <span
           className={cn(
-            'mb-5 inline-flex items-center justify-center rounded-lg bg-accent-50 text-accent ring-1 ring-inset ring-accent-100 transition-colors duration-300 group-hover:bg-accent group-hover:text-white',
-            dense ? 'size-10' : 'size-11',
+            // accent-100 fill against an accent-200 rim, not accent-50 against
+            // accent-100: the old chip was a 2% tint on white carrying a 1.5px
+            // stroke, which at 20px reads as a smudge rather than a mark.
+            'mb-5 inline-flex items-center justify-center rounded-[0.625rem] bg-accent-100 text-accent-800 ring-1 ring-inset ring-accent-200',
+            'transition-colors duration-[var(--duration-hover)] ease-[var(--ease-out-quint)] group-hover:bg-accent group-hover:text-white group-hover:ring-accent',
+            // Chip and glyph scale with the card's type scale rather than
+            // being fixed — a 44px chip above a 17px heading is out of ratio.
+            dense ? 'size-9' : 'size-11',
           )}
           aria-hidden="true"
         >
-          <Icon name={icon} className={dense ? 'size-5' : 'size-[1.375rem]'} />
+          <Icon
+            name={icon}
+            className={dense ? 'size-[1.125rem]' : 'size-[1.375rem]'}
+            strokeWidth={1.75}
+          />
         </span>
       ) : null}
 
-      {eyebrow ? (
-        <p className="mb-2 text-xs font-semibold uppercase tracking-[0.12em] text-muted">
-          {eyebrow}
-        </p>
-      ) : null}
+      {eyebrow ? <p className="eyebrow mb-2 text-muted">{eyebrow}</p> : null}
 
       <h3
         className={cn(
@@ -120,9 +120,12 @@ export function LinkCard({
         </Link>
       </h3>
 
+      {/* leading-[1.5] — the dense-card line-height from the type scale.
+          `leading-relaxed` is 1.625, which on a ~285px column opens the
+          paragraph up until it stops reading as one block. */}
       <p
         className={cn(
-          'flex-1 leading-relaxed text-muted',
+          'flex-1 leading-[1.5] text-muted',
           dense ? 'mt-2.5 text-sm' : 'mt-3 text-[0.9375rem]',
         )}
       >
@@ -140,7 +143,7 @@ export function LinkCard({
         {cta}
         <Icon
           name="arrow-right"
-          className="size-4 transition-transform duration-300 group-hover:translate-x-1"
+          className="size-4 transition-transform duration-[var(--duration-hover)] ease-[var(--ease-out-quint)] group-hover:translate-x-1"
         />
       </span>
     </article>
@@ -165,9 +168,12 @@ export function StatCard({
         dark ? 'border-bright/60' : 'border-accent/30',
       )}
     >
+      {/* Mono and tabular. These are data, and a column of them should align
+          on the digit — Inter's proportional figures put a row of "3,400+"
+          and "12–18" on different optical left edges. */}
       <div
         className={cn(
-          'text-[2rem] font-semibold leading-none tracking-tight sm:text-[2.5rem]',
+          'font-mono text-[2rem] font-semibold leading-none tracking-tight tabular-nums sm:text-[2.5rem]',
           dark ? 'text-white' : 'text-ink',
         )}
       >
@@ -175,7 +181,7 @@ export function StatCard({
       </div>
       <div
         className={cn(
-          'mt-2.5 text-sm leading-snug',
+          'mt-2.5 text-sm leading-[1.5]',
           dark ? 'text-white/65' : 'text-muted',
         )}
       >
@@ -206,7 +212,11 @@ export function Badge({
   return (
     <span
       className={cn(
-        'inline-flex items-center rounded-[var(--radius-pill)] px-2.5 py-1 text-xs font-semibold ring-1 ring-inset',
+        // Fixed height, matching --size-chip, so a row of badges sits on one
+        // baseline whether or not the labels have descenders. Sans rather than
+        // mono, and no tabular figures: a badge is a category label, which is
+        // deliberately a different device from the mono `.chip` tag clusters.
+        'inline-flex h-[var(--size-chip)] items-center rounded-[var(--radius-pill)] px-2.5 text-xs font-semibold ring-1 ring-inset',
         tones[tone],
         className,
       )}

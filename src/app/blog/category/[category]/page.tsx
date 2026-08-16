@@ -57,7 +57,7 @@ export default async function BlogCategoryPage({ params }: Params) {
         crumbs={crumbs}
       />
 
-      <Section tone="base" texture="glow" spacing="normal">
+      <Section tone="base" texture="glow" spacing="default">
         <div className="flex flex-col gap-6 border-b border-line pb-8 sm:flex-row sm:items-center sm:justify-between">
           <CategoryNav categories={categories} active={category} />
           <p className="text-sm text-muted">
@@ -66,9 +66,9 @@ export default async function BlogCategoryPage({ params }: Params) {
           </p>
         </div>
 
-        <div className="mt-12">
+        <div className="mt-[var(--space-block)]">
           {filtered.length === 0 ? (
-            <p className="py-16 text-center text-muted">
+            <p className="py-[var(--space-section-default)] text-center text-muted">
               No articles in this category yet.{' '}
               <Link
                 href="/blog"

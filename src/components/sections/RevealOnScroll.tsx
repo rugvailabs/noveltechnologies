@@ -20,18 +20,27 @@ import { useEffect } from 'react'
  */
 
 /**
- * Delay between items in a group. Wide enough that a grid reads as a cascade
- * rather than a group of items that happen to be slightly out of sync.
+ * Delay between items in a group.
+ *
+ * 50ms, not 120ms. A stagger is there to say "these arrived together"; past
+ * roughly 60ms per item it starts saying "these arrived separately", and an
+ * eight-card grid turns into a queue. Kept in sync with `--reveal-stagger`.
  */
-const STAGGER_MS = 120
+const STAGGER_MS = 50
 /**
- * Items past this index share the final delay, holding the longest tail to
- * 600ms. The industries grid has eight tiles; uncapped, the last one would
- * start nearly a second after the first and stop feeling related to it.
+ * Items past this index share the final delay, so the longest tail is four
+ * steps — 200ms — no matter how many items a group holds. Everything after
+ * the fourth reveals together, which is what a reader perceives anyway.
  */
-const STAGGER_CAP = 5
-/** Fires once ~18% of the element is in view, not when fully visible. */
-const THRESHOLD = 0.18
+const STAGGER_CAP = 4
+/**
+ * Fire at 15% visible, with the observation box shortened by 10% at the
+ * bottom so the element crosses the threshold slightly before it would
+ * naturally — content is resolved by the time it is centred, rather than
+ * starting to resolve then.
+ */
+const THRESHOLD = 0.15
+const ROOT_MARGIN = '0px 0px -10% 0px'
 
 export function RevealOnScroll() {
   useEffect(() => {
@@ -44,10 +53,9 @@ export function RevealOnScroll() {
     // page-wide sequence would make the third service category inherit a delay
     // from the first.
     document.querySelectorAll<HTMLElement>('[data-reveal-group]').forEach((group) => {
-      // A group can tighten the cascade for itself. The homepage services grid
-      // is eight cards in one group: at the default 120ms it would still be
-      // starting cards when the first has finished, so it runs at 70ms with no
-      // cap. Everything else keeps the defaults.
+      // A group can still tighten the cascade for itself, but nothing needs to
+      // any more: the defaults below are already faster than the tightest
+      // per-group override the page used to carry.
       const step = Number(group.dataset.revealStagger) || STAGGER_MS
       const cap = Number(group.dataset.revealCap) || STAGGER_CAP
 
@@ -71,19 +79,21 @@ export function RevealOnScroll() {
     }
     const releaseAfterTransition = (el: HTMLElement) => {
       const onEnd = (event: TransitionEvent) => {
-        // Opacity is the longer of the two transitions, so it lands last.
-        if (event.target !== el || event.propertyName !== 'opacity') return
+        // Transform is now the longer of the two (400ms against 340ms), so it
+        // is the one that lands last.
+        if (event.target !== el || event.propertyName !== 'transform') return
         el.removeEventListener('transitionend', onEnd)
         release(el)
       }
       el.addEventListener('transitionend', onEnd)
       // transitionend never fires in a throttled or backgrounded tab. Clear
-      // the hint anyway once the transition could not still be running.
+      // the hint anyway once the transition could not still be running:
+      // 400ms transform + 200ms of capped stagger, doubled for headroom.
       const timer = window.setTimeout(() => {
         el.removeEventListener('transitionend', onEnd)
         release(el)
         timers.delete(timer)
-      }, 2600)
+      }, 1200)
       timers.add(timer)
     }
 
@@ -102,7 +112,7 @@ export function RevealOnScroll() {
           reveal(entry.target as HTMLElement, true)
         }
       },
-      { threshold: THRESHOLD },
+      { threshold: THRESHOLD, rootMargin: ROOT_MARGIN },
     )
 
     const targets = document.querySelectorAll<HTMLElement>('[data-reveal]')

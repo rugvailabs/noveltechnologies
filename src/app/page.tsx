@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 
-import { DualCtaBand } from '@/components/sections/CtaBand'
+import { CtaBand } from '@/components/sections/CtaBand'
 import { HomeHero } from '@/components/sections/HomeHero'
 import { RevealOnScroll } from '@/components/sections/RevealOnScroll'
 import { FaqSchema } from '@/components/seo/JsonLd'
@@ -20,7 +20,7 @@ import { formatDate, readingTime } from '@/lib/utils'
 export const metadata: Metadata = {
   title: 'Novel Technologies — IT Consulting, AI & Software Services',
   description:
-    'IT consulting and applied AI for enterprises, with cloud, software and data engineering delivered by practitioners who still build. Mentor-led training and placement supplies the same bench.',
+    'IT consulting and applied AI for enterprises, with cloud, software and data engineering delivered by practitioners who still build. Instructor-led training supplies the same bench.',
   alternates: { canonical: '/' },
 }
 
@@ -50,7 +50,7 @@ export default function HomePage() {
       <Section
         tone="base"
         texture="glow"
-        spacing="normal"
+        spacing="default"
         ariaLabelledby="services-heading"
       >
         <SectionHeading
@@ -58,43 +58,30 @@ export default function HomePage() {
           id="services-heading"
           eyebrow="What we do"
           title="Eight services, one engineering standard"
-          description="Consulting and applied AI for organisations modernising what they run on. Software, cloud and data delivery sit behind them — and two training programmes supply the engineers who do the work."
+          description="Consulting and applied AI for organisations modernising what they run on. Software, cloud and data delivery sit behind them."
         />
 
-        <div
-          className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-2.5 text-[0.8125rem] font-medium text-muted"
-          data-reveal="up"
-        >
-          {/* Enterprises first: the legend order is part of the hierarchy. */}
-          <span className="inline-flex items-center gap-2">
-            <span
-              aria-hidden="true"
-              className="h-[3px] w-6 rounded-full bg-gradient-to-r from-deep to-[#2f4d86]"
-            />
-            For enterprises
-          </span>
-          <span className="inline-flex items-center gap-2">
-            <span
-              aria-hidden="true"
-              className="h-[3px] w-6 rounded-full bg-gradient-to-r from-accent to-bright"
-            />
-            For individuals
-          </span>
-        </div>
-
         {/* Four across only from xl. At lg the columns are narrow enough to
-            wrap the longest title onto three lines, so it stays two-up. */}
+            wrap the longest title onto three lines, so it stays two-up.
+
+            No audience legend and no audience rail on the cards: with training
+            demoted to a single band near the footer, splitting eight services
+            into two audiences was signalling a duality the page no longer
+            makes. The order carries what is left of it — six delivery
+            services, then the two training programmes. */}
+        {/* The per-group stagger override is gone: it existed because the
+            default 120ms step made eight cards take nearly a second to
+            arrive. At the new 50ms step with a four-item cap the whole grid
+            resolves in 200ms, so the default is already tighter than the
+            override was. */}
         <ul
-          className="mt-7 grid gap-5 sm:grid-cols-2 xl:grid-cols-4"
+          className="mt-[var(--space-block)] grid gap-[var(--space-grid-gap)] sm:grid-cols-2 xl:grid-cols-4"
           data-reveal-group
-          data-reveal-stagger="70"
-          data-reveal-cap="8"
         >
           {services.map((service) => (
             <li key={service.slug} className="flex" data-reveal="up">
               <LinkCard
                 dense
-                rail={service.audience}
                 className="w-full"
                 href={`/services/${service.slug}`}
                 icon={service.icon}
@@ -106,7 +93,7 @@ export default function HomePage() {
           ))}
         </ul>
 
-        <div className="mt-12" data-reveal="up">
+        <div className="mt-[var(--space-block-tight)]" data-reveal="up">
           <ButtonLink href="/services" variant="secondary" icon="arrow-right">
             Compare all services
           </ButtonLink>
@@ -121,68 +108,50 @@ export default function HomePage() {
           light sections needs a change of weight, not just of tint, to stop
           reading as one continuous field. Every child is recoloured for the
           dark ground; there is no automatic inversion. */}
-      <Section tone="deep" spacing="normal" ariaLabelledby="why-heading">
-        <div className="grid gap-14 lg:grid-cols-[0.9fr_1.1fr]">
-          <div data-reveal="left">
-            <SectionHeading
-              tone="dark"
-              id="why-heading"
-              eyebrow="How we staff delivery"
-              title="We train the engineers who deliver your project"
-              description="Our delivery teams need engineers faster than the market supplies them, so we train our own. The training exists because delivery depends on it — which is why it cannot drift from what client work actually requires."
-            />
-
-            <div className="mt-8 rounded-[var(--radius-card)] border border-white/12 bg-white/[0.05] p-6">
-              <p className="text-[0.9375rem] leading-relaxed text-white/80">
-                Because the same engineers do both, the curriculum tracks what
-                client work actually requires. When delivery needs a skill, the
-                training produces it.
-              </p>
-              <p className="mt-4 text-[0.9375rem] leading-relaxed text-white/80">
-                It started in 2016 as a solution to our own hiring problem. It
-                is still the reason we can staff an engagement without waiting
-                on the market.
-              </p>
-              <Link
-                href="/about"
-                className="mt-5 inline-flex items-center gap-1.5 rounded-md text-sm font-semibold text-bright transition-colors hover:text-white"
-              >
-                Read the full story
-                <Icon name="arrow-right" className="size-4" />
-              </Link>
-            </div>
-          </div>
-
-          <ul className="grid gap-5 sm:grid-cols-2" data-reveal-group>
-            {differentiators.map((item) => (
-              <li
-                key={item.title}
-                className="rounded-[var(--radius-card)] border border-white/12 bg-white/[0.05] p-6"
-                data-reveal="right"
-              >
-                <span
-                  className="inline-flex size-10 items-center justify-center rounded-lg bg-white/10 text-bright ring-1 ring-inset ring-white/20"
-                  aria-hidden="true"
-                >
-                  <Icon name={item.icon} className="size-5" />
-                </span>
-                <h3 className="mt-4 font-semibold text-white">{item.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-white/70">
-                  {item.description}
-                </p>
-              </li>
-            ))}
-          </ul>
+      {/* This slot used to argue for the training half of the business. It now
+          states how delivery is run. Only the two delivery-side
+          differentiators appear — the two training-side ones are still in
+          content/company.ts but no longer belong on this page. */}
+      {/* `compact`, alternating against the `default` bands on either side.
+          Two `default` sections in a row put 176px between the last card of
+          one and the heading of the next; alternating lands it at 148px. */}
+      <Section tone="deep" spacing="compact" ariaLabelledby="how-heading">
+        <div className="max-w-3xl" data-reveal="up">
+          <SectionHeading tone="dark" id="how-heading" title="How we work" />
         </div>
+
+        <ul
+          className="mt-[var(--space-block)] grid gap-[var(--space-grid-gap)] sm:grid-cols-2"
+          data-reveal-group
+        >
+          {differentiators.slice(0, 2).map((item) => (
+            <li
+              key={item.title}
+              className="rounded-[var(--radius-card)] border border-white/12 bg-white/[0.05] p-[var(--space-card-feature)]"
+              data-reveal="up"
+            >
+              <span
+                className="inline-flex size-11 items-center justify-center rounded-[0.625rem] bg-white/12 text-bright ring-1 ring-inset ring-white/25"
+                aria-hidden="true"
+              >
+                <Icon name={item.icon} className="size-[1.375rem]" strokeWidth={1.75} />
+              </span>
+              <h3 className="mt-4 font-semibold text-white">{item.title}</h3>
+              <p className="mt-2 text-sm leading-[1.5] text-white/70">
+                {item.description}
+              </p>
+            </li>
+          ))}
+        </ul>
       </Section>
 
       {/* ---------------------------------------------------------------- */}
       {/* Industries                                                        */}
       {/* ---------------------------------------------------------------- */}
       <Section
-        tone="cool"
+        tone="surface"
         texture="grid"
-        spacing="normal"
+        spacing="default"
         ariaLabelledby="industries-heading"
       >
         <div
@@ -205,25 +174,28 @@ export default function HomePage() {
           </ButtonLink>
         </div>
 
+        {/* A hairline grid, so the tiles are on the flat rung — the border is
+            the shared 1px gap and no tile carries a shadow. The lift belongs
+            to the LinkCard grids; this one changes ground colour instead. */}
         <ul
-          className="mt-12 grid gap-px overflow-hidden rounded-[var(--radius-card)] border border-line bg-line sm:grid-cols-2 lg:grid-cols-4"
+          className="mt-[var(--space-block)] grid gap-px overflow-hidden rounded-[var(--radius-card)] border border-line bg-line sm:grid-cols-2 lg:grid-cols-4"
           data-reveal-group
         >
           {industries.map((industry) => (
             <li key={industry.slug} data-reveal="up">
               <Link
                 href={`/industries#${industry.slug}`}
-                className="group flex h-full flex-col bg-base p-6 transition-colors hover:bg-accent-50"
+                className="group flex h-full flex-col bg-base p-[var(--space-card)] transition-colors duration-[var(--duration-hover)] ease-[var(--ease-out-quint)] hover:bg-accent-50"
               >
                 <Icon
                   name={industry.icon}
                   className="size-6 text-accent"
-                  strokeWidth={1.4}
+                  strokeWidth={1.75}
                 />
-                <h3 className="mt-4 font-semibold text-ink group-hover:text-accent-700">
+                <h3 className="mt-4 font-semibold text-ink transition-colors duration-[var(--duration-hover)] group-hover:text-accent-700">
                   {industry.name}
                 </h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted">
+                <p className="mt-2 text-sm leading-[1.5] text-muted">
                   {industry.summary}
                 </p>
               </Link>
@@ -245,7 +217,7 @@ export default function HomePage() {
       <Section
         tone="base"
         texture="glow"
-        spacing="normal"
+        spacing="compact"
         ariaLabelledby="insights-heading"
       >
         <div
@@ -269,7 +241,10 @@ export default function HomePage() {
           </ButtonLink>
         </div>
 
-        <ul className="mt-12 grid gap-5 md:grid-cols-3" data-reveal-group>
+        <ul
+          className="mt-[var(--space-block)] grid gap-[var(--space-grid-gap)] md:grid-cols-3"
+          data-reveal-group
+        >
           {highlighted.map((post) => (
             <li key={post.slug} className="flex" data-reveal="up">
               <LinkCard
@@ -296,20 +271,22 @@ export default function HomePage() {
       <Section
         tone="surface"
         texture="grid"
-        spacing="normal"
+        spacing="default"
         ariaLabelledby="faq-heading"
       >
-        <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr]">
+        {/* Both halves rise now. The `left`/`right` directional variants are
+            gone — see the scroll-reveal block in globals.css. */}
+        <div className="grid gap-[var(--space-grid-gap-wide)] lg:grid-cols-[0.8fr_1.2fr]">
           {/* The old description — "Longer answers live on the service and
               contact pages" — was a footnote rather than a subheading, so it
               has moved down to sit with the other footnote. */}
           <SectionHeading
-            data-reveal="left"
+            data-reveal="up"
             id="faq-heading"
             eyebrow="Common questions"
             title="The things people ask first"
           />
-          <div data-reveal="right">
+          <div data-reveal="up">
             <Accordion items={homeFaqs} name="home-faq" />
             <p className="mt-6 text-sm text-muted">
               Something else?{' '}
@@ -325,11 +302,48 @@ export default function HomePage() {
         </div>
       </Section>
 
-      {/* A second CTA band sat here duplicating this one — same primary
-          action, same argument, immediately after it. Removed. Its only
-          unique element was the link to /about, which now hangs off the
-          band above via `aboutLink`. */}
-      <DualCtaBand reveal aboutLink />
+      {/* Training's only appearance on the home page: one short band, low in
+          the order, stating the offer and linking out. It replaces the
+          two-card split that gave training equal footing with delivery. */}
+      <Section tone="base" spacing="compact" ariaLabelledby="training-heading">
+        <div
+          className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between"
+          data-reveal="up"
+        >
+          <div className="measure-prose">
+            <p className="eyebrow text-accent">For individuals</p>
+            <h2
+              id="training-heading"
+              className="mt-3 text-h3 font-semibold text-ink"
+            >
+              Build a career in technology
+            </h2>
+            <p className="mt-3 text-[0.9375rem] leading-[1.6] text-muted">
+              Instructor-led training in the skills employers are hiring for,
+              taught by the engineers who deliver our client work.
+            </p>
+          </div>
+          <ButtonLink
+            href="/services/it-training"
+            variant="secondary"
+            icon="arrow-right"
+            className="shrink-0"
+          >
+            Explore training
+          </ButtonLink>
+        </div>
+      </Section>
+
+      {/* One closing CTA, merged from the two-card split and the duplicate
+          band that used to follow it. Copy is taken from both. */}
+      <CtaBand
+        reveal
+        surface="gradient"
+        title="Start with what you need built"
+        description="Most conversations start with a system that needs modernising. They begin the same way — with what you are trying to do."
+        primary={{ label: 'Talk to our team', href: '/contact' }}
+        secondary={{ label: 'About Novel Technologies', href: '/about' }}
+      />
 
       <FaqSchema items={homeFaqs} />
     </>

@@ -1,7 +1,4 @@
-import Link from 'next/link'
-
 import { ButtonLink } from '@/components/ui/Button'
-import { Icon } from '@/components/ui/Icon'
 import { Container } from '@/components/ui/Section'
 import { cn } from '@/lib/utils'
 
@@ -42,22 +39,15 @@ export function CtaBand({
     <section
       className={cn(
         'relative isolate overflow-hidden',
-        gradient ? 'brand-gradient-cta' : 'bg-deep',
+        gradient ? 'brand-gradient-cta' : 'deep-ground',
       )}
     >
       <div
         className={cn('grid-field-dark absolute inset-0', gradient && 'opacity-40')}
         aria-hidden="true"
       />
-      <div
-        className="absolute -left-32 top-1/2 size-[34rem] -translate-y-1/2 rounded-full opacity-20 blur-3xl"
-        style={{
-          background: 'radial-gradient(circle, #0868C4 0%, transparent 70%)',
-        }}
-        aria-hidden="true"
-      />
 
-      <Container className="relative py-16 sm:py-20">
+      <Container className="relative py-[var(--space-section-default)]">
         <div className="flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-center">
           <div className="max-w-2xl" data-reveal={reveal ? 'up' : undefined}>
             {eyebrow ? (
@@ -67,7 +57,7 @@ export function CtaBand({
                     two blues on each other. It only works on flat deep. */}
                 <span
                   className={cn(
-                    'text-xs font-semibold uppercase tracking-[0.14em]',
+                    'eyebrow',
                     gradient ? 'text-white' : 'text-bright',
                   )}
                 >
@@ -80,7 +70,7 @@ export function CtaBand({
                 lightest point, where 70% white is 3.5:1. 90% clears AA. */}
             <p
               className={cn(
-                'mt-4 text-lead',
+                'measure-lead mt-4 text-lead',
                 gradient ? 'text-white/90' : 'text-white/70',
               )}
             >
@@ -116,32 +106,24 @@ export function CtaBand({
 export function DualCtaBand({
   reveal = false,
   surface = 'deep',
-  aboutLink = false,
 }: {
   reveal?: boolean
   /** See CtaBand — the ramp stops at `accent` so labels stay above 4.5:1. */
   surface?: 'deep' | 'gradient'
-  /**
-   * Adds a quiet link to /about beneath the two cards. Off by default: this
-   * exists because the home page's second CTA band was removed as a
-   * duplicate, and that band held the only route to /about from the bottom of
-   * the page. The services page has its own paths there and does not need it.
-   */
-  aboutLink?: boolean
 }) {
   const gradient = surface === 'gradient'
   return (
     <section
       className={cn(
         'relative isolate overflow-hidden',
-        gradient ? 'brand-gradient-cta' : 'bg-deep',
+        gradient ? 'brand-gradient-cta' : 'deep-ground',
       )}
     >
       <div
         className={cn('grid-field-dark absolute inset-0', gradient && 'opacity-40')}
         aria-hidden="true"
       />
-      <Container className="relative py-16 sm:py-24">
+      <Container className="relative py-[var(--space-section-default)]">
         <div
           className="mx-auto max-w-2xl text-center"
           data-reveal={reveal ? 'up' : undefined}
@@ -165,18 +147,15 @@ export function DualCtaBand({
             is deliberately the secondary action: same information, lower
             visual priority. */}
         <div
-          className="mx-auto mt-12 grid max-w-4xl gap-5 sm:grid-cols-2"
+          className="mx-auto mt-[var(--space-block)] grid max-w-4xl gap-[var(--space-grid-gap)] sm:grid-cols-2"
           data-reveal-group={reveal ? '' : undefined}
         >
           <div
-            className="rounded-[var(--radius-card)] border border-white/12 bg-white/[0.04] p-7"
+            className="rounded-[var(--radius-card)] border border-white/12 bg-white/[0.04] p-[var(--space-card-feature)]"
             data-reveal={reveal ? 'up' : undefined}
           >
             <p
-              className={cn(
-                'text-xs font-semibold uppercase tracking-[0.14em]',
-                gradient ? 'text-white' : 'text-bright',
-              )}
+              className={cn('eyebrow', gradient ? 'text-white' : 'text-bright')}
             >
               For enterprises
             </p>
@@ -185,7 +164,7 @@ export function DualCtaBand({
             </h3>
             <p
               className={cn(
-                'mt-3 text-[0.9375rem] leading-relaxed',
+                'mt-3 text-[0.9375rem] leading-[1.5]',
                 gradient ? 'text-white/90' : 'text-white/65',
               )}
             >
@@ -203,14 +182,11 @@ export function DualCtaBand({
           </div>
 
           <div
-            className="rounded-[var(--radius-card)] border border-white/12 bg-white/[0.04] p-7"
+            className="rounded-[var(--radius-card)] border border-white/12 bg-white/[0.04] p-[var(--space-card-feature)]"
             data-reveal={reveal ? 'up' : undefined}
           >
             <p
-              className={cn(
-                'text-xs font-semibold uppercase tracking-[0.14em]',
-                gradient ? 'text-white' : 'text-bright',
-              )}
+              className={cn('eyebrow', gradient ? 'text-white' : 'text-bright')}
             >
               For individuals
             </p>
@@ -219,15 +195,15 @@ export function DualCtaBand({
             </h3>
             <p
               className={cn(
-                'mt-3 text-[0.9375rem] leading-relaxed',
+                'mt-3 text-[0.9375rem] leading-[1.5]',
                 gradient ? 'text-white/90' : 'text-white/65',
               )}
             >
-              Mentor-led training in the skills employers are hiring for, then
-              placement support that continues until you sign an offer.
+              Instructor-led training in the skills employers are hiring for,
+              taught by the engineers who deliver our client work.
             </p>
             <ButtonLink
-              href="/services/it-training-placement"
+              href="/services/it-training"
               variant="ghost"
               className="mt-6 border border-white/40 bg-transparent text-white hover:bg-white/10"
               icon="arrow-right"
@@ -237,25 +213,6 @@ export function DualCtaBand({
           </div>
         </div>
 
-        {aboutLink ? (
-          <p
-            className="mt-10 text-center"
-            data-reveal={reveal ? 'up' : undefined}
-          >
-            <Link
-              href="/about"
-              className={cn(
-                'inline-flex items-center gap-1.5 rounded-md text-sm font-semibold transition-colors',
-                gradient
-                  ? 'text-white hover:text-white/80'
-                  : 'text-bright hover:text-white',
-              )}
-            >
-              About Novel Technologies
-              <Icon name="arrow-right" className="size-4" />
-            </Link>
-          </p>
-        ) : null}
       </Container>
     </section>
   )

@@ -24,7 +24,7 @@ export function LegalPage({
   return (
     <>
       <section className="border-b border-line bg-surface">
-        <Container className="py-12 sm:py-16">
+        <Container className="py-[var(--space-section-compact)]">
           <Breadcrumbs items={crumbs} />
           <div className="mt-8 max-w-3xl">
             <h1 className="text-h1 font-semibold text-ink">{title}</h1>
@@ -37,12 +37,12 @@ export function LegalPage({
         </Container>
       </section>
 
-      <Container className="py-14 sm:py-20">
+      <Container className="py-[var(--space-section-default)]">
         <div className="grid gap-14 lg:grid-cols-[16rem_1fr] lg:gap-16">
           {/* Contents */}
           <aside>
             <div className="lg:sticky lg:top-24">
-              <h2 className="text-xs font-semibold uppercase tracking-[0.12em] text-ink">
+              <h2 className="eyebrow text-ink">
                 Contents
               </h2>
               <nav aria-label="Section contents" className="mt-4">
@@ -77,7 +77,7 @@ export function LegalPage({
                 {section.paragraphs?.map((paragraph) => (
                   <p
                     key={paragraph.slice(0, 40)}
-                    className="mt-4 text-[0.9375rem] leading-relaxed text-muted"
+                    className="mt-4 text-[0.9375rem] leading-[1.6] text-muted"
                   >
                     {paragraph}
                   </p>
@@ -91,7 +91,7 @@ export function LegalPage({
                           className="mt-2 size-1.5 shrink-0 rounded-full bg-accent"
                           aria-hidden="true"
                         />
-                        <span className="text-[0.9375rem] leading-relaxed text-muted">
+                        <span className="text-[0.9375rem] leading-[1.6] text-muted">
                           {item}
                         </span>
                       </li>
@@ -102,9 +102,9 @@ export function LegalPage({
             ))}
 
             {/* Contact block */}
-            <div className="mt-12 rounded-[var(--radius-card)] border border-line bg-surface p-7">
+            <div className="mt-[var(--space-block)] rounded-[var(--radius-card)] border border-line bg-surface p-[var(--space-card-feature)]">
               <h2 className="font-semibold text-ink">Contact us about this</h2>
-              <p className="mt-3 text-[0.9375rem] leading-relaxed text-muted">
+              <p className="mt-3 text-[0.9375rem] leading-[1.6] text-muted">
                 Questions about this document, or a request relating to your
                 personal information, can go to the address below and we will
                 respond within the period required by applicable law.

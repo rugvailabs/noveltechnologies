@@ -54,7 +54,7 @@ export const values: Value[] = [
   {
     title: 'No hidden incentives',
     description:
-      'We hold no vendor reseller agreements, charge employers nothing for placement, and disclose both bill and pay rates on staffing engagements. Advice is only worth something when the advisor gains nothing from the answer.',
+      'We hold no vendor reseller agreements, take no referral fees, and disclose both bill and pay rates on staffing engagements. Advice is only worth something when the advisor gains nothing from the answer.',
     icon: 'shield-check',
   },
   {
@@ -66,7 +66,7 @@ export const values: Value[] = [
   {
     title: 'Measure the outcome, not the activity',
     description:
-      'Placement rate at six months, systems still maintained at two years, adoption after launch. Hours billed and modules completed measure effort, not results.',
+      'Whether people we trained are still doing the work two years on, systems still maintained at two years, adoption after launch. Hours billed and modules completed measure effort, not results.',
     icon: 'gauge',
   },
 ]

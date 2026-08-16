@@ -12,7 +12,7 @@ import { serviceCategories, servicesByCategory } from '@/content/services'
 export const metadata: Metadata = {
   title: 'Services',
   description:
-    'Eight services across three practices: mentor-led training and placement for individuals, and consulting, workforce, cloud, software and data services for enterprises.',
+    'Eight services across three practices: instructor-led training for individuals, and consulting, workforce, cloud, software and data services for enterprises.',
   alternates: { canonical: '/services' },
 }
 
@@ -32,14 +32,14 @@ export default function ServicesPage() {
       />
 
       {/* Category jump list */}
-      <Section spacing="tight" tone="base" texture="glow">
+      <Section spacing="compact" tone="base" texture="glow">
         <nav aria-label="Service categories">
           <ul className="grid gap-4 md:grid-cols-3">
             {serviceCategories.map((category) => (
               <li key={category.id}>
                 <a
                   href={`#${category.id}`}
-                  className="group flex h-full flex-col rounded-[var(--radius-card)] border border-line bg-base p-6 transition-[border-color,box-shadow] hover:border-accent-200 hover:shadow-[var(--shadow-card)]"
+                  className="elev-resting group flex h-full flex-col rounded-[var(--radius-card)] bg-base p-[var(--space-card)]"
                 >
                   <div className="flex items-center justify-between gap-3">
                     <span
@@ -57,7 +57,7 @@ export default function ServicesPage() {
                   <h2 className="mt-4 font-semibold text-ink group-hover:text-accent">
                     {category.label}
                   </h2>
-                  <p className="mt-2 flex-1 text-sm leading-relaxed text-muted">
+                  <p className="mt-2 flex-1 text-sm leading-[1.5] text-muted">
                     {category.description}
                   </p>
                   <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-accent">
@@ -86,7 +86,7 @@ export default function ServicesPage() {
           id={category.id}
           tone={step.tone}
           texture={step.texture}
-          spacing="normal"
+          spacing="default"
           ariaLabelledby={`${category.id}-heading`}
         >
           <div className="flex flex-wrap items-center gap-3">
@@ -104,10 +104,10 @@ export default function ServicesPage() {
             className="mt-4"
           />
 
-          <ul className="mt-12 space-y-5">
+          <ul className="mt-[var(--space-block)] space-y-5">
             {servicesByCategory(category.id).map((service) => (
               <li key={service.slug}>
-                <article className="group relative grid gap-6 rounded-[var(--radius-card)] border border-line bg-base p-7 shadow-[var(--shadow-subtle)] transition-[border-color,box-shadow] hover:border-accent-200 hover:shadow-[var(--shadow-card)] lg:grid-cols-[1.4fr_1fr]">
+                <article className="elev-resting group relative grid gap-6 rounded-[var(--radius-card)] bg-base p-[var(--space-card-feature)] lg:grid-cols-[1.4fr_1fr]">
                   <div>
                     <div className="flex items-start gap-4">
                       <span
@@ -125,7 +125,7 @@ export default function ServicesPage() {
                             {service.title}
                           </Link>
                         </h3>
-                        <p className="mt-2.5 text-[0.9375rem] leading-relaxed text-muted">
+                        <p className="mt-2.5 text-[0.9375rem] leading-[1.6] text-muted">
                           {service.summary}
                         </p>
                       </div>
@@ -146,10 +146,10 @@ export default function ServicesPage() {
                     </ul>
                   </div>
 
-                  <dl className="grid grid-cols-2 gap-4 self-start rounded-lg bg-surface p-5">
+                  <dl className="grid grid-cols-2 gap-4 self-start rounded-lg bg-surface p-[var(--space-card)]">
                     {service.facts.map((fact) => (
                       <div key={fact.label}>
-                        <dt className="text-[0.6875rem] font-semibold uppercase tracking-[0.1em] text-muted">
+                        <dt className="eyebrow text-muted">
                           {fact.label}
                         </dt>
                         <dd className="mt-1 text-sm font-medium leading-snug text-ink">

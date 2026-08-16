@@ -33,7 +33,7 @@ export default function IndustriesPage() {
       />
 
       {/* Jump list */}
-      <Section spacing="tight" tone="base" texture="glow">
+      <Section spacing="compact" tone="base" texture="glow">
         <nav aria-label="Industries">
           <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {industries.map((industry) => (
@@ -68,7 +68,7 @@ export default function IndustriesPage() {
           id={industry.slug}
           tone={step.tone}
           texture={step.texture}
-          spacing="normal"
+          spacing="default"
           ariaLabelledby={`${industry.slug}-heading`}
         >
           <div className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr]">
@@ -86,12 +86,12 @@ export default function IndustriesPage() {
                 className="mt-5"
               />
 
-              <p className="mt-6 text-[0.9375rem] leading-relaxed text-muted">
+              <p className="mt-6 text-[0.9375rem] leading-[1.6] text-muted">
                 {industry.context}
               </p>
 
               <div className="mt-8">
-                <h3 className="text-xs font-semibold uppercase tracking-[0.12em] text-ink">
+                <h3 className="eyebrow text-ink">
                   Compliance context
                 </h3>
                 <ul className="mt-3 flex flex-wrap gap-2">
@@ -104,7 +104,7 @@ export default function IndustriesPage() {
               </div>
 
               <div className="mt-8">
-                <h3 className="text-xs font-semibold uppercase tracking-[0.12em] text-ink">
+                <h3 className="eyebrow text-ink">
                   Relevant services
                 </h3>
                 <ul className="mt-3 space-y-2">
@@ -133,7 +133,7 @@ export default function IndustriesPage() {
 
             <div className="space-y-8">
               <div>
-                <h3 className="text-xs font-semibold uppercase tracking-[0.12em] text-ink">
+                <h3 className="eyebrow text-ink">
                   What we see
                 </h3>
                 <ul className="mt-4 space-y-3">
@@ -144,7 +144,7 @@ export default function IndustriesPage() {
                         className="mt-2 size-3 shrink-0 text-line-strong"
                         strokeWidth={2.5}
                       />
-                      <span className="text-[0.9375rem] leading-relaxed text-muted">
+                      <span className="text-[0.9375rem] leading-[1.6] text-muted">
                         {challenge}
                       </span>
                     </li>
@@ -153,7 +153,7 @@ export default function IndustriesPage() {
               </div>
 
               <div>
-                <h3 className="text-xs font-semibold uppercase tracking-[0.12em] text-ink">
+                <h3 className="eyebrow text-ink">
                   How we help
                 </h3>
                 <ul className="mt-4 space-y-3">
@@ -169,7 +169,7 @@ export default function IndustriesPage() {
                           strokeWidth={2.5}
                         />
                       </span>
-                      <span className="text-[0.9375rem] leading-relaxed text-muted">
+                      <span className="text-[0.9375rem] leading-[1.6] text-muted">
                         {capability}
                       </span>
                     </li>
@@ -177,17 +177,17 @@ export default function IndustriesPage() {
                 </ul>
               </div>
 
-              <div className="rounded-[var(--radius-card)] border border-line bg-base p-6 shadow-[var(--shadow-subtle)]">
-                <p className="text-xs font-semibold uppercase tracking-[0.12em] text-accent">
+              <div className="elev-flat rounded-[var(--radius-card)] bg-base p-[var(--space-card)]">
+                <p className="eyebrow text-accent">
                   Representative engagement
                 </p>
                 <h4 className="mt-3 font-semibold text-ink">
                   {industry.example.title}
                 </h4>
-                <p className="mt-3 text-sm leading-relaxed text-muted">
+                <p className="mt-3 text-sm leading-[1.5] text-muted">
                   {industry.example.detail}
                 </p>
-                <p className="mt-4 border-l-2 border-accent pl-4 text-sm leading-relaxed text-ink-soft">
+                <p className="mt-4 border-l-2 border-accent pl-4 text-sm leading-[1.5] text-ink-soft">
                   {industry.example.result}
                 </p>
                 <p className="mt-4 text-xs text-muted">

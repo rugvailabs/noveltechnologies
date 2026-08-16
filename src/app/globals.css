@@ -63,8 +63,11 @@
   --text-h1--line-height: 1.08;
   --text-h1--letter-spacing: -0.025em;
 
+  /* 1.20 rather than 1.15. At the top of the clamp an h2 is 40px, where 1.15
+     puts 6px between descender and cap — two-line section headings looked
+     jammed. Every heading now sits in the 1.2–1.3 band. */
   --text-h2: clamp(1.75rem, 1.35rem + 1.6vw, 2.5rem);
-  --text-h2--line-height: 1.15;
+  --text-h2--line-height: 1.2;
   --text-h2--letter-spacing: -0.02em;
 
   --text-h3: clamp(1.3rem, 1.15rem + 0.6vw, 1.625rem);
@@ -90,11 +93,112 @@
      rather than stop dead. Kept mild; this is not a bouncy interface. */
   --ease-spring: cubic-bezier(0.34, 1.4, 0.5, 1);
   /* Scroll reveals only. Gentler than out-quint, which front-loads most of
-     its travel and reads as a snap over a longer duration. This distributes
-     the movement more evenly, so a 900ms reveal glides instead of darting
-     and then floating. Deliberately a separate token: out-quint still drives
-     the hero, and that timing is not being changed. */
+     its travel and reads as a snap over a longer duration. */
   --ease-reveal: cubic-bezier(0.33, 1, 0.68, 1);
+
+  /* --- Motion durations -------------------------------------------------
+     Three durations, and nothing is allowed to invent a fourth.
+
+     `hover` is where perceived quality actually lives: it has to land inside
+     the window where a pointer still reads the change as caused by its own
+     movement. Above ~200ms that link breaks and the interface feels laggy;
+     below ~90ms there is nothing to perceive. 140ms sits in the middle.
+
+     The reveal pair is deliberately short. The previous 1000ms/900ms left
+     whole sections mid-fade at normal scroll speed — the animation was
+     slower than the reader. Opacity finishes marginally before the movement
+     so an element is legible while it is still settling, rather than
+     arriving invisible. */
+  --duration-hover: 140ms;
+  /* Tailwind's own defaults for every bare `transition-*` utility. Pointing
+     them at the hover token is what stops a plain `transition-colors` on a nav
+     link running at 150ms/ease while the card beside it runs at 300ms —
+     without having to spell the duration out at every call site. */
+  --default-transition-duration: var(--duration-hover);
+  --default-transition-timing-function: var(--ease-out-quint);
+  --duration-reveal-fade: 340ms;
+  --duration-reveal-move: 400ms;
+  /* Disclosure open/close. Longer than a hover because the box is changing
+     size and the eye has to track the content, not just a colour. */
+  --duration-disclosure: 260ms;
+
+  /* Scroll-reveal geometry. 10px is enough to register as arrival without
+     reading as a slide; the old 24–28px, at the old duration, was travel the
+     reader outran. */
+  --reveal-travel: 10px;
+  --reveal-stagger: 50ms;
+
+  /* --- Section rhythm ----------------------------------------------------
+     EXACTLY THREE, and every section on the site maps onto one of them.
+     Each is a single clamp rather than a stack of breakpoint overrides, so
+     the rhythm is continuous from 360px to 1920px instead of stepping.
+
+       compact   44 →  60px   stacked bands, sub-sections, page heroes
+       default   60 →  88px   the standard beat
+       spacious  76 → 120px   feature moments only
+
+     Deliberately tighter than what shipped (which peaked at 96px on nearly
+     every section). Two adjacent sections at the old `normal` put 192px of
+     nothing between the last card of one band and the heading of the next,
+     before either one's own internal margins. Alternating default against
+     compact now lands that boundary at 148px, which is a pause rather than
+     a gap.
+
+     Nothing else may define its own vertical section padding. */
+  --space-section-compact: clamp(2.75rem, 2rem + 2.2vw, 3.75rem);
+  --space-section-default: clamp(3.75rem, 2.7rem + 3.2vw, 5.5rem);
+  --space-section-spacious: clamp(4.75rem, 3.2rem + 4.6vw, 7.5rem);
+
+  /* Internal section rhythm — the gap from a section heading to its content,
+     and from that content to a trailing action. Previously ad-hoc `mt-10`,
+     `mt-12` and `mt-8`, which is where most of the mid-page dead space came
+     from once it stacked on top of the section padding. */
+  --space-block: 2.5rem;
+  --space-block-tight: 2rem;
+
+  /* --- Card padding ------------------------------------------------------
+     EXACTLY TWO. `card` is the default; `card-feature` is for cards that
+     carry a heading plus body plus an action, where 24px crowds the stack.
+     `control` is not a card — it is the inner padding of form controls and
+     is listed here so it is not mistaken for a third card value. */
+  --space-card: 1.5rem;
+  --space-card-feature: 1.75rem;
+  --space-control: 1rem;
+
+  /* Grid gap is derived from the card padding rather than chosen next to it:
+     a gap narrower than the padding keeps the cards reading as one field. */
+  --space-grid-gap: 1.25rem;
+  --space-grid-gap-wide: 2rem;
+
+  /* --- Measure -----------------------------------------------------------
+     Line length caps, targeting 62–70 rendered characters per line. Lead
+     paragraphs run shorter than prose because they are set larger.
+
+     The numbers are lower than the character counts they produce, and that is
+     not a mistake. The CSS `ch` unit is the advance width of "0", which in
+     Inter is noticeably wider than the average letter — measured on this
+     site, a 62ch cap renders about 74 characters per line. These values are
+     calibrated against what actually lands on the line rather than against
+     the unit's nominal meaning. */
+  --measure-lead: 52ch;
+  --measure-prose: 56ch;
+
+  /* --- Chips -------------------------------------------------------------
+     One height for every tag-style chip on the site, so a stack of them
+     wraps into even rows instead of a ragged brick wall. */
+  --size-chip: 1.75rem;
+
+  /* --- Logo --------------------------------------------------------------
+     Minimum legible sizes and clearspace, enforced in Logo.tsx rather than
+     left to convention. The lockup carries "TECHNOLOGIES INC" at ~5% of the
+     artwork height, so below 72px that line stops resolving; the mark is a
+     single glyph and holds down to 28px. */
+  --logo-min-mark: 28px;
+  --logo-min-lockup: 72px;
+  /* Clear space is a quarter of the artwork's rendered height on every side.
+     Stated as a multiple rather than a fixed pixel value so it scales with
+     whatever size a call site asks for. */
+  --logo-clearspace: 0.25em;
 }
 
 /* ==========================================================================
@@ -113,6 +217,10 @@
     scroll-behavior: smooth;
     /* Sticky header is 4rem; offset in-page anchors so headings clear it. */
     scroll-padding-top: 5.5rem;
+    /* Lets `height`/`block-size` animate to and from intrinsic keywords, which
+       is what makes the FAQ disclosures able to transition open. Progressive:
+       browsers without it get the native instant open, unchanged. */
+    interpolate-size: allow-keywords;
   }
 
   body {
@@ -146,10 +254,19 @@
   }
 
   /* Accent is 3.10:1 against `deep` — it clears the 3:1 non-text minimum by a
-     hair and is genuinely hard to see. Dark sections carry `bg-deep` as a real
-     class, so the ring can be lightened without touching any markup.
-     #BFE3FA measures 12.7:1 on #0A1A3C. */
-  .bg-deep :focus-visible {
+     hair and is genuinely hard to see. On the brand gradient it is worse still,
+     around 1.2:1 at the blue end, which fails WCAG 1.4.11 outright.
+
+     Both dark surfaces carry a real class, so the ring can be lightened without
+     touching any markup: `bg-deep` for flat navy sections and the hero,
+     `brand-gradient-cta` for gradient CTA bands and Section tone="gradient".
+     #BFE3FA measures 12.7:1 on #0A1A3C and 6.7:1 on the gradient's accent end.
+
+     Descendant selectors deliberately. A gradient *button* on a light page
+     draws its ring on that light page, where accent is correct — only controls
+     sitting inside a dark surface need the light variant. */
+  .bg-deep :focus-visible,
+  .brand-gradient-cta :focus-visible {
     outline-color: #bfe3fa;
   }
 
@@ -228,6 +345,32 @@
     color: transparent;
   }
 
+  /* Full-width hairline that fades in and out at the edges. Marks the seam
+     where a dark band meets the page. Previously an inline
+     `linear-gradient(90deg, transparent, #0868C4 30%, #00A0E0 70%, transparent)`
+     written out at each call site — the only place two brand hexes appeared
+     outside this file. */
+  .edge-rule {
+    background-image: linear-gradient(
+      90deg,
+      transparent,
+      var(--color-accent) 30%,
+      var(--color-bright) 70%,
+      transparent
+    );
+  }
+
+  /* The accent → bright ramp as a fill, for small shapes that take their size
+     from elsewhere — timeline nodes, markers, dots. Same ramp as `.brand-rule`
+     without that class's fixed 3.5rem × 3px geometry. */
+  .brand-fill {
+    background-image: linear-gradient(
+      135deg,
+      var(--color-accent),
+      var(--color-bright)
+    );
+  }
+
   /* Hairline rule carrying the gradient — a recurring section marker. */
   .brand-rule {
     height: 3px;
@@ -238,6 +381,285 @@
       var(--color-accent) 0%,
       var(--color-bright) 100%
     );
+  }
+
+  /* ------------------------------------------------------------------------
+     Eyebrow — the site's recurring "new section" label.
+
+     Previously three different tracking values (0.14 / 0.12 / 0.10em) on
+     Inter 600 at 12px, declared inline at seventeen call sites. It is a real
+     brand device, so it becomes one class with one specification.
+
+     JetBrains Mono, not Inter: the face is already loaded on every page and
+     was doing almost nothing. Uppercase mono at a small size is a
+     categorically different texture from the body face, which is exactly
+     what an eyebrow is for — it should not read as small body copy.
+
+     11px rather than 12px because JetBrains Mono has a taller x-height than
+     Inter; at matched point sizes the mono looks larger, not smaller.
+     ------------------------------------------------------------------------ */
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    font-weight: 500;
+    line-height: 1.4;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    /* Mono digits in an eyebrow should align with mono digits anywhere else. */
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* ------------------------------------------------------------------------
+     Measure caps. Applied to lead paragraphs and body prose so lines stop
+     running the full container width on wide viewports.
+     ------------------------------------------------------------------------ */
+  .measure-lead {
+    max-width: var(--measure-lead);
+  }
+
+  .measure-prose {
+    max-width: var(--measure-prose);
+  }
+
+  /* ------------------------------------------------------------------------
+     Elevation ladder.
+
+     Four rungs, and a surface is on exactly one of them:
+
+       flat      border only, no shadow      static content — grids, tiles,
+                                             list cards, anything that does
+                                             not respond to a pointer
+       resting   border + subtle shadow      interactive cards at rest
+       raised    accent border + card shadow the hover/focus state of resting
+       floating  lift shadow                 menus and drawers only
+
+     The rule that does most of the work: static content cards get a border
+     and no shadow at all. Shadow is reserved for things that actually lift,
+     which is what makes the difference between the two legible.
+     ------------------------------------------------------------------------ */
+  .elev-flat {
+    border: 1px solid var(--color-line);
+    box-shadow: none;
+  }
+
+  .elev-resting {
+    border: 1px solid var(--color-line);
+    box-shadow: var(--shadow-subtle);
+    transition:
+      border-color var(--duration-hover) var(--ease-out-quint),
+      box-shadow var(--duration-hover) var(--ease-out-quint),
+      transform var(--duration-hover) var(--ease-out-quint);
+  }
+
+  /* Focus parity is not optional here: the card is reachable by tabbing to
+     the stretched link on its title, and a keyboard user gets no hover. */
+  .elev-resting:hover,
+  .elev-resting:focus-within {
+    border-color: var(--color-accent-200);
+    box-shadow: var(--shadow-card);
+    transform: translateY(-2px);
+  }
+
+  .elev-floating {
+    border: 1px solid var(--color-line);
+    box-shadow: var(--shadow-lift);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .elev-resting:hover,
+    .elev-resting:focus-within {
+      transform: none;
+    }
+  }
+
+  /* ------------------------------------------------------------------------
+     Chips — the technology / curriculum tag clusters.
+
+     A fixed height is the whole point. Without one, chips whose labels have
+     no descenders sit a pixel or two off their neighbours and a wrapped
+     cluster reads as a brick wall. Mono with tabular figures so version
+     numbers line up, and `nowrap` so a two-word chip never breaks in half.
+
+     Deliberately unlike the interactive nav pills, which are sans, 15px,
+     40px tall and have no rim: a chip is a label, not a control, and the two
+     must not be confusable.
+     ------------------------------------------------------------------------ */
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    /* min-height, not height, plus real vertical padding. A fixed height with
+       padding-inline only meant the chip's box was held up entirely by
+       line-height: any inherited line-height change collapsed it, and a label
+       too long for its container had nowhere to go. */
+    min-height: var(--size-chip);
+    padding-block: 0.3125rem;
+    padding-inline: 0.6875rem;
+    border-radius: var(--radius-pill);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    line-height: 1.3;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.01em;
+    /* Wrapping rather than nowrap. A long label used to push out of its card
+       instead of breaking; now it wraps inside the pill, and the vertical
+       padding plus the stadium radius mean a two-line chip still reads as one
+       object. max-width stops it exceeding the card in any case. */
+    max-width: 100%;
+  }
+
+  /* On the dark stack band. An inset rim rather than a border so the chip's
+     height is exactly --size-chip regardless of the rim. */
+  /* On the dark stack band. An inset rim rather than a border so the chip's
+     height is exactly --size-chip regardless of the rim.
+
+     The rim carries the contrast, not the fill. Measured by compositing the
+     actual layers: at 8% white the fill sat 1.24:1 against its card and the
+     16% rim 1.62:1, so a cluster of chips read as one texture rather than as
+     discrete objects. The fill is now 14% (1.51:1 — presence, and not a
+     criterion) and the rim 36% (3.27:1, which clears the 3:1 that SC 1.4.11
+     asks of a component boundary). Taking the FILL to 3:1 would need roughly
+     30% white, at which point the chip stops reading as a dark-band component
+     at all. The label sits at 10.4:1 on the new fill. */
+  .chip-dark {
+    background-color: rgba(255, 255, 255, 0.14);
+    color: rgba(255, 255, 255, 0.95);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.36);
+    transition:
+      background-color var(--duration-hover) var(--ease-out-quint),
+      box-shadow var(--duration-hover) var(--ease-out-quint);
+  }
+
+  .chip-dark:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+    box-shadow: inset 0 0 0 1px rgba(190, 222, 251, 0.55);
+  }
+
+  /* On a light ground. */
+  .chip-light {
+    background-color: var(--color-accent-50);
+    color: var(--color-accent-800);
+    box-shadow: inset 0 0 0 1px var(--color-accent-100);
+  }
+
+  /* ------------------------------------------------------------------------
+     Dark ground.
+
+     Replaces a flat #0A1A3C with one blurred radial. Three offset stops over
+     a slightly rotated base give the surface a direction — light entering
+     top-left, cooling to the right, deepening at the foot — and a fine grain
+     stops the large gradients banding on 8-bit displays.
+
+     The grain is an inline feTurbulence data URI: no new asset, no network
+     request, and no new hue, since it is desaturated to pure luminance and
+     composited in `overlay`.
+
+     CONTRAST GOVERNS THE STOP STRENGTHS, not taste. Text on this ground is
+     left-aligned and near the top — page-hero eyebrows, headings, ledes — so
+     the left-hand stop is the one that has to stay weak. `bright` (the
+     eyebrow colour) measures 4.66:1 at the centre of a 0.14 accent stop and
+     drops below the 4.5:1 body floor at 0.20, so 0.14 is the ceiling, not a
+     preference. The strong stop is moved right, where the only thing over it
+     is a fact cell that paints its own 85% deep backing (bright: 5.4:1
+     there). At the centre, where the full-bleed band sets its eyebrow, both
+     radials have already fallen to zero and the base ramp gives 5.34:1.
+
+     White is 9.5:1 or better at every point on the surface.
+     ------------------------------------------------------------------------ */
+  .deep-ground {
+    background-color: var(--color-deep);
+    background-image:
+      radial-gradient(58% 44% at 12% 0%, rgba(8, 104, 196, 0.14), transparent 62%),
+      radial-gradient(46% 50% at 92% 6%, rgba(0, 160, 224, 0.3), transparent 66%),
+      radial-gradient(80% 60% at 50% 120%, rgba(10, 21, 38, 0.55), transparent 70%),
+      linear-gradient(168deg, #0a1a3c 0%, #0d2149 48%, #0a1a3c 100%);
+  }
+
+  /* ------------------------------------------------------------------------
+     Detail band ground.
+
+     Used by the service pages' Detail band alone. PageHero and the CTA bands
+     keep `.deep-ground` and their engineering grid; nothing else changes.
+
+     It replaces the 64px engineering grid that used to overlay this section.
+     That grid sat directly behind a grid of cards, so the band carried two
+     rectangular lattices at different pitches, and it was what made a short
+     final row read as a hole rather than as space.
+
+     What goes in its place is light rather than pattern: a broad pool centred
+     behind the content so the card grid sits on something lit, and a vignette
+     so the corners fall away and the band has an edge without needing a line.
+
+     This class REPLACES `.deep-ground` on this band rather than layering over
+     it. The first version stacked a second full-size pseudo-element under
+     `.deep-ground::before`, which carries `mix-blend-mode: overlay` — so the
+     band would have painted two extra composited layers, one of them forcing
+     a backdrop read, purely to add two gradients.
+
+     Building the whole surface as background-image layers on the section
+     element instead means one paint pass, no extra stacking context and no
+     blend. The cost is that the three `.deep-ground` stops are restated below:
+     if those are ever retuned, retune them here too. That duplication is
+     deliberate and is the only thing this class owes to `.deep-ground`.
+     ------------------------------------------------------------------------ */
+  .detail-stage {
+    background-color: var(--color-deep);
+    background-image:
+      /* Grain, composited normally rather than blended, which is why it needs
+         far less opacity than the overlay version: it is not fighting the
+         backdrop. Still enough to stop the large gradients banding on 8-bit
+         displays.
+
+         0.06 is a contrast ceiling, not a taste call. The grain sits on top of
+         everything, so its brightest pixels lighten the ground under the
+         centred `bright` eyebrow. At 0.09 the worst-case pixel took that pair
+         to 4.23:1, under the 4.5:1 floor; at 0.06 the worst case is 4.68:1 and
+         the mean is 4.95:1. */
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.06'/%3E%3C/svg%3E"),
+      /* Vignette — the corners fall away, so the band has an edge without
+         needing a line. Only ever darkens, so it cannot cost contrast. */
+        radial-gradient(
+          120% 96% at 50% 50%,
+          transparent 46%,
+          rgba(4, 10, 24, 0.5) 100%
+        ),
+      /* The pool the card grid sits in. `deep-soft`, one step up from the base
+         navy: enough to model the surface, not enough to lift the ground under
+         the centred eyebrow, which is `bright` and has to hold 4.5:1. Measured
+         at the eyebrow's actual position: 5.46:1. */
+        radial-gradient(
+          72% 54% at 50% 44%,
+          rgba(20, 38, 77, 0.85),
+          transparent 74%
+        ),
+      /* The three stops `.deep-ground` uses, restated so this band needs only
+         one class. Same values, same contrast reasoning as above. */
+        radial-gradient(
+          58% 44% at 12% 0%,
+          rgba(8, 104, 196, 0.14),
+          transparent 62%
+        ),
+      radial-gradient(
+        46% 50% at 92% 6%,
+        rgba(0, 160, 224, 0.3),
+        transparent 66%
+      ),
+      radial-gradient(
+        80% 60% at 50% 120%,
+        rgba(10, 21, 38, 0.55),
+        transparent 70%
+      ),
+      linear-gradient(168deg, #0a1a3c 0%, #0d2149 48%, #0a1a3c 100%);
+  }
+
+  .deep-ground::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    opacity: 0.45;
+    mix-blend-mode: overlay;
+    pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E");
   }
 
   /* Faint engineering grid used behind hero and CTA bands. Decorative only,
@@ -251,6 +673,13 @@
       linear-gradient(to bottom, rgba(8, 104, 196, 0.07) 1px, transparent 1px);
     background-size: 64px 64px;
   }
+
+  /* `.card-glass` — a frosted hover used only by the home page services grid —
+     has been retired in favour of the elevation ladder above. It was a second,
+     parallel depth system: four hardcoded rgba values, a 4px lift where every
+     other card lifted 2px, and a hover shadow heavier than the one the modal
+     drawer uses. One grid looking different from the other four grids on the
+     same page is the kind of inconsistency the ladder exists to prevent. */
 
   /* Section textures. Both are decorative layers rendered by <Section
      texture=…>, masked so they fade out before the section edge rather than
@@ -291,12 +720,131 @@
     background-size: 64px 64px;
   }
 
+  /* ------------------------------------------------------------------------
+     Form controls.
+
+     One class for every text input, select and textarea, so hover, focus and
+     error are defined once rather than assembled inline per field.
+
+     Focus and error are both rings, distinguished by hue rather than by
+     presence — a field that is focused AND invalid has to show both states,
+     and the previous treatment (a border colour swap for error, the global
+     outline for focus) meant focusing an invalid field visually cleared its
+     error. Here the error ring persists underneath and the focus ring sits
+     outside it.
+     ------------------------------------------------------------------------ */
+  .field {
+    border: 1px solid var(--color-line-strong);
+    background-color: var(--color-base);
+    color: var(--color-ink);
+    transition:
+      border-color var(--duration-hover) var(--ease-out-quint),
+      box-shadow var(--duration-hover) var(--ease-out-quint);
+  }
+
+  .field:hover {
+    border-color: var(--color-accent-200);
+  }
+
+  .field:focus-visible {
+    /* Replaces the global outline rather than adding to it: on a filled
+       control an offset outline reads as a second border. */
+    outline: none;
+    border-color: var(--color-accent);
+    box-shadow: 0 0 0 3px rgba(8, 104, 196, 0.18);
+  }
+
+  .field[aria-invalid='true'] {
+    border-color: var(--color-danger);
+    box-shadow: 0 0 0 3px rgba(179, 38, 30, 0.12);
+  }
+
+  .field[aria-invalid='true']:focus-visible {
+    box-shadow:
+      0 0 0 3px rgba(179, 38, 30, 0.12),
+      0 0 0 5px rgba(8, 104, 196, 0.28);
+  }
+
+  .field:disabled {
+    background-color: var(--color-surface);
+    color: var(--color-muted);
+    cursor: not-allowed;
+  }
+
+  .field::placeholder {
+    color: color-mix(in srgb, var(--color-muted) 60%, transparent);
+  }
+
+  /* ------------------------------------------------------------------------
+     FAQ disclosures.
+
+     Still native <details>/<summary> — the browser gives correct semantics,
+     keyboard handling and find-on-page for free, and the FAQ costs zero
+     JavaScript. What is added is state: a hover affordance, a height
+     transition, and an indicator that reads as open or closed at a glance
+     rather than only when compared with its neighbours.
+
+     The height transition uses ::details-content with `interpolate-size`
+     (set on html above). Where that is unsupported the rule is simply
+     ignored and the disclosure opens instantly — exactly today's behaviour.
+     ------------------------------------------------------------------------ */
+  .faq-item > summary {
+    transition:
+      background-color var(--duration-hover) var(--ease-out-quint),
+      color var(--duration-hover) var(--ease-out-quint);
+  }
+
+  .faq-item > summary:hover {
+    background-color: var(--color-accent-50);
+    color: var(--color-accent-700);
+  }
+
+  .faq-marker {
+    transition:
+      transform var(--duration-disclosure) var(--ease-out-quint),
+      background-color var(--duration-hover) var(--ease-out-quint),
+      border-color var(--duration-hover) var(--ease-out-quint),
+      color var(--duration-hover) var(--ease-out-quint);
+  }
+
+  /* Open: the plus rotates into a cross and fills, so the state is carried by
+     shape AND weight rather than by a colour change alone. */
+  .faq-item[open] .faq-marker {
+    transform: rotate(45deg);
+    background-color: var(--color-accent);
+    border-color: var(--color-accent);
+    color: #fff;
+  }
+
+  .faq-item::details-content {
+    block-size: 0;
+    overflow: clip;
+    transition:
+      block-size var(--duration-disclosure) var(--ease-out-quint),
+      content-visibility var(--duration-disclosure) allow-discrete;
+  }
+
+  .faq-item[open]::details-content {
+    block-size: auto;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .faq-item::details-content {
+      transition: none;
+    }
+  }
+
   /* Long-form article typography. Scoped rather than global so marketing
      pages keep tighter control of their own rhythm. */
+  /* 1.6, matching every other prose block on the site, and capped at the
+     prose measure. Previously 1.75 at whatever width the column happened to
+     be — the looser leading was compensating for lines that were too long,
+     which is the wrong lever. Fix the measure and the standard leading works. */
   .prose-article {
     color: var(--color-muted);
     font-size: 1.0625rem;
-    line-height: 1.75;
+    line-height: 1.6;
+    max-width: var(--measure-prose);
   }
 
   .prose-article > * + * {
@@ -468,27 +1016,40 @@
   }
 
   /* --- Headline --------------------------------------------------------- */
-  /* Weight contrast, not size contrast. Inter is variable, so the claim sits
-     at 300 and the answer at 650 while both stay the same size. Tracking is
-     set per line: the lighter line takes slightly opener tracking so the two
-     read as evenly spaced rather than mathematically equal. */
+  /* Two tiers, carried tonally rather than by stroke weight.
+
+     The first line previously sat at 300 against the second's 650. At 69.6px
+     over moving footage a 300 weight is a hairline — it thins under the scrim
+     and breaks up against the brighter frames — and it put the largest
+     heading on the site far below the weight floor the rest of the type
+     system holds to. Both lines now sit at 600 or above; the hierarchy is
+     carried by colour and the gradient instead, which is the more robust
+     signal here anyway because it survives the frame changing underneath. */
   .hero-title {
     font-size: clamp(2.4rem, 1.5rem + 3.5vw, 4.35rem);
+    /* Both spans set their own weight, so this only ever applies to the
+       element itself — but the element is the h1, and a 69.6px heading
+       computing to 400 is exactly the thing the weight floor exists to catch,
+       whether or not any glyph inherits it. */
+    font-weight: 600;
     line-height: 1.06;
     text-wrap: balance;
   }
 
   .hero-title-quiet {
     display: block;
-    font-weight: 300;
-    letter-spacing: -0.022em;
-    color: rgba(255, 255, 255, 0.94);
+    font-weight: 600;
+    letter-spacing: -0.024em;
+    /* 90% rather than 94%: the second line now carries more weight as well as
+       more colour, so the first has to sit back a little further for the two
+       tiers to stay distinct. 12.4:1 against the worst-case scrimmed frame. */
+    color: rgba(255, 255, 255, 0.9);
   }
 
   .hero-title-loud {
     display: block;
     margin-top: 0.06em;
-    font-weight: 650;
+    font-weight: 700;
     letter-spacing: -0.035em;
     /* Re-cut for the dark ground — the navy stops used on white would
        disappear here. Lightest stop #BFE3FA is ~13:1 on the scrimmed
@@ -697,54 +1258,39 @@
    render blank, and crawlers would see the same. This way, no JS simply means
    no animation.
 
-   Directions:
-     up     default — most text and cards
-     left   text column of a two-column split, entering from its own side
-     right  the companion column of that split
+   ONE DIRECTION. The `left` / `right` variants are gone. Directional slides
+   describe the layout for exactly as long as the layout has columns — below
+   lg they had to be collapsed to a rise anyway — and at speed they read as
+   drift rather than arrival. A single small upward move, used everywhere,
+   reads as more confident than a choreography that changes per section.
+
+   Above-the-fold content is never tagged: the hero keeps its own load
+   choreography and paints on the first frame.
    ========================================================================== */
 
 @layer components {
   html.js-reveal [data-reveal] {
     opacity: 0;
+    transform: translateY(var(--reveal-travel));
     will-change: opacity, transform;
-  }
-
-  html.js-reveal [data-reveal='up'] {
-    transform: translateY(24px);
-  }
-
-  /* 28px rather than 24px: lateral movement reads less at the same distance. */
-  html.js-reveal [data-reveal='left'] {
-    transform: translateX(-28px);
-  }
-
-  html.js-reveal [data-reveal='right'] {
-    transform: translateX(28px);
-  }
-
-  /* Below lg the split sections stack into one column, so horizontal entry no
-     longer describes the layout — it just looks like sideways drift. Collapse
-     both directions to the default rise. */
-  @media (max-width: 1023px) {
-    html.js-reveal [data-reveal='left'],
-    html.js-reveal [data-reveal='right'] {
-      transform: translateY(24px);
-    }
   }
 
   html.js-reveal [data-reveal].is-revealed {
     opacity: 1;
     transform: none;
-    /* Opacity runs a touch longer than the movement, so an element has
-       settled into place while still finishing its fade — the tail reads as
-       softer than matching both durations exactly. */
+    /* Opacity lands marginally before the movement, so an element is legible
+       while it is still settling rather than arriving invisible. Neither
+       exceeds 450ms — past that the animation is slower than the reader and
+       fast scrolling lands on sections that have not resolved yet.
+
+       No base delay. The old 90ms floor meant nothing began moving until the
+       element was already well into view; the stagger below is the only
+       delay, and it exists to relate items to each other, not to make the
+       page feel considered. */
     transition:
-      opacity 1000ms var(--ease-reveal),
-      transform 900ms var(--ease-reveal);
-    /* A short beat before anything moves, so a reveal feels deliberate
-       rather than tripped. --reveal-delay is the per-item stagger, set by
-       RevealOnScroll for elements inside a [data-reveal-group]. */
-    transition-delay: calc(90ms + var(--reveal-delay, 0ms));
+      opacity var(--duration-reveal-fade) var(--ease-reveal),
+      transform var(--duration-reveal-move) var(--ease-reveal);
+    transition-delay: var(--reveal-delay, 0ms);
   }
 
   /* Belt and braces: the global reduced-motion rule near the top of this file

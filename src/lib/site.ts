@@ -14,7 +14,7 @@ export const site = {
   url: 'https://www.noveltechnologies.com',
   tagline: 'One standard of technical excellence. Two ways in.',
   description:
-    'Novel Technologies builds technical capability two ways: mentor-led training and placement for individuals entering tech, and consulting, cloud, software and AI services for enterprises modernising their business.',
+    'Novel Technologies builds technical capability two ways: instructor-led training for individuals entering tech, and consulting, cloud, software and AI services for enterprises modernising their business.',
   founded: 2014,
 
   contact: {
@@ -22,19 +22,23 @@ export const site = {
     trainingEmail: 'admissions@noveltechnologies.com',
     enterpriseEmail: 'solutions@noveltechnologies.com',
     careersEmail: 'careers@noveltechnologies.com',
-    // Not merely invented — 555-01XX is the reserved fictional-number range,
-    // so this is recognisable as fake to anyone who checks. Highest-priority
-    // replacement of the placeholders in this file.
-    phone: '+1 (972) 555-0180',
-    phoneHref: '+19725550180',
-    hours: 'Monday–Friday, 8:00 AM – 6:00 PM CT',
+    // Real number, supplied by the client. `phoneHref` is the E.164 form the
+    // tel: scheme expects — digits and a leading +, no punctuation — and it
+    // must stay in step with the display form above it.
+    phone: '(469) 927-5454',
+    phoneHref: '+14699275454',
+    // ET, not CT: the registered office is in Dover, Delaware.
+    hours: 'Monday–Friday, 8:00 AM – 6:00 PM ET',
   },
 
+  // Single source of truth for the postal address. The footer, the contact
+  // page and the Organization JSON-LD all read from here, so this is the only
+  // place it is written down.
   address: {
-    street: '4514 Cole Avenue, Suite 600',
-    city: 'Dallas',
-    region: 'TX',
-    postalCode: '75205',
+    street: '8 The Green, Ste A',
+    city: 'Dover',
+    region: 'DE',
+    postalCode: '19901',
     country: 'USA',
   },
 
@@ -44,6 +48,23 @@ export const site = {
     github: 'https://github.com/noveltechnologies',
     youtube: 'https://www.youtube.com/@noveltechnologies',
   },
+} as const
+
+/**
+ * Default social-share card image.
+ *
+ * Exported rather than only set in the root layout because Next replaces the
+ * whole `openGraph` object when a page defines its own — it does not merge
+ * `images` in. Any page that sets `openGraph` must spread this in explicitly
+ * or it ships without an og:image.
+ *
+ * INTERIM: 410×320, below the 1200×630 that LinkedIn, Slack and X expect.
+ */
+export const socialImage = {
+  url: '/novel-tech-lockup.png',
+  width: 410,
+  height: 320,
+  alt: `${site.name} logo`,
 } as const
 
 /**
@@ -58,8 +79,8 @@ export const site = {
 const yearsOperating = new Date().getFullYear() - site.founded
 
 export const stats = [
-  { value: '3,400+', label: 'Professionals trained and placed' },
-  { value: '87%', label: 'Placement rate within 6 months' },
+  { value: '3,400+', label: 'Professionals trained' },
+  { value: '18', label: 'Maximum cohort size' },
   { value: '140+', label: 'Enterprise engagements delivered' },
   { value: `${yearsOperating} yrs`, label: `Operating since ${site.founded}` },
 ] as const
@@ -106,9 +127,8 @@ export const footerNav: { title: string; links: NavLink[] }[] = [
   {
     title: 'For individuals',
     links: [
-      { label: 'IT Training & Placement', href: '/services/it-training-placement' },
+      { label: 'IT Training', href: '/services/it-training' },
       { label: 'AI & GenAI Training', href: '/services/ai-genai-training' },
-      { label: 'Placement opportunities', href: '/careers?tab=placement' },
       { label: 'Career advice', href: '/blog/category/career' },
     ],
   },

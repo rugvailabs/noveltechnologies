@@ -6,12 +6,11 @@ import { useFormStatus } from 'react-dom'
 import { submitContact, type ContactState } from '@/app/contact/actions'
 import { Button } from '@/components/ui/Button'
 import { Icon } from '@/components/ui/Icon'
-import { cn } from '@/lib/utils'
 
 const initialState: ContactState = { status: 'idle' }
 
 const topics = [
-  { group: 'Training', options: ['IT Training & Placement', 'AI & GenAI Training', 'Placement opportunities'] },
+  { group: 'Training', options: ['IT Training', 'AI & GenAI Training'] },
   {
     group: 'Enterprise',
     options: [
@@ -37,7 +36,7 @@ export function ContactForm() {
     return (
       <div
         role="status"
-        className="rounded-[var(--radius-card)] border border-accent-100 bg-accent-50 p-8 text-center"
+        className="rounded-[var(--radius-card)] border border-accent-100 bg-accent-50 p-[var(--space-card-feature)] text-center"
       >
         <span
           className="mx-auto inline-flex size-12 items-center justify-center rounded-full bg-accent text-white"
@@ -46,7 +45,7 @@ export function ContactForm() {
           <Icon name="check" className="size-6" strokeWidth={2.5} />
         </span>
         <h3 className="mt-5 text-h3 font-semibold text-ink">Message sent</h3>
-        <p className="mx-auto mt-3 max-w-md text-[0.9375rem] leading-relaxed text-muted">
+        <p className="mx-auto mt-3 max-w-md text-[0.9375rem] leading-[1.6] text-muted">
           {state.message}
         </p>
       </div>
@@ -58,7 +57,7 @@ export function ContactForm() {
       {state.status === 'error' && state.message ? (
         <div
           role="alert"
-          className="flex gap-3 rounded-lg border border-danger/25 bg-danger/[0.04] p-4"
+          className="flex gap-3 rounded-lg border border-danger/25 bg-danger/[0.04] p-[var(--space-control)]"
         >
           <Icon name="close" className="mt-0.5 size-4 shrink-0 text-danger" strokeWidth={2.5} />
           <p className="text-sm text-danger">{state.message}</p>
@@ -88,7 +87,7 @@ export function ContactForm() {
             {
               value: 'individual',
               label: 'An individual',
-              hint: 'Training, placement or a career change',
+              hint: 'Training or a career change',
             },
             {
               value: 'enterprise',
@@ -98,7 +97,7 @@ export function ContactForm() {
           ].map((option) => (
             <label
               key={option.value}
-              className="group relative flex cursor-pointer flex-col rounded-[var(--radius-card)] border border-line bg-base p-4 transition-colors hover:border-line-strong has-[:checked]:border-accent has-[:checked]:bg-accent-50 has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-accent"
+              className="group relative flex cursor-pointer flex-col rounded-[var(--radius-card)] border border-line bg-base p-[var(--space-control)] transition-colors hover:border-line-strong has-[:checked]:border-accent has-[:checked]:bg-accent-50 has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-accent"
             >
               <input
                 type="radio"
@@ -167,12 +166,7 @@ export function ContactForm() {
           defaultValue={state.values?.topic ?? ''}
           aria-invalid={state.errors?.topic ? true : undefined}
           aria-describedby={state.errors?.topic ? errorId('topic') : undefined}
-          className={cn(
-            'mt-2 h-11 w-full rounded-lg border bg-base px-3.5 text-[0.9375rem] text-ink transition-colors',
-            state.errors?.topic
-              ? 'border-danger'
-              : 'border-line-strong hover:border-accent-200',
-          )}
+          className="field mt-2 h-11 w-full rounded-lg px-3.5 text-[0.9375rem]"
         >
           <option value="" disabled>
             Choose a topic…
@@ -210,12 +204,7 @@ export function ContactForm() {
           defaultValue={state.values?.message}
           aria-invalid={state.errors?.message ? true : undefined}
           aria-describedby={state.errors?.message ? errorId('message') : undefined}
-          className={cn(
-            'mt-2.5 w-full resize-y rounded-lg border bg-base px-3.5 py-3 text-[0.9375rem] leading-relaxed text-ink transition-colors placeholder:text-muted/60',
-            state.errors?.message
-              ? 'border-danger'
-              : 'border-line-strong hover:border-accent-200',
-          )}
+          className="field mt-2.5 w-full resize-y rounded-lg px-3.5 py-3 text-[0.9375rem] leading-[1.6]"
           placeholder="Tell us what you are trying to do, and where you are with it today."
         />
         <FieldError id={errorId('message')} message={state.errors?.message} />
@@ -230,7 +219,7 @@ export function ContactForm() {
             aria-describedby={state.errors?.consent ? errorId('consent') : undefined}
             className="mt-0.5 size-4 shrink-0 rounded border-line-strong accent-[var(--color-accent)]"
           />
-          <span className="text-sm leading-relaxed text-muted">
+          <span className="text-sm leading-[1.5] text-muted">
             I am happy for Novel Technologies to use these details to respond
             to my enquiry. <Required />
           </span>
@@ -319,10 +308,7 @@ function Field({
         defaultValue={defaultValue}
         aria-invalid={error ? true : undefined}
         aria-describedby={error ? errorId : undefined}
-        className={cn(
-          'mt-2 h-11 w-full rounded-lg border bg-base px-3.5 text-[0.9375rem] text-ink transition-colors',
-          error ? 'border-danger' : 'border-line-strong hover:border-accent-200',
-        )}
+        className="field mt-2 h-11 w-full rounded-lg px-3.5 text-[0.9375rem]"
       />
       <FieldError id={errorId} message={error} />
     </div>

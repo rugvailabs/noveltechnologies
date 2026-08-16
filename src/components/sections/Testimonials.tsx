@@ -21,7 +21,7 @@ export function TestimonialGrid({
 }) {
   return (
     <ul
-      className="grid gap-5 md:grid-cols-2 lg:grid-cols-3"
+      className="grid gap-[var(--space-grid-gap)] md:grid-cols-2 lg:grid-cols-3"
       data-reveal-group={reveal ? '' : undefined}
     >
       {items.map((item) => (
@@ -30,7 +30,7 @@ export function TestimonialGrid({
           // min-w-0 is load-bearing: a grid item defaults to min-width:auto,
           // so without it the card refuses to shrink below its min-content
           // width and overflows the track on narrow viewports.
-          className="flex min-w-0 flex-col rounded-[var(--radius-card)] border border-line bg-base p-6 shadow-[var(--shadow-subtle)]"
+          className="flex min-w-0 flex-col elev-flat rounded-[var(--radius-card)] bg-base p-[var(--space-card)]"
           data-reveal={reveal ? 'up' : undefined}
         >
           <Icon
@@ -39,7 +39,7 @@ export function TestimonialGrid({
             strokeWidth={1.25}
           />
 
-          <blockquote className="mt-4 flex-1 text-[0.9375rem] leading-relaxed text-ink-soft">
+          <blockquote className="mt-4 flex-1 text-[0.9375rem] leading-[1.6] text-ink-soft">
             {item.quote}
           </blockquote>
 

@@ -6,7 +6,7 @@ import { Container } from '@/components/ui/Section'
 
 const suggestions = [
   { href: '/services', label: 'All services', icon: 'layers' },
-  { href: '/services/it-training-placement', label: 'IT Training & Placement', icon: 'cap' },
+  { href: '/services/it-training', label: 'IT Training', icon: 'cap' },
   { href: '/industries', label: 'Industries', icon: 'building' },
   { href: '/blog', label: 'Blog', icon: 'file' },
   { href: '/careers', label: 'Careers', icon: 'briefcase' },
@@ -15,7 +15,7 @@ const suggestions = [
 
 export default function NotFound() {
   return (
-    <Container className="flex min-h-[60vh] flex-col justify-center py-20">
+    <Container className="flex min-h-[60vh] flex-col justify-center py-[var(--space-section-default)]">
       <div className="max-w-2xl">
         <p className="font-mono text-sm font-medium tracking-[0.14em] text-accent">
           ERROR 404
@@ -39,7 +39,7 @@ export default function NotFound() {
       </div>
 
       <nav aria-label="Suggested pages" className="mt-14">
-        <h2 className="text-xs font-semibold uppercase tracking-[0.12em] text-ink">
+        <h2 className="eyebrow text-ink">
           Popular destinations
         </h2>
         <ul className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">

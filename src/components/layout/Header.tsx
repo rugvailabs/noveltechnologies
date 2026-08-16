@@ -22,11 +22,20 @@ const simpleLinks = [
   { href: '/blog', label: 'Blog' },
 ]
 
-/** Shared so Home and the rest of the top-level links stay identical. */
+/**
+ * Shared so Home and the rest of the top-level links stay identical.
+ *
+ * `h-11` (44px) rather than `py-2` (39px measured): these are standalone
+ * controls, and the site claims accessibility on several pages. 44×44 is the
+ * AAA target size — AA only asks for 24×24, which the old padding already
+ * cleared — but it costs nothing here because the header row is 64px tall.
+ * The hover wash makes the enlarged hit area visible rather than invisible.
+ */
 const navLinkClass = (active: boolean) =>
   cn(
-    'rounded-md px-3 py-2 text-[0.9375rem] font-medium transition-colors',
-    active ? 'text-accent' : 'text-ink hover:text-accent',
+    'inline-flex h-11 items-center rounded-lg px-3 text-[0.9375rem] font-medium',
+    'transition-colors duration-[var(--duration-hover)] ease-[var(--ease-out-quint)]',
+    active ? 'text-accent' : 'text-ink hover:bg-accent-50 hover:text-accent',
   )
 
 export function Header() {
@@ -37,6 +46,9 @@ export function Header() {
 
   const servicesRef = useRef<HTMLDivElement>(null)
   const closeTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined)
+  const panelRef = useRef<HTMLDivElement>(null)
+  const menuButtonRef = useRef<HTMLButtonElement>(null)
+  const wasMenuOpen = useRef(false)
 
   // Route change closes everything — otherwise the flyout survives navigation.
   // Adjusted during render rather than in an effect: React re-runs this
@@ -55,6 +67,58 @@ export function Header() {
     return () => {
       document.body.style.overflow = ''
     }
+  }, [menuOpen])
+
+  /*
+   * Focus management for the mobile drawer.
+   *
+   * The panel is a modal dialog: it covers the page and locks scroll, so focus
+   * has to go into it on open, come back to the trigger on close, and stay
+   * inside while it is open. Without this, tabbing walks straight out of the
+   * open drawer into the page behind it, which a screen-reader or keyboard
+   * user cannot see.
+   */
+  useEffect(() => {
+    if (!menuOpen) return
+    const panel = panelRef.current
+    if (!panel) return
+
+    // The panel takes focus rather than its first link, so the dialog's
+    // accessible name is announced before its contents.
+    panel.focus()
+
+    const focusableSelector =
+      'a[href], button:not([disabled]), input:not([disabled]), select, textarea, [tabindex]:not([tabindex="-1"])'
+
+    function onKeyDown(event: KeyboardEvent) {
+      if (event.key !== 'Tab' || !panel) return
+      const items = Array.from(
+        panel.querySelectorAll<HTMLElement>(focusableSelector),
+      ).filter((el) => el.offsetParent !== null)
+      if (items.length === 0) return
+
+      const first = items[0]
+      const last = items[items.length - 1]
+      const active = document.activeElement
+
+      if (event.shiftKey && (active === first || active === panel)) {
+        event.preventDefault()
+        last.focus()
+      } else if (!event.shiftKey && active === last) {
+        event.preventDefault()
+        first.focus()
+      }
+    }
+
+    panel.addEventListener('keydown', onKeyDown)
+    return () => panel.removeEventListener('keydown', onKeyDown)
+  }, [menuOpen])
+
+  // Return focus to the trigger when the drawer closes — but only if it was
+  // actually open, so this never steals focus on first render.
+  useEffect(() => {
+    if (wasMenuOpen.current && !menuOpen) menuButtonRef.current?.focus()
+    wasMenuOpen.current = menuOpen
   }, [menuOpen])
 
   useEffect(() => {
@@ -101,9 +165,12 @@ export function Header() {
     <>
       <header
         className={cn(
-          'sticky top-0 z-50 border-b bg-base/85 backdrop-blur-md transition-[border-color,box-shadow] duration-300',
+          'sticky top-0 z-50 border-b bg-base/85 backdrop-blur-md transition-[border-color,box-shadow]',
+          // The resting rung of the elevation ladder rather than a fourth
+          // hand-written shadow: once the header is over content it is a
+          // surface sitting on the page, which is what `subtle` describes.
           scrolled
-            ? 'border-line shadow-[0_1px_3px_rgba(10,21,38,0.05)]'
+            ? 'border-line shadow-[var(--shadow-subtle)]'
             : 'border-transparent',
         )}
       >
@@ -116,13 +183,21 @@ export function Header() {
             Below lg the nav is hidden, so it falls back to flex: logo left,
             menu button right. */}
         <div className="mx-auto flex h-16 w-full max-w-[76rem] items-center justify-between gap-6 px-5 sm:px-8 lg:grid lg:grid-cols-[1fr_auto_1fr]">
+          {/* The header used to render the LOCKUP at 44px — a variant whose
+              wordmark needs 72px to resolve — which is why it read as a
+              smudge. The mark carries the identity at this size; the full
+              lockup appears in the footer, where there is room for it.
+
+              Clear space is 0.25 × 36px = 9px. The 64px row leaves 14px above
+              and below, and the row's `gap-6` gives 24px to the nav, so both
+              axes clear it. */}
           <div className="flex min-w-0 items-center lg:justify-self-start">
             <Link
               href="/"
-              className="shrink-0 rounded-md"
+              className="inline-flex shrink-0 items-center rounded-md"
               aria-label={`${site.name} — home`}
             >
-              <Logo height={44} priority />
+              <Logo variant="mark" height={36} priority />
             </Link>
           </div>
 
@@ -161,17 +236,18 @@ export function Header() {
               aria-haspopup="true"
               onClick={() => setServicesOpen((v) => !v)}
               className={cn(
-                'flex items-center gap-1.5 rounded-md px-3 py-2 text-[0.9375rem] font-medium transition-colors',
+                'inline-flex h-11 items-center gap-1.5 rounded-lg px-3 text-[0.9375rem] font-medium',
+                'transition-colors duration-[var(--duration-hover)] ease-[var(--ease-out-quint)]',
                 isActive('/services')
                   ? 'text-accent'
-                  : 'text-ink hover:text-accent',
+                  : 'text-ink hover:bg-accent-50 hover:text-accent',
               )}
             >
               Services
               <Icon
                 name="chevron-down"
                 className={cn(
-                  'size-4 transition-transform duration-200',
+                  'size-4 transition-transform duration-[var(--duration-hover)] ease-[var(--ease-out-quint)]',
                   servicesOpen && 'rotate-180',
                 )}
               />
@@ -183,16 +259,18 @@ export function Header() {
                 onMouseLeave={scheduleClose}
                 className="absolute left-1/2 top-full z-50 w-[62rem] max-w-[calc(100vw-2.5rem)] -translate-x-1/2 pt-2"
               >
-                <div className="animate-rise overflow-hidden rounded-[var(--radius-card)] border border-line bg-base shadow-[var(--shadow-lift)]">
+                {/* `elev-floating` — the top rung of the ladder, which only
+                    menus and the mobile drawer are allowed to use. */}
+                <div className="elev-floating animate-rise overflow-hidden rounded-[var(--radius-card)] bg-base">
                   <div className="grid grid-cols-3 gap-px bg-line">
                     {serviceCategories.map((category) => (
-                      <div key={category.id} className="bg-base p-6">
+                      <div key={category.id} className="bg-base p-[var(--space-card)]">
                         <div className="flex items-center gap-2">
                           <Icon
                             name={category.icon}
                             className="size-4 text-accent"
                           />
-                          <p className="text-xs font-semibold uppercase tracking-[0.12em] text-accent">
+                          <p className="eyebrow text-accent">
                             {category.audience === 'individuals'
                               ? 'For individuals'
                               : 'For enterprises'}
@@ -206,15 +284,15 @@ export function Header() {
                             <li key={service.slug}>
                               <Link
                                 href={`/services/${service.slug}`}
-                                className="group flex gap-3 rounded-lg p-2.5 transition-colors hover:bg-surface"
+                                className="group flex gap-3 rounded-lg p-2.5 transition-colors duration-[var(--duration-hover)] ease-[var(--ease-out-quint)] hover:bg-accent-50"
                               >
                                 <Icon
                                   name={service.icon}
-                                  className="mt-0.5 size-[1.125rem] text-muted transition-colors group-hover:text-accent"
+                                  className="mt-0.5 size-[1.125rem] text-muted transition-colors duration-[var(--duration-hover)] group-hover:text-accent"
                                 />
                                 <span>
                                   <span className="block text-sm font-medium text-ink group-hover:text-accent">
-                                    {service.navLabel}
+                                    {service.title}
                                   </span>
                                   <span className="mt-0.5 block text-xs leading-snug text-muted">
                                     {service.summary.length > 78
@@ -265,13 +343,13 @@ export function Header() {
           <div className="hidden shrink-0 items-center gap-4 lg:flex lg:justify-self-end">
             <a
               href={`tel:${site.contact.phoneHref}`}
-              className="hidden rounded-md text-sm font-medium text-muted transition-colors hover:text-accent xl:inline"
+              className="hidden h-11 items-center rounded-lg px-2 text-sm font-medium text-muted transition-colors duration-[var(--duration-hover)] ease-[var(--ease-out-quint)] hover:text-accent xl:inline-flex"
             >
               {site.contact.phone}
             </a>
             <Link
               href="/contact"
-              className="brand-gradient-cta cta-sweep group relative isolate inline-flex h-10 items-center gap-2 overflow-hidden rounded-lg px-4 text-sm font-semibold text-white after:absolute after:inset-0 after:-z-10 after:bg-deep after:opacity-0 after:transition-opacity hover:after:opacity-25"
+              className="brand-gradient-cta cta-sweep group relative isolate inline-flex h-11 items-center gap-2 overflow-hidden rounded-lg px-4 text-sm font-semibold text-white after:absolute after:inset-0 after:-z-10 after:bg-deep after:opacity-0 after:transition-opacity after:duration-[var(--duration-hover)] hover:after:opacity-25"
             >
               Contact us
               <Icon
@@ -284,10 +362,11 @@ export function Header() {
           {/* ---------------- Mobile trigger ---------------- */}
           <button
             type="button"
+            ref={menuButtonRef}
             onClick={() => setMenuOpen((v) => !v)}
             aria-expanded={menuOpen}
             aria-controls="mobile-menu"
-            className="inline-flex size-10 shrink-0 items-center justify-center rounded-lg border border-line text-ink transition-colors hover:border-line-strong hover:bg-surface lg:hidden"
+            className="inline-flex size-11 shrink-0 items-center justify-center rounded-lg border border-line text-ink transition-colors duration-[var(--duration-hover)] ease-[var(--ease-out-quint)] hover:border-line-strong hover:bg-surface lg:hidden"
           >
             <Icon
               name={menuOpen ? 'close' : 'menu'}
@@ -302,7 +381,14 @@ export function Header() {
       {menuOpen ? (
         <div
           id="mobile-menu"
-          className="fixed inset-x-0 bottom-0 top-16 z-40 overflow-y-auto overscroll-contain border-t border-line bg-base lg:hidden"
+          ref={panelRef}
+          role="dialog"
+          aria-modal="true"
+          aria-label="Site menu"
+          // Focusable so focus can be moved onto the dialog itself on open,
+          // which is what makes the name announce before the contents.
+          tabIndex={-1}
+          className="fixed inset-x-0 bottom-0 top-16 z-40 overflow-y-auto overscroll-contain border-t border-line bg-base outline-none lg:hidden"
         >
           <nav aria-label="Mobile" className="px-5 pb-28 pt-6 sm:px-8">
             {/* Home sits above the service groups — it is the shortest path
@@ -321,7 +407,7 @@ export function Header() {
 
             {serviceCategories.map((category) => (
               <div key={category.id} className="mb-7">
-                <p className="mb-1 text-xs font-semibold uppercase tracking-[0.12em] text-accent">
+                <p className="eyebrow mb-1 text-accent">
                   {category.audience === 'individuals'
                     ? 'For individuals'
                     : 'For enterprises'}
@@ -334,13 +420,13 @@ export function Header() {
                     <li key={service.slug}>
                       <Link
                         href={`/services/${service.slug}`}
-                        className="flex items-center gap-3 rounded-md py-2.5 text-[0.9375rem] text-ink"
+                        className="flex min-h-11 items-center gap-3 rounded-md text-[0.9375rem] text-ink"
                       >
                         <Icon
                           name={service.icon}
                           className="size-[1.125rem] text-muted"
                         />
-                        {service.navLabel}
+                        {service.title}
                       </Link>
                     </li>
                   ))}
@@ -352,7 +438,7 @@ export function Header() {
               <li>
                 <Link
                   href="/services"
-                  className="block py-2.5 text-base font-medium text-ink"
+                  className="flex min-h-11 items-center text-base font-medium text-ink"
                 >
                   All services
                 </Link>
@@ -363,7 +449,7 @@ export function Header() {
                     href={link.href}
                     aria-current={isActive(link.href) ? 'page' : undefined}
                     className={cn(
-                      'block py-2.5 text-base font-medium',
+                      'flex min-h-11 items-center text-base font-medium',
                       isActive(link.href) ? 'text-accent' : 'text-ink',
                     )}
                   >

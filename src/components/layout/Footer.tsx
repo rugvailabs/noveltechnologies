@@ -17,18 +17,23 @@ export function Footer() {
 
   return (
     <footer className="border-t border-line bg-surface">
-      <div className="mx-auto w-full max-w-[76rem] px-5 py-16 sm:px-8">
+      {/* The default section rhythm, not a hardcoded py-16 — the footer is a
+          band like any other and should breathe with the rest of the page. */}
+      <div className="mx-auto w-full max-w-[76rem] px-5 py-[var(--space-section-default)] sm:px-8">
         {/* The link area carries four columns now, so it takes more of the
             width than it did with three. */}
         <div className="grid gap-12 lg:grid-cols-[0.95fr_2.55fr]">
           {/* Identity */}
           <div>
             {/* Full lockup here: the footer has the vertical room the header
-                does not, and at 88px the wordmark actually resolves. */}
+                does not, and at 88px the wordmark resolves — comfortably above
+                the 72px floor the Logo component now enforces. Clear space is
+                0.25 × 88px = 22px, so the paragraph below sits at mt-6 (24px)
+                rather than the mt-5 it used to. */}
             <Link href="/" className="inline-block rounded-md">
               <Logo variant="lockup" height={88} />
             </Link>
-            <p className="mt-5 max-w-sm text-[0.9375rem] leading-relaxed text-muted">
+            <p className="measure-prose mt-6 text-[0.9375rem] leading-[1.6] text-muted">
               {site.tagline} We train people into technology careers and help
               organisations modernise the systems they run on — held to the
               same engineering standard.
@@ -37,17 +42,21 @@ export function Footer() {
             <ul className="mt-7 flex items-center gap-2">
               {socials.map((social) => (
                 <li key={social.label}>
+                  {/* The name goes on the anchor, not on the SVG inside it.
+                      An aria-label on a nested <svg role="img"> is honoured
+                      inconsistently, and automated checks read the link as
+                      unnamed. With the anchor labelled, the icon reverts to
+                      decorative so nothing is announced twice. */}
                   <a
                     href={social.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex size-9 items-center justify-center rounded-lg border border-line bg-base text-muted transition-colors hover:border-accent hover:text-accent"
+                    aria-label={`${site.name} on ${social.label}`}
+                    // size-11 (44px), up from size-9 (36px). A standalone icon
+                    // control with no text label has nothing else to aim at.
+                    className="inline-flex size-11 items-center justify-center rounded-lg border border-line bg-base text-muted transition-colors duration-[var(--duration-hover)] ease-[var(--ease-out-quint)] hover:border-accent hover:bg-accent-50 hover:text-accent"
                   >
-                    <Icon
-                      name={social.icon}
-                      className="size-4"
-                      label={`${site.name} on ${social.label}`}
-                    />
+                    <Icon name={social.icon} className="size-4" />
                   </a>
                 </li>
               ))}
@@ -60,18 +69,22 @@ export function Footer() {
           <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
             {footerNav.map((group) => (
               <nav key={group.title} aria-labelledby={`footer-${group.title}`}>
-                <h2
+                {/* Not a heading. These were <h2>, the same rank as the page's
+                    own sections, so the document outline read footer navigation
+                    as peer content. The nav still gets its accessible name from
+                    aria-labelledby, so nothing is lost by dropping the rank. */}
+                <p
                   id={`footer-${group.title}`}
-                  className="text-xs font-semibold uppercase tracking-[0.12em] text-ink"
+                  className="eyebrow text-ink"
                 >
                   {group.title}
-                </h2>
-                <ul className="mt-4 space-y-2.5">
+                </p>
+                <ul className="mt-4">
                   {group.links.map((link) => (
                     <li key={link.href + link.label}>
                       <Link
                         href={link.href}
-                        className="rounded-md text-sm text-muted transition-colors hover:text-accent"
+                        className="flex min-h-11 items-center rounded-md text-sm text-muted transition-colors duration-[var(--duration-hover)] ease-[var(--ease-out-quint)] hover:text-accent"
                       >
                         {link.label}
                       </Link>
@@ -82,31 +95,40 @@ export function Footer() {
             ))}
 
             <div>
-              <h2
+              <p
                 id="footer-contact"
-                className="text-xs font-semibold uppercase tracking-[0.12em] text-ink"
+                className="eyebrow text-ink"
               >
                 Contact
-              </h2>
+              </p>
               <address
                 aria-labelledby="footer-contact"
                 className="mt-4 space-y-3 not-italic text-sm text-muted"
               >
                 <a
                   href={`mailto:${site.contact.email}`}
-                  className="flex items-start gap-2.5 rounded-md transition-colors hover:text-accent"
+                  className="flex min-h-11 items-start gap-2.5 rounded-md transition-colors duration-[var(--duration-hover)] ease-[var(--ease-out-quint)] hover:text-accent"
                 >
                   <Icon
                     name="mail"
                     className="mt-0.5 size-4 shrink-0 text-accent"
                   />
                   {/* break-words, not break-all: the address should wrap at
-                      the @ rather than mid-word. */}
-                  <span className="break-words">{site.contact.email}</span>
+                      the @ rather than mid-word.
+
+                      min-w-0 is what makes that work. As a flex item the span
+                      defaults to `min-width: auto`, which floors it at
+                      max-content — so it sized to the full address and pushed
+                      65px past the footer at 1024px, where this column is at
+                      its narrowest. Without the floor removed, overflow-wrap
+                      is never consulted. */}
+                  <span className="min-w-0 break-words">
+                    {site.contact.email}
+                  </span>
                 </a>
                 <a
                   href={`tel:${site.contact.phoneHref}`}
-                  className="flex items-start gap-2.5 rounded-md transition-colors hover:text-accent"
+                  className="flex min-h-11 items-start gap-2.5 rounded-md transition-colors duration-[var(--duration-hover)] ease-[var(--ease-out-quint)] hover:text-accent"
                 >
                   <Icon
                     name="phone"
@@ -140,7 +162,7 @@ export function Footer() {
               <li key={link.href}>
                 <Link
                   href={link.href}
-                  className="rounded-md text-sm text-muted transition-colors hover:text-accent"
+                  className="flex min-h-11 items-center rounded-md text-sm text-muted transition-colors duration-[var(--duration-hover)] ease-[var(--ease-out-quint)] hover:text-accent"
                 >
                   {link.label}
                 </Link>

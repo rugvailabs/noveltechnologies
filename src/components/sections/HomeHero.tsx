@@ -46,7 +46,7 @@ const services = [
   'Enterprise Software Development',
   'Cloud & Infrastructure',
   'Digital Transformation',
-  'IT Training & Placement',
+  'IT Training',
 ]
 
 export function HomeHero() {
@@ -59,11 +59,11 @@ export function HomeHero() {
           floor for AA and this sits at 60% (≈6.7:1). See globals.css. */}
       <div className="hero-scrim" aria-hidden="true" />
 
-      <Container className="relative z-2 py-20 text-center sm:py-24">
+      <Container className="relative z-2 py-[var(--space-section-spacious)] text-center">
         <div className="mx-auto max-w-4xl">
           <p className="inline-flex items-center gap-2 rounded-[var(--radius-pill)] border border-white/20 bg-white/10 px-3.5 py-1.5 text-xs font-medium text-white/90 backdrop-blur-sm">
             <span className="hero-dot size-1.5 rounded-full bg-bright" aria-hidden="true" />
-            IT consulting and AI since 2014
+            IT consulting and AI
           </p>
 
           {/* Static. Weight contrast rather than size contrast: Inter is a
@@ -106,16 +106,15 @@ export function HomeHero() {
             style={{ '--d': '0.66s' } as React.CSSProperties}
           >
             Novel Technologies is an IT consulting and applied-AI partner for
-            organisations modernising what they run on — and we train the
-            engineers who deliver it.
+            organisations modernising what they run on.
           </p>
 
           <div
             className="hero-reveal mt-9 flex flex-wrap items-center justify-center gap-3"
             style={{ '--d': '0.86s' } as React.CSSProperties}
           >
-            {/* Enterprise enquiry is the primary action. Training keeps a
-                place above the fold, but as the secondary. */}
+            {/* One action. Training is not offered above the fold at all now
+                — it has a single band of its own near the footer. */}
             <ButtonLink
               href="/contact"
               variant="inverse"
@@ -123,14 +122,6 @@ export function HomeHero() {
               icon="arrow-right"
             >
               Talk to our team
-            </ButtonLink>
-            <ButtonLink
-              href="/services/it-training-placement"
-              size="lg"
-              variant="ghost"
-              className="border border-white/30 bg-transparent text-white hover:bg-white/10 hover:text-white"
-            >
-              Explore training
             </ButtonLink>
           </div>
         </div>

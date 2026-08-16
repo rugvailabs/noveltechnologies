@@ -34,7 +34,10 @@ export function OrganizationSchema() {
         description: site.description,
         foundingDate: String(site.founded),
         email: site.contact.email,
-        telephone: site.contact.phone,
+        // E.164, not the display form. Structured data is read by machines —
+        // Google, voice assistants, CRM importers — and they want an
+        // unambiguous dialable string, not "(469) 927-5454".
+        telephone: site.contact.phoneHref,
         address: {
           '@type': 'PostalAddress',
           streetAddress: site.address.street,
@@ -54,7 +57,7 @@ export function OrganizationSchema() {
             '@type': 'ContactPoint',
             contactType: 'sales',
             email: site.contact.enterpriseEmail,
-            telephone: site.contact.phone,
+            telephone: site.contact.phoneHref,
             availableLanguage: ['English'],
           },
           {

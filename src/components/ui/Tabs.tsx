@@ -123,7 +123,7 @@ export function Tabs({
 
   return (
     <div className={className}>
-      <Container className="py-14 sm:py-16">
+      <Container className="py-[var(--space-section-compact)]">
         <div
           role="tablist"
           aria-label="Choose an audience"
@@ -146,7 +146,7 @@ export function Tabs({
                 onClick={() => select(item.id)}
                 onKeyDown={onKeyDown}
                 className={cn(
-                  'rounded-[var(--radius-card)] border p-5 text-left transition-all duration-300 ease-[var(--ease-out-quint)]',
+                  'rounded-[var(--radius-card)] border p-[var(--space-card)] text-left transition-all duration-300 ease-[var(--ease-out-quint)]',
                   selected
                     ? 'border-accent bg-accent-50 shadow-[var(--shadow-subtle)]'
                     : 'border-line bg-base hover:border-line-strong hover:bg-surface',

@@ -19,18 +19,24 @@ export function Container({
   )
 }
 
-type Tone = 'base' | 'surface' | 'cool' | 'wash' | 'deep' | 'gradient'
+/*
+ * Four tones, down from six.
+ *
+ * `cool` (#edf3fb) and `wash` (a two-stop gradient) have been removed. Four
+ * light grounds inside a 6% luminance band do not read as four steps — they
+ * read as an inconsistency, and both carried hex values that existed nowhere
+ * else in the token file. The band structure now comes from alternating two
+ * light tones against the dark one, which is a change the eye can actually
+ * see, rather than from four near-identical whites.
+ */
+type Tone = 'base' | 'surface' | 'deep' | 'gradient'
 
 const tones: Record<Tone, string> = {
   base: 'bg-base text-ink',
   surface: 'bg-surface text-ink',
-  /* A step deeper than `surface`. White → surface is only a 6% luminance
-     move, which is not enough on its own to read as a new section. */
-  cool: 'bg-[#edf3fb] text-ink',
-  /* Faint vertical wash. Used where a section should feel lit rather than
-     flat — the top edge is lighter than the bottom. */
-  wash: 'bg-gradient-to-b from-[#f4f9fe] to-[#eaf3fd] text-ink',
-  deep: 'bg-deep text-white',
+  /* Gradient mesh plus grain rather than a flat fill — see `.deep-ground`.
+     `isolate` is required: the grain layer sits at -1. */
+  deep: 'deep-ground relative isolate text-white',
   gradient: 'brand-gradient-cta text-white',
 }
 
@@ -40,15 +46,16 @@ type Texture = 'grid' | 'glow'
 /**
  * The site's section rhythm, for pages that render sections from a list.
  *
- * Four steps rather than a two-step light/dark alternation: white to surface
- * is a 6% luminance move, and after the second repeat a reader stops seeing
- * it as a change at all. Index into this with the item's position.
+ * Strict alternation, so no two adjacent sections ever share a background.
+ * The texture is what varies within a tone — a glow on one white band and a
+ * grid on the next gives the change of surface that four near-identical
+ * light fills were failing to give. Index into this with the item's position.
  */
 export const SECTION_CYCLE: { tone: Tone; texture?: Texture }[] = [
   { tone: 'base', texture: 'glow' },
-  { tone: 'cool', texture: 'grid' },
-  { tone: 'wash' },
   { tone: 'surface', texture: 'grid' },
+  { tone: 'base' },
+  { tone: 'surface' },
 ]
 
 const textures: Record<Texture, string> = {
@@ -64,8 +71,11 @@ type SectionProps = {
    * carry a mask without affecting the section's own background colour.
    */
   texture?: Texture
-  /** Vertical rhythm. `tight` for stacked bands, `loose` for feature moments. */
-  spacing?: 'tight' | 'normal' | 'loose' | 'none'
+  /**
+   * Vertical rhythm. Exactly three, all defined as single clamps in the theme
+   * — see `--space-section-*`. Nothing on the site may declare its own.
+   */
+  spacing?: 'compact' | 'default' | 'spacious' | 'none'
   /** Adds a hairline top border — used to separate two same-tone bands. */
   bordered?: boolean
   className?: string
@@ -75,17 +85,21 @@ type SectionProps = {
   children: ReactNode
 }
 
+/*
+ * One class each, no breakpoint variants — the clamp does the scaling, so the
+ * rhythm is continuous from 360px to 1920px instead of jumping at `sm`.
+ */
 const spacings = {
   none: '',
-  tight: 'py-14 sm:py-16',
-  normal: 'py-16 sm:py-24',
-  loose: 'py-20 sm:py-28 lg:py-32',
+  compact: 'py-[var(--space-section-compact)]',
+  default: 'py-[var(--space-section-default)]',
+  spacious: 'py-[var(--space-section-spacious)]',
 }
 
 export function Section({
   tone = 'base',
   texture,
-  spacing = 'normal',
+  spacing = 'default',
   bordered = false,
   className,
   containerClassName,
@@ -168,12 +182,7 @@ export function SectionHeading({
           )}
         >
           <span className="brand-rule" aria-hidden="true" />
-          <span
-            className={cn(
-              'text-xs font-semibold uppercase tracking-[0.14em]',
-              dark ? 'text-bright' : 'text-accent',
-            )}
-          >
+          <span className={cn('eyebrow', dark ? 'text-bright' : 'text-accent')}>
             {eyebrow}
           </span>
         </div>
@@ -191,7 +200,10 @@ export function SectionHeading({
       {description ? (
         <p
           className={cn(
-            'mt-4 max-w-2xl text-lead',
+            // measure-lead (62ch), not max-w-2xl (42rem): a character-based cap
+            // holds the same line length as the type scales, where a rem cap
+            // gets longer in characters every time the font size drops.
+            'measure-lead mt-4 text-lead',
             dark ? 'text-white/70' : 'text-muted',
             align === 'center' && 'mx-auto',
           )}

@@ -19,14 +19,14 @@ export const individualFaqs: FaqItem[] = [
       'Most participants are. Sessions run evenings and weekends, and the expected commitment is 12 to 15 hours a week including assignment work. It is demanding, and it is the normal case rather than the exception.',
   },
   {
-    question: 'Is placement support really unlimited?',
+    question: 'Who decides what goes into the curriculum?',
     answer:
-      'Support continues until you accept an offer, with no end date. There is no cutoff after which you stop hearing from your placement lead. What we do not do is guarantee a job, because nobody can honestly guarantee a hiring outcome.',
+      'The instructors, and they are constrained by the work. Every instructor spends roughly 40% of their time on live client delivery, and the curriculum is reviewed against what that delivery actually required each quarter. When something stops appearing in real projects it comes out, even if it is comfortable to teach and popular with candidates.',
   },
   {
     question: 'Can I speak to someone who completed the programme?',
     answer:
-      'Yes, and we encourage it. Ask on your admissions call and we will connect you with alumni from your track — including, if you ask, someone whose placement took longer than average.',
+      'Yes, and we encourage it. Ask on your admissions call and we will connect you with alumni from your track — including, if you ask, someone who found the programme harder than they expected.',
   },
 ]
 
@@ -78,7 +78,7 @@ export const homeFaqs: FaqItem[] = [
   {
     question: 'Where are you located and where do you work?',
     answer:
-      'Headquartered in Dallas, Texas, delivering across the United States. Training is live online, so participants join from anywhere in the country. Enterprise engagements are hybrid or remote depending on what the work requires.',
+      'Our registered office is in Dover, Delaware, and we deliver across the United States. Training is live online, so participants join from anywhere in the country. Enterprise engagements are hybrid or remote depending on what the work requires.',
   },
   {
     question: 'How do I get started?',

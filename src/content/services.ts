@@ -43,10 +43,10 @@ export const serviceCategories: ServiceCategory[] = [
   },
   {
     id: 'training',
-    label: 'Training & Career Services',
+    label: 'Training',
     audience: 'individuals',
     description:
-      'The talent pipeline behind our delivery teams, open to people entering the industry — built and taught by the same engineers who deliver client work.',
+      'Instructor-led programmes for people moving into engineering roles, built and taught by the same engineers who deliver our client work — which is what keeps the curriculum honest.',
     icon: 'cap',
   },
 ]
@@ -65,8 +65,6 @@ export type Offering = {
 export type Service = {
   slug: string
   title: string
-  /** Compact label for nav and breadcrumbs. */
-  navLabel: string
   categoryId: string
   audience: Audience
   icon: IconName
@@ -102,26 +100,34 @@ export type Service = {
  */
 const serviceDefinitions: Service[] = [
   // ==========================================================================
-  // 1. IT Training & Placement
+  // 1. IT Training
   // ==========================================================================
+  //
+  // Placement was removed from this service in the 2026 repositioning. The
+  // page now has to stand on the training itself, which means the honest
+  // claims got stronger rather than the promises getting vaguer: the
+  // instructor-delivery constraint and the real toolchain were both true
+  // before and were buried under placement copy.
+  //
+  // Do not backfill the space placement left with employment outcomes. The
+  // programme ends at demonstrable capability and the page says so.
   {
-    slug: 'it-training-placement',
-    title: 'IT Training & Placement',
-    navLabel: 'IT Training & Placement',
+    slug: 'it-training',
+    title: 'IT Training',
     categoryId: 'training',
     audience: 'individuals',
     icon: 'cap',
     summary:
-      'Instructor-led training in high-demand engineering skills, followed by structured placement support until you sign an offer.',
+      'Instructor-led training in the engineering skills employers hire for, taught by engineers still building the systems it draws from.',
     cardSummary:
-      'Instructor-led training in the stack employers hire for, then placement support until you sign an offer.',
+      'Instructor-led training in the stack employers hire for, taught by engineers who still build.',
     intro:
-      'Most training programmes end at the certificate. Ours ends when you start work. You learn the stack that employers are actually hiring for, build it under review from a working engineer, and then move into a placement track where we prepare you for interviews and put you in front of our client network.',
+      'Most training programmes are written once and taught until the market moves past them. Ours is taught by engineers who spend most of their week on client delivery, so the work corrects the curriculum. You learn a role-aligned stack, build in the toolchain a professional team uses, and have every assignment reviewed as a pull request.',
     facts: [
       { label: 'Format', value: 'Live online, evenings & weekends' },
       { label: 'Duration', value: '16–22 weeks by track' },
       { label: 'Cohort size', value: 'Capped at 18' },
-      { label: 'Placement support', value: 'Until offer, no time limit' },
+      { label: 'Tracks', value: 'Six, each mapped to a role' },
     ],
     offerings: [
       {
@@ -143,22 +149,22 @@ const serviceDefinitions: Service[] = [
         icon: 'code',
       },
       {
-        title: 'Interview preparation',
+        title: 'The real toolchain, not a sandbox',
         description:
-          'Mock technical screens, system-design walkthroughs and behavioural practice, each recorded and debriefed so you can see what an interviewer sees.',
+          'Git with branches and pull requests, a CI pipeline that will fail your build, a ticket board, a review queue. Nothing is handed in as a zip file.',
+        icon: 'refresh',
+      },
+      {
+        title: 'Instructors who are still shipping',
+        description:
+          'Every instructor spends roughly 40% of their time on live client delivery. It costs us teaching capacity and makes hiring harder, and it is why the curriculum changes when the work does.',
         icon: 'target',
       },
       {
-        title: 'Résumé and profile work',
+        title: 'Alumni office hours, permanently',
         description:
-          'One-to-one sessions rebuilding your résumé and LinkedIn around evidence — what you built, what it handled, what you measured.',
-        icon: 'file',
-      },
-      {
-        title: 'Placement into our network',
-        description:
-          'Direct submission to the client and partner accounts we staff. You are represented by someone who knows the technical content of your work.',
-        icon: 'briefcase',
+          'Weekly office hours and the alumni channel stay open after your cohort ends, at no further cost. Most questions asked there come from people already in work.',
+        icon: 'clock',
       },
     ],
     processTitle: 'How the programme runs',
@@ -184,18 +190,18 @@ const serviceDefinitions: Service[] = [
           'A three-week build against a written specification, reviewed at checkpoints by an engineer who does not teach your cohort — a deliberately unfamiliar reader.',
       },
       {
-        title: 'Placement track',
+        title: 'Capability review',
         description:
-          'Résumé work, mock interviews, and submissions into live requirements. Weekly check-ins with a placement lead continue until you accept an offer.',
+          'A written assessment against your track’s competency list once the capstone is marked: what you can do unsupervised, what you can do with review, and what you cannot do yet. We do not soften the last one.',
       },
     ],
     outcomesTitle: 'What you leave with',
     outcomes: [
       'A portfolio of four to six reviewed projects with source history you can walk an interviewer through',
-      'A résumé and LinkedIn profile rebuilt around demonstrable work',
-      'Recorded mock interviews with written feedback on each',
       'Working familiarity with the tools of a professional team — Git, CI, ticketing, code review, stand-ups',
-      'A named placement lead who stays with you until you sign',
+      'A written capability review against your track’s competency list, including where it says you are not ready',
+      'A development environment you configured yourself and can rebuild from scratch',
+      'The habit of working in small reviewed increments, which is what survives a change of stack',
       'Alumni access to office hours and the community channel, permanently',
     ],
     stackTitle: 'Tracks and curriculum',
@@ -237,25 +243,25 @@ const serviceDefinitions: Service[] = [
           'Plan for 12 to 15 hours: two or three live sessions of two hours each, plus assignment work. Most participants keep a full-time job throughout, which is why sessions run evenings and weekends.',
       },
       {
-        question: 'Is placement guaranteed?',
+        question: 'What does the programme deliberately not cover?',
         answer:
-          'No, and be careful of anyone who guarantees it — hiring outcomes depend on the market, your work authorisation and your own interview performance. What we commit to in writing is that placement support continues with no end date until you accept an offer. Ask on your admissions call for current placement outcomes; we will give you the figures we can actually stand behind rather than a headline rate.',
+          'Three things, and better to hear them now. It does not include job placement, interview coaching or résumé work — we train, and do not run a placement service. It does not make you a senior engineer: sixteen to twenty-two weeks produces someone who can be trusted with supervised work on a real team, which is a smaller claim than the industry usually makes. And it does not reach specialisms outside your track, because covering those shallowly would cost the track its depth.',
       },
       {
         question: 'What does it cost?',
         answer:
-          'Tuition varies by track. We publish the full figure before you enrol, offer interest-free instalments over the programme duration, and do not use income-share agreements. There is no charge to employers for placement, which means we are never choosing between your interests and a placement fee.',
+          'Tuition varies by track. We publish the full figure before you enrol, offer interest-free instalments over the programme duration, and do not use income-share agreements. Tuition is the only money the programme takes: no deferred fee, no share of what you earn later, nothing contingent on where you work.',
       },
       {
         question: 'Can you sponsor a work visa?',
         answer:
-          'We do not sponsor visas for training participants. Some client placements support sponsorship transfer; we will tell you which requirements those are before you invest time in interviewing for them.',
+          'Not for training participants. Enrolling confers no immigration status and we cannot sponsor anyone attending a programme. If your status restricts what you may do while studying, check before you enrol.',
       },
     ],
     related: ['ai-genai-training', 'workforce-solutions'],
     ctaTitle: 'Talk to an admissions advisor',
     ctaDescription:
-      'A 30-minute call to review your background, recommend a track, and give you a straight answer about timing and cost.',
+      'A 30-minute call to review your background, recommend a track, and say plainly whether this is the right year for it.',
   },
 
   // ==========================================================================
@@ -264,7 +270,6 @@ const serviceDefinitions: Service[] = [
   {
     slug: 'ai-genai-training',
     title: 'AI & GenAI Training',
-    navLabel: 'AI & GenAI Training',
     categoryId: 'training',
     audience: 'individuals',
     icon: 'spark',
@@ -400,7 +405,7 @@ const serviceDefinitions: Service[] = [
           'Partly. Technical leads, analysts and product managers get real value from the evaluation, cost and governance modules. The build weeks assume you are writing the code yourself, so a non-engineer will get less from roughly half the programme.',
       },
     ],
-    related: ['it-training-placement', 'data-ai-analytics'],
+    related: ['it-training', 'data-ai-analytics'],
     ctaTitle: 'Check whether this programme fits',
     ctaDescription:
       'Send us your background and we will tell you honestly whether to start here or build foundations first.',
@@ -412,7 +417,6 @@ const serviceDefinitions: Service[] = [
   {
     slug: 'it-consulting',
     title: 'IT Consulting',
-    navLabel: 'IT Consulting',
     categoryId: 'advisory',
     audience: 'enterprises',
     icon: 'compass',
@@ -556,7 +560,6 @@ const serviceDefinitions: Service[] = [
   {
     slug: 'workforce-solutions',
     title: 'Workforce Solutions',
-    navLabel: 'Workforce Solutions',
     categoryId: 'advisory',
     audience: 'enterprises',
     icon: 'users',
@@ -688,7 +691,7 @@ const serviceDefinitions: Service[] = [
           'We employ contractors on our own payroll including sponsored visa holders where the role permits it, and we handle the associated compliance. Requirements with citizenship or clearance constraints are screened for those constraints upfront.',
       },
     ],
-    related: ['it-consulting', 'it-training-placement'],
+    related: ['it-consulting', 'it-training'],
     ctaTitle: 'Describe the role you need to fill',
     ctaDescription:
       'Tell us what the person will actually be doing and we will come back with a shortlist in five to eight business days.',
@@ -700,7 +703,6 @@ const serviceDefinitions: Service[] = [
   {
     slug: 'digital-transformation',
     title: 'Digital Transformation',
-    navLabel: 'Digital Transformation',
     categoryId: 'engineering',
     audience: 'enterprises',
     icon: 'transform',
@@ -844,7 +846,6 @@ const serviceDefinitions: Service[] = [
   {
     slug: 'cloud-infrastructure',
     title: 'Cloud & Infrastructure',
-    navLabel: 'Cloud & Infrastructure',
     categoryId: 'engineering',
     audience: 'enterprises',
     icon: 'cloud',
@@ -988,7 +989,6 @@ const serviceDefinitions: Service[] = [
   {
     slug: 'enterprise-software-development',
     title: 'Enterprise Software Development',
-    navLabel: 'Enterprise Software Dev',
     categoryId: 'engineering',
     audience: 'enterprises',
     icon: 'code',
@@ -1132,7 +1132,6 @@ const serviceDefinitions: Service[] = [
   {
     slug: 'data-ai-analytics',
     title: 'Data, AI & Analytics',
-    navLabel: 'Data, AI & Analytics',
     categoryId: 'engineering',
     audience: 'enterprises',
     icon: 'chart',
@@ -1291,7 +1290,7 @@ const DISPLAY_ORDER = [
   'digital-transformation',
   'workforce-solutions',
   // Secondary offering — the talent pipeline, not a co-equal business line.
-  'it-training-placement',
+  'it-training',
   'ai-genai-training',
 ] as const
 
