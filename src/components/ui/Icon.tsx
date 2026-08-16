@@ -83,7 +83,22 @@ const paths = {
   database: 'M12 8c4.4 0 8-1.1 8-2.5S16.4 3 12 3 4 4.1 4 5.5 7.6 8 12 8ZM4 5.5v13C4 19.9 7.6 21 12 21s8-1.1 8-2.5v-13M4 12c0 1.4 3.6 2.5 8 2.5s8-1.1 8-2.5',
 
   // --- Social --------------------------------------------------------------
+  /**
+   * Bare "in" letterform, no enclosing square. Correct for the footer, where
+   * it sits inside a bordered button alongside three other bare marks — a
+   * square inside that button would be a box in a box, and would be the only
+   * one of the four drawn that way.
+   */
   linkedin: 'M5.5 9v10M5.5 5.5v.01M10 19v-6a3 3 0 0 1 6 0v6M10 19v-9',
+  /**
+   * WhatsApp. Two subpaths — the tailed bubble, then the handset — because the
+   * mark is not recognisable without both, and the official asset is a filled
+   * glyph that would not match this stroke-based set. Drawn at the same 1.5px
+   * weight as everything else so it sits correctly beside the other marks.
+   */
+  whatsapp:
+    'M12 3.6a8.4 8.4 0 0 0-7.2 12.8L3.6 20.4l4.1-1.1A8.4 8.4 0 1 0 12 3.6Z' +
+    'M9.3 8.7c.2-.4.5-.4.7-.4h.4c.2 0 .4.1.5.4l.6 1.4c.1.2 0 .4-.1.5l-.4.4c-.1.2-.1.3 0 .5a6 6 0 0 0 2.5 2.1c.2.1.4.1.5-.1l.4-.5c.2-.1.3-.2.5-.1l1.4.7c.2.1.3.2.3.4 0 .6-.4 1.2-.9 1.4-.5.3-1 .3-1.6.1a9.4 9.4 0 0 1-5.3-4.7c-.3-.7-.3-1.5.5-2.1Z',
   x: 'm4 4 16 16M20 4 4 20',
   github:
     'M15 21v-3.2c0-1 -.3-1.7-.9-2.2 3-.3 5.9-1.5 5.9-6.4a5 5 0 0 0-1.3-3.4 4.6 4.6 0 0 0-.1-3.4s-1.1-.3-3.6 1.3a12.3 12.3 0 0 0-6 0C6.5 2.1 5.4 2.4 5.4 2.4a4.6 4.6 0 0 0-.1 3.4A5 5 0 0 0 4 9.2c0 4.9 2.9 6.1 5.9 6.4-.5.5-.8 1.1-.9 1.9v3.5M9 18c-3 1-4.5-1-5.5-2',

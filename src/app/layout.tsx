@@ -3,6 +3,7 @@ import { Inter, JetBrains_Mono } from 'next/font/google'
 
 import { Footer } from '@/components/layout/Footer'
 import { Header } from '@/components/layout/Header'
+import { WhatsAppButton } from '@/components/layout/WhatsAppButton'
 import { OrganizationSchema } from '@/components/seo/JsonLd'
 import { site } from '@/lib/site'
 
@@ -140,6 +141,11 @@ export default function RootLayout({
           {children}
         </main>
         <Footer />
+        {/* After <main> and <Footer> in the DOM so it comes last in the tab
+            order — a floating control should not sit between the skip link and
+            the page content. It is positioned, so source order costs nothing
+            visually. */}
+        <WhatsAppButton />
         <OrganizationSchema />
       </body>
     </html>

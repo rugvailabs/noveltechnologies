@@ -5,6 +5,7 @@ import { usePathname } from 'next/navigation'
 import { useEffect, useRef, useState } from 'react'
 
 import { Icon } from '@/components/ui/Icon'
+import { LinkedInMark } from '@/components/ui/LinkedInMark'
 import { serviceCategories, servicesByCategory } from '@/content/services'
 import { site } from '@/lib/site'
 import { cn } from '@/lib/utils'
@@ -28,7 +29,7 @@ const simpleLinks = [
  * `h-11` (44px) rather than `py-2` (39px measured): these are standalone
  * controls, and the site claims accessibility on several pages. 44×44 is the
  * AAA target size — AA only asks for 24×24, which the old padding already
- * cleared — but it costs nothing here because the header row is 64px tall.
+ * cleared — but it costs nothing here because the header row is 80px tall.
  * The hover wash makes the enlarged hit area visible rather than invisible.
  */
 const navLinkClass = (active: boolean) =>
@@ -160,7 +161,7 @@ export function Header() {
     // The drawer is a SIBLING of <header>, not a child. `backdrop-blur` on the
     // header sets `backdrop-filter`, which makes that element a containing
     // block for fixed-position descendants — nesting the drawer inside would
-    // resolve its `top-16 bottom-0` against the 64px header instead of the
+    // resolve its `top-20 bottom-0` against the 80px header instead of the
     // viewport, collapsing it to ~1px tall and silently breaking mobile nav.
     <>
       <header
@@ -182,22 +183,29 @@ export function Header() {
             number and the "centre" drifts. Equal 1fr rails pin it regardless.
             Below lg the nav is hidden, so it falls back to flex: logo left,
             menu button right. */}
-        <div className="mx-auto flex h-16 w-full max-w-[76rem] items-center justify-between gap-6 px-5 sm:px-8 lg:grid lg:grid-cols-[1fr_auto_1fr]">
-          {/* The header used to render the LOCKUP at 44px — a variant whose
-              wordmark needs 72px to resolve — which is why it read as a
-              smudge. The mark carries the identity at this size; the full
-              lockup appears in the footer, where there is room for it.
+        <div className="mx-auto flex h-20 w-full max-w-[76rem] items-center justify-between gap-6 px-5 sm:px-8 lg:grid lg:grid-cols-[1fr_auto_1fr]">
+          {/* The full lockup, which is why this row is 80px rather than the
+              64px it used to be.
 
-              Clear space is 0.25 × 36px = 9px. The 64px row leaves 14px above
-              and below, and the row's `gap-6` gives 24px to the nav, so both
-              axes clear it. */}
+              The lockup is a STACKED logo — mark above the words, 410×320 —
+              so height is the only lever on legibility and it buys very
+              little. At 44px in the old row "NOVEL" was marginal and
+              "TECHNOLOGIES INC" was a grey smear. 52px in an 80px row is where
+              the wordmark reads; the sub-line is present but small, and the
+              footer still carries it at 88px where both lines resolve.
+
+              52 rather than 56: clear space is 0.25 × the rendered height, so
+              a 52px logo needs 13px on every side. An 80px row leaves exactly
+              14px above and below, and the row's `gap-6` gives 24px across to
+              the nav. At 56px the vertical clearance drops to 12px and breaks
+              the rule this component enforces everywhere else. */}
           <div className="flex min-w-0 items-center lg:justify-self-start">
             <Link
               href="/"
               className="inline-flex shrink-0 items-center rounded-md"
               aria-label={`${site.name} — home`}
             >
-              <Logo variant="mark" height={36} priority />
+              <Logo variant="lockup" height={52} priority />
             </Link>
           </div>
 
@@ -336,6 +344,31 @@ export function Header() {
                   {link.label}
                 </Link>
               ))}
+
+              {/* LinkedIn lives in the nav track, not the actions track, and
+                  that is load-bearing. The actions rail is a 1fr column in the
+                  `1fr auto 1fr` grid above: at the 1216px container it gets
+                  ~305px, and the phone, an icon and the CTA come to 332px. A
+                  1fr track cannot shrink below its content, so the rail grew,
+                  the opposite rail shrank to 278px, and the nav stopped being
+                  centred on the header — the exact failure that grid was
+                  chosen to prevent.
+
+                  The nav track is `auto`, so it absorbs the icon and both
+                  rails stay equal. Icon-only, so the accessible name carries
+                  the destination and the fact that it leaves the site. */}
+              <a
+                href={site.social.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${site.name} on LinkedIn (opens in a new tab)`}
+                // No hover colour change: the mark carries its own brand
+                // colours and cannot inherit `currentColor`. The affordance is
+                // the wash behind it and a slight lift instead.
+                className="ml-1 inline-flex size-11 items-center justify-center rounded-lg transition-[background-color,transform] duration-[var(--duration-hover)] ease-[var(--ease-out-quint)] hover:bg-accent-50 hover:-translate-y-px"
+              >
+                <LinkedInMark className="size-[1.375rem]" />
+              </a>
           </nav>
 
           {/* Actions. The phone number is hidden below xl so the nav never
@@ -343,13 +376,19 @@ export function Header() {
           <div className="hidden shrink-0 items-center gap-4 lg:flex lg:justify-self-end">
             <a
               href={`tel:${site.contact.phoneHref}`}
-              className="hidden h-11 items-center rounded-lg px-2 text-sm font-medium text-muted transition-colors duration-[var(--duration-hover)] ease-[var(--ease-out-quint)] hover:text-accent xl:inline-flex"
+              // No horizontal padding, and never wraps. The actions rail is a
+              // 1fr track in a `1fr auto 1fr` grid, so it is capped at whatever
+              // is left after the centred nav — 305px at 1366. Adding the
+              // LinkedIn icon took the contents to 306px, and both this number
+              // and the CTA broke onto two lines. Dropping the redundant px-2
+              // on a text link buys 16px and puts the row back inside the rail.
+              className="hidden h-11 items-center whitespace-nowrap rounded-lg text-sm font-medium text-muted transition-colors duration-[var(--duration-hover)] ease-[var(--ease-out-quint)] hover:text-accent xl:inline-flex"
             >
               {site.contact.phone}
             </a>
             <Link
               href="/contact"
-              className="brand-gradient-cta cta-sweep group relative isolate inline-flex h-11 items-center gap-2 overflow-hidden rounded-lg px-4 text-sm font-semibold text-white after:absolute after:inset-0 after:-z-10 after:bg-deep after:opacity-0 after:transition-opacity after:duration-[var(--duration-hover)] hover:after:opacity-25"
+              className="brand-gradient-cta cta-sweep group relative isolate inline-flex h-11 items-center gap-2 overflow-hidden whitespace-nowrap rounded-lg px-4 text-sm font-semibold text-white after:absolute after:inset-0 after:-z-10 after:bg-deep after:opacity-0 after:transition-opacity after:duration-[var(--duration-hover)] hover:after:opacity-25"
             >
               Contact us
               <Icon
@@ -388,7 +427,7 @@ export function Header() {
           // Focusable so focus can be moved onto the dialog itself on open,
           // which is what makes the name announce before the contents.
           tabIndex={-1}
-          className="fixed inset-x-0 bottom-0 top-16 z-40 overflow-y-auto overscroll-contain border-t border-line bg-base outline-none lg:hidden"
+          className="fixed inset-x-0 bottom-0 top-20 z-40 overflow-y-auto overscroll-contain border-t border-line bg-base outline-none lg:hidden"
         >
           <nav aria-label="Mobile" className="px-5 pb-28 pt-6 sm:px-8">
             {/* Home sits above the service groups — it is the shortest path
@@ -473,6 +512,18 @@ export function Header() {
               >
                 <Icon name="phone" className="size-4 text-accent" />
                 {site.contact.phone}
+              </a>
+              {/* The desktop header shows LinkedIn as an icon; at this width
+                  there is room for the label, and an unlabelled icon in a
+                  stacked drawer reads as decoration. */}
+              <a
+                href={site.social.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex h-12 items-center justify-center gap-2 rounded-lg border border-line-strong text-[0.9375rem] font-semibold text-ink"
+              >
+                <LinkedInMark className="size-5" />
+                LinkedIn
               </a>
             </div>
           </nav>

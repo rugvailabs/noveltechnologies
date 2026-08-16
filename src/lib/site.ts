@@ -1,9 +1,12 @@
 /**
  * Single source of truth for company identity, contact details and nav.
  *
- * PLACEHOLDER VALUES: phone, address, email and social handles below are
- * invented for the build. Replace them with the real details before launch —
- * they are referenced by the footer, contact page, and Organization JSON-LD.
+ * Phone and postal address are real, supplied by the client.
+ *
+ * STILL PLACEHOLDER: the email addresses and every social handle below are
+ * invented for the build and have not been verified. They are referenced by
+ * the header, footer, contact page and the Organization JSON-LD `sameAs`, so
+ * a wrong one is wrong in several places at once.
  */
 
 export const site = {
@@ -22,10 +25,18 @@ export const site = {
     trainingEmail: 'admissions@noveltechnologies.com',
     enterpriseEmail: 'solutions@noveltechnologies.com',
     careersEmail: 'careers@noveltechnologies.com',
-    // Real number, supplied by the client. `phoneHref` is the E.164 form the
-    // tel: scheme expects — digits and a leading +, no punctuation — and it
-    // must stay in step with the display form above it.
-    phone: '(469) 927-5454',
+    // Real number, supplied by the client.
+    //
+    // The display form carries the +1 country code so the number is dialable
+    // as written from outside the US — the site is read by people who are not
+    // in North America, and "(469) 927-5454" alone is not enough to dial.
+    // The `+` belongs in front of the country code, never in front of the area
+    // code: "+(469)" would claim 469 is a country code, which it is not.
+    //
+    // `phoneHref` is the E.164 form the tel: scheme expects — digits and a
+    // leading +, no punctuation — and it must stay in step with the display
+    // form above it. Both now begin +1.
+    phone: '+1 (469) 927-5454',
     phoneHref: '+14699275454',
     // ET, not CT: the registered office is in Dover, Delaware.
     hours: 'Monday–Friday, 8:00 AM – 6:00 PM ET',
@@ -60,6 +71,19 @@ export const site = {
  *
  * INTERIM: 410×320, below the 1200×630 that LinkedIn, Slack and X expect.
  */
+/**
+ * WhatsApp deep link for the floating contact button.
+ *
+ * Derived from `phoneHref` rather than written out again, so the two cannot
+ * drift apart. wa.me wants E.164 with the leading '+' stripped.
+ *
+ * UNVERIFIED ASSUMPTION: this presumes the office line is reachable on
+ * WhatsApp. If it is a landline, or a number with no WhatsApp account, the
+ * button opens a conversation that never gets read — which is worse than not
+ * offering the channel. Point it at the correct number if that is the case.
+ */
+export const whatsappHref = `https://wa.me/${site.contact.phoneHref.replace(/\D/g, '')}`
+
 export const socialImage = {
   url: '/novel-tech-lockup.png',
   width: 410,

@@ -9,6 +9,11 @@ const nextConfig = {
   // when real photography lands in /public.
   images: {
     formats: ['image/avif', 'image/webp'],
+    // Next 16 allowlists the values `quality` may take and defaults to [75]
+    // alone — anything else is silently dropped back to 75 rather than
+    // erroring. Logo.tsx asks for 90 (the lockup carries fine type that
+    // artefacts badly at 75), and without this line that request did nothing.
+    qualities: [75, 90],
   },
 
   async redirects() {

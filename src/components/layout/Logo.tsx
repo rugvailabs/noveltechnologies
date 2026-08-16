@@ -35,8 +35,21 @@ const ASSETS = {
     src: '/novel-tech-lockup.png',
     width: 410,
     height: 320,
-    /** Below this, "TECHNOLOGIES INC" stops resolving into letters. */
-    minHeight: 72,
+    /**
+     * 52, not 72.
+     *
+     * The original floor was set where BOTH lines resolve — "NOVEL" and the
+     * "TECHNOLOGIES INC" sub-line beneath it. Compared side by side at 36, 44,
+     * 56, 64, 72 and 88px, "NOVEL" is comfortably legible from the low 50s;
+     * the sub-line stays a grey smear until roughly 72 because it is only ~5%
+     * of the artwork height.
+     *
+     * The header now runs the lockup at 52px, which is a deliberate trade: the
+     * wordmark reads, the sub-line is present but not readable at a glance.
+     * The footer still renders it at 88px, where both lines resolve properly.
+     * Below 52 even "NOVEL" breaks down, so that is where the guard sits.
+     */
+    minHeight: 52,
   },
 } as const
 
