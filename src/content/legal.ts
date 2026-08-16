@@ -18,7 +18,13 @@ export type LegalSection = {
   list?: string[]
 }
 
-export const legalUpdated = '2026-08-01'
+/**
+ * Bumped when the substance changes, not when wording is tidied. Terms were
+ * amended on this date to remove a placement-support commitment the business
+ * no longer offers, and two accuracy clauses that disclaimed published outcome
+ * figures and composite case examples the site no longer carries.
+ */
+export const legalUpdated = '2026-08-16'
 
 export const privacySections: LegalSection[] = [
   {
@@ -169,16 +175,15 @@ export const termsSections: LegalSection[] = [
     id: 'information-accuracy',
     heading: 'Accuracy of information',
     paragraphs: [
-      'We make a genuine effort to keep this site accurate and current, including published outcome figures, programme details and pricing indications. Content is provided for general information and may change without notice.',
-      'Statistics describing placement rates, engagement outcomes and timelines reflect historical results. They are not a prediction or guarantee of any individual outcome. Hiring outcomes in particular depend on market conditions, individual performance and factors outside our control.',
-      'Case examples described on this site are composites based on engagement patterns, presented without client identification.',
+      'We make a genuine effort to keep this site accurate and current, including programme details and pricing indications. Content is provided for general information and may change without notice.',
+      'Where this site describes durations, formats, cohort sizes or scope, those describe what we offer and are not commitments to any individual outcome. Hiring outcomes in particular depend on market conditions, individual performance and factors outside our control.',
     ],
   },
   {
     id: 'no-guarantee',
     heading: 'No guarantee of employment',
     paragraphs: [
-      'Our training programmes include placement support, and that support continues without a time limit until a participant accepts an offer. We do not guarantee employment, a particular salary, or placement within any specific period. Any statement to the contrary, from any source, is not authorised by us.',
+      'Our training programmes do not include job placement, interview coaching or résumé services. We do not guarantee employment, a particular salary, or any hiring outcome. Any statement to the contrary, from any source, is not authorised by us.',
     ],
   },
   {
