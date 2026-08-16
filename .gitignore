@@ -28,6 +28,9 @@ yarn-error.log*
 
 # typescript
 *.tsbuildinfo
-
+.claude/settings.local.json
+.claude/
 # vercel
+.vercel
+
 .vercel
