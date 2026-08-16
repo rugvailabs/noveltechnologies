@@ -28,7 +28,7 @@ export default function IndustriesPage() {
       <PageHero
         eyebrow="Industries"
         title="Sector context changes the answer"
-        description="Regulatory obligation, data sensitivity and operational tempo differ enough between sectors that advice which ignores them is worth very little. These are the eight where we have depth."
+        description="Regulatory obligation, data sensitivity and operational tempo differ enough between sectors that advice which ignores them is worth very little. These are the eight we work in, and the context each one imposes."
         crumbs={crumbs}
       />
 
@@ -177,24 +177,6 @@ export default function IndustriesPage() {
                 </ul>
               </div>
 
-              <div className="elev-flat rounded-[var(--radius-card)] bg-base p-[var(--space-card)]">
-                <p className="eyebrow text-accent">
-                  Representative engagement
-                </p>
-                <h4 className="mt-3 font-semibold text-ink">
-                  {industry.example.title}
-                </h4>
-                <p className="mt-3 text-sm leading-[1.5] text-muted">
-                  {industry.example.detail}
-                </p>
-                <p className="mt-4 border-l-2 border-accent pl-4 text-sm leading-[1.5] text-ink-soft">
-                  {industry.example.result}
-                </p>
-                <p className="mt-4 text-xs text-muted">
-                  Composite example based on engagement patterns. Client names
-                  withheld under confidentiality.
-                </p>
-              </div>
             </div>
           </div>
         </Section>

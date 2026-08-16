@@ -32,7 +32,10 @@ export function OrganizationSchema() {
         legalName: site.legalName,
         url: site.url,
         description: site.description,
-        foundingDate: String(site.founded),
+        // `foundingDate` removed. It emitted "2014" on every page — the same
+        // fabricated operating history the About timeline carried, but in the
+        // form search engines actually consume. Reinstate it only with a real
+        // founding date.
         email: site.contact.email,
         // E.164, not the display form. Structured data is read by machines —
         // Google, voice assistants, CRM importers — and they want an

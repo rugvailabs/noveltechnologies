@@ -340,7 +340,7 @@ export default function HomePage() {
         reveal
         surface="gradient"
         title="Start with what you need built"
-        description="Most conversations start with a system that needs modernising. They begin the same way — with what you are trying to do."
+        description="Start with the system that needs modernising — and with what you are trying to do about it."
         primary={{ label: 'Talk to our team', href: '/contact' }}
         secondary={{ label: 'About Novel Technologies', href: '/about' }}
       />

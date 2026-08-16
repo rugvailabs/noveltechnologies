@@ -137,7 +137,7 @@ export function DualCtaBand({
               gradient ? 'text-white/90' : 'text-white/70',
             )}
           >
-            Most conversations start with a system that needs modernising. Some
+            Some conversations start with a system that needs modernising. Some
             start with a career. Both begin the same way — with what you are
             trying to do.
           </p>

@@ -1,21 +1,28 @@
 import type { IconName } from '@/components/ui/Icon'
 
 /**
- * About-page content: story, values, timeline, leadership and the
- * differentiators reused on the home page.
+ * About-page content: approach, mission, values and the differentiators
+ * reused on the home page.
+ *
+ * EVERYTHING HERE IS PRESENT TENSE, AND THAT IS LOAD-BEARING. This is a new
+ * company with no completed engagements and no past cohorts, so any sentence
+ * describing what has already happened is a false claim. Copy states what the
+ * business is designed to do and what it commits to — never what it has done.
+ * A vaguer version of a false claim ("years of experience", "proven track
+ * record") is the same problem, not a softer one.
  *
  * PLACEHOLDER: leadership names and biographies below are invented for the
- * build. Replace with real people before launch.
+ * build. They are not rendered anywhere. Replace with real people before any
+ * section reinstates them.
  */
 
 export const story = {
-  eyebrow: 'Our story',
+  eyebrow: 'Our approach',
   title: 'Two businesses that only make sense together',
   paragraphs: [
-    'Novel Technologies started in 2014 as a consulting practice. Within two years we had the problem every growing consultancy has: more demand than engineers, and a hiring market where the people we needed either did not exist yet or were already employed by someone paying more.',
-    'So we started training people ourselves. Not as a side venture — as the answer to our own staffing problem. The first cohort was eleven people, taught by the engineers who needed them, against the standards those engineers would have to work to.',
-    'That constraint turned out to be the whole thing. Because our own delivery teams depended on the quality of that training, we could not let it drift toward what was easy to teach. And because our instructors were still building client systems, the curriculum could not fall behind what those systems actually required.',
-    'Eleven years later both sides are substantial businesses. We train people who go on to work at organisations that are not us, and we deliver consulting engagements staffed by engineers who never attended our programmes. But the connection is still load-bearing: the training exists at a professional standard because delivery depends on it, and delivery has a talent pipeline because the training exists.',
+    'Novel Technologies is built as two practices — consulting and applied-AI delivery, and instructor-led training — because neither is entirely trustworthy on its own. A consultancy that never teaches loses the habit of explaining its decisions. A training business with no delivery work behind it has nothing to correct its curriculum against.',
+    'So the two are deliberately coupled. The standard the curriculum is taught to is the standard delivery work demands, and when that work changes the curriculum changes with it. The people who teach are the people who build, which is what makes the coupling real rather than stated.',
+    'That constraint is the whole design. It costs us teaching capacity and it makes hiring harder, and we accept both, because the alternative is a curriculum drifting toward whatever is easiest to teach and delivery advice nobody has to stand behind.',
   ],
 }
 
@@ -23,7 +30,7 @@ export const mission = {
   statement:
     'To raise the technical standard on both sides of the hiring conversation — building capable engineers and the organisations that can employ them well.',
   supporting:
-    'We measure ourselves on whether people we trained are still succeeding two years later, and whether the systems we built are still being extended by the teams we handed them to. Both are slower signals than revenue and considerably more honest.',
+    'We intend to be measured on whether the people we train are still doing the work years later, and whether the systems we build are still being extended by the teams we hand them to. Both are slower signals than revenue and considerably more honest.',
 }
 
 export type Value = {
@@ -36,7 +43,7 @@ export const values: Value[] = [
   {
     title: 'Say the inconvenient thing',
     description:
-      'We tell candidates when the timing is wrong for them and clients when a programme should be cancelled. An advisor who only confirms what you already decided is an expensive form of agreement.',
+      'We will tell a candidate when the timing is wrong for them, and a client when a programme should be cancelled. An advisor who only confirms what you already decided is an expensive form of agreement.',
     icon: 'target',
   },
   {
@@ -66,65 +73,8 @@ export const values: Value[] = [
   {
     title: 'Measure the outcome, not the activity',
     description:
-      'Whether people we trained are still doing the work two years on, systems still maintained at two years, adoption after launch. Hours billed and modules completed measure effort, not results.',
+      'Whether the people we train are still doing the work years on, whether the systems we build are still maintained, whether anyone adopted them after launch. Hours billed and modules completed measure effort, not results.',
     icon: 'gauge',
-  },
-]
-
-export type TimelineEntry = {
-  year: string
-  title: string
-  description: string
-}
-
-export const timeline: TimelineEntry[] = [
-  {
-    year: '2014',
-    title: 'Founded as a consulting practice',
-    description:
-      'Four engineers in Dallas taking on integration and platform work that larger firms considered too small and smaller firms could not staff.',
-  },
-  {
-    year: '2016',
-    title: 'First training cohort',
-    description:
-      'Eleven people, taught by our own delivery engineers, created to solve our own hiring problem. Nine were placed within four months — seven onto our own client engagements.',
-  },
-  {
-    year: '2018',
-    title: 'Workforce Solutions established',
-    description:
-      'Engineer-led screening formalised as a service after clients began asking us to assess candidates we had not trained.',
-  },
-  {
-    year: '2019',
-    title: 'Cloud practice established',
-    description:
-      'Migration and platform engineering became a standalone capability as client work shifted decisively from data centre to cloud.',
-  },
-  {
-    year: '2021',
-    title: 'Data and analytics practice',
-    description:
-      'Formed in response to a consistent pattern: analytics and ML engagements were failing on data quality long before they reached modelling.',
-  },
-  {
-    year: '2023',
-    title: 'AI and GenAI training launched',
-    description:
-      'Built from what our own teams had learned putting language-model systems into production — including the failures worth teaching from.',
-  },
-  {
-    year: '2025',
-    title: 'Train-to-deploy programme',
-    description:
-      'Dedicated cohorts trained to a specific client environment and deployed as an intact team — the clearest expression yet of why both businesses belong together.',
-  },
-  {
-    year: 'Today',
-    title: 'Two practices, one standard',
-    description:
-      'Consulting and applied AI as the primary business, delivered by engineers who also teach the cohorts that supply our bench.',
   },
 ]
 

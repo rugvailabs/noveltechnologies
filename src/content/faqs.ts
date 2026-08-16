@@ -26,7 +26,7 @@ export const individualFaqs: FaqItem[] = [
   {
     question: 'Can I speak to someone who completed the programme?',
     answer:
-      'Yes, and we encourage it. Ask on your admissions call and we will connect you with alumni from your track — including, if you ask, someone who found the programme harder than they expected.',
+      'Ask on your admissions call. Once cohorts are running we will connect you with people from your track — including, if you ask, someone who found it harder than they expected.',
   },
 ]
 
@@ -68,12 +68,14 @@ export const homeFaqs: FaqItem[] = [
   {
     question: 'Are you a training company or a consulting firm?',
     answer:
-      'Both, deliberately. We started as a consultancy in 2014 and built training in 2016 to solve our own hiring problem. The two remain connected: our instructors deliver client work, which keeps the curriculum current, and our delivery teams have a talent pipeline because the training exists.',
+      'Both, by design. Consulting and applied AI is the primary business; the training exists because a curriculum with no delivery work behind it drifts, and delivery advice nobody has to teach gets sloppy. The same engineers do both, which is the mechanism rather than the marketing.',
   },
   {
-    question: 'Do you place your own graduates into your client engagements?',
+    // Restated as a policy rather than a practice. The previous version
+    // described how alumni submissions are handled, which asserts alumni.
+    question: 'Would you put someone you trained into one of your own client engagements?',
     answer:
-      'Sometimes, and we always disclose it. When we present an alumnus to a client, the submission says so. Passing our own graduates off as independently sourced candidates would compromise the screening process that is the actual product.',
+      'If it happens, the submission will say so. Presenting someone we trained as an independently sourced candidate would compromise the screening that is the actual product.',
   },
   {
     question: 'Where are you located and where do you work?',

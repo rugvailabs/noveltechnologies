@@ -19,7 +19,7 @@ import { site } from '@/lib/site'
 export const metadata: Metadata = {
   title: 'Careers',
   description:
-    'Join the Novel Technologies team, or explore placement opportunities available to our training graduates across engineering, cloud, data and QA roles.',
+    'Join the Novel Technologies team, or see the client roles we are staffing across engineering, cloud, data and QA.',
   alternates: { canonical: '/careers' },
 }
 
@@ -245,7 +245,7 @@ function PlacementPanel() {
         <SectionHeading
           eyebrow="Placement opportunities"
           title="Roles we are actively staffing"
-          description="These are client positions, not roles at Novel Technologies. Graduates of our training programmes are submitted to these first — and every submission carries a written technical assessment."
+          description="These are client positions, not roles at Novel Technologies. Every submission carries a written technical assessment by an engineer in the relevant discipline."
           as="h2"
         />
 

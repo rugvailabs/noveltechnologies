@@ -12,12 +12,6 @@ export type Industry = {
   capabilities: string[]
   /** Regulatory and compliance regimes we work within. */
   compliance: string[]
-  /** Illustrative engagement — marked as representative, not a named client. */
-  example: {
-    title: string
-    detail: string
-    result: string
-  }
   /** Service slugs most relevant to this sector. */
   services: string[]
 }
@@ -46,13 +40,6 @@ export const industries: Industry[] = [
       'Evidence-generating pipelines that make audit a report rather than a project',
     ],
     compliance: ['SOX', 'PCI DSS', 'GLBA', 'BSA/AML', 'FFIEC guidance', 'SOC 2'],
-    example: {
-      title: 'Regulatory reporting consolidation',
-      detail:
-        'A regional institution assembling quarterly regulatory submissions across eleven source systems, largely by hand, with a five-week close cycle and recurring restatement risk.',
-      result:
-        'Consolidated pipeline with tested transformations and source-to-submission lineage. Close cycle reduced to eight days, with every figure traceable to its origin record.',
-    },
     services: ['data-ai-analytics', 'digital-transformation', 'it-consulting'],
   },
   {
@@ -78,13 +65,6 @@ export const industries: Industry[] = [
       'HIPAA-aligned architecture, access control and retention design',
     ],
     compliance: ['HIPAA', 'HITECH', 'FDA 21 CFR Part 11', 'HITRUST', '21st Century Cures Act'],
-    example: {
-      title: 'Prior authorisation triage',
-      detail:
-        'A payer processing prior-authorisation requests arriving as faxes, portal uploads and structured feeds, with clinical staff spending most of their time on extraction rather than judgement.',
-      result:
-        'Document processing pipeline extracting structured data with confidence scoring; low-confidence cases route to clinical review. Median turnaround reduced from days to hours, with every automated decision auditable.',
-    },
     services: ['data-ai-analytics', 'enterprise-software-development', 'digital-transformation'],
   },
   {
@@ -110,13 +90,6 @@ export const industries: Industry[] = [
       'Order orchestration and fulfilment optimisation',
     ],
     compliance: ['PCI DSS', 'CCPA/CPRA', 'GDPR', 'ADA/WCAG 2.2 AA'],
-    example: {
-      title: 'Peak-season platform resilience',
-      detail:
-        'A multi-channel retailer over-provisioning infrastructure year-round to survive a six-week peak, while still degrading under promotional traffic spikes.',
-      result:
-        'Re-architected to elastic services with load-tested autoscaling and graceful degradation paths. Peak handled without incident; off-peak infrastructure cost reduced by roughly a third.',
-    },
     services: ['cloud-infrastructure', 'data-ai-analytics', 'enterprise-software-development'],
   },
   {
@@ -142,13 +115,6 @@ export const industries: Industry[] = [
       'Supply chain visibility across suppliers and logistics partners',
     ],
     compliance: ['IEC 62443', 'NIST CSF', 'ISO 9001', 'ITAR (where applicable)'],
-    example: {
-      title: 'Condition-based maintenance',
-      detail:
-        'A manufacturer replacing components on fixed intervals — discarding serviceable parts while still experiencing unplanned failures between scheduled services.',
-      result:
-        'Sensor pipeline and failure models producing condition-based scheduling on the highest-cost asset classes. Unplanned downtime materially reduced and parts consumption fell against the fixed-interval baseline.',
-    },
     services: ['data-ai-analytics', 'digital-transformation', 'cloud-infrastructure'],
   },
   {
@@ -174,13 +140,6 @@ export const industries: Industry[] = [
       'Portal development integrated with systems of record',
     ],
     compliance: ['NAIC model laws', 'State DOI requirements', 'SOC 2', 'GLBA'],
-    example: {
-      title: 'Claims intake automation',
-      detail:
-        'A carrier receiving first-notice-of-loss across phone, email, PDF and portal, with adjusters spending the first hour of each claim on data entry.',
-      result:
-        'Unified intake with structured extraction and confidence thresholds; uncertain fields route to human review. Adjuster time shifted decisively from entry toward assessment.',
-    },
     services: ['data-ai-analytics', 'enterprise-software-development', 'digital-transformation'],
   },
   {
@@ -206,13 +165,6 @@ export const industries: Industry[] = [
       'Automated regulatory and reliability reporting',
     ],
     compliance: ['NERC CIP', 'FERC requirements', 'State PUC reporting', 'NIST CSF'],
-    example: {
-      title: 'Asset prioritisation under a fixed budget',
-      detail:
-        'A utility allocating replacement capital largely by asset age, with no consolidated view of condition, criticality or consequence of failure.',
-      result:
-        'Asset health model combining condition, load and failure consequence, producing a ranked replacement plan. Capital redirected toward assets whose failure carried the highest customer impact.',
-    },
     services: ['data-ai-analytics', 'cloud-infrastructure', 'it-consulting'],
   },
   {
@@ -238,13 +190,6 @@ export const industries: Industry[] = [
       'Exception detection with recommended actions surfaced to dispatchers',
     ],
     compliance: ['DOT/FMCSA', 'C-TPAT', 'Hazmat regulations', 'SOC 2'],
-    example: {
-      title: 'Dispatch exception handling',
-      detail:
-        'A regional carrier where delay exceptions surfaced only when a customer called, and resolution depended on which dispatcher happened to own the lane.',
-      result:
-        'Live exception detection against planned schedules with recommended recovery actions. Exceptions surfaced ahead of customer contact, and resolution consistency stopped depending on individual tenure.',
-    },
     services: ['data-ai-analytics', 'enterprise-software-development', 'cloud-infrastructure'],
   },
   {
@@ -270,13 +215,6 @@ export const industries: Industry[] = [
       'Documentation and enablement for internal teams who will maintain the result',
     ],
     compliance: ['Section 508', 'WCAG 2.2 AA', 'FERPA', 'StateRAMP/FedRAMP', 'NIST 800-53'],
-    example: {
-      title: 'Accessible service redesign',
-      detail:
-        'A public agency whose primary benefits application failed screen-reader navigation and was effectively unusable on older mobile devices — precisely the population it served.',
-      result:
-        'Rebuilt to WCAG 2.2 AA, tested with screen-reader users rather than only automated tooling, and optimised for low-bandwidth devices. Application completion rate rose most among mobile users.',
-    },
     services: ['digital-transformation', 'enterprise-software-development', 'it-consulting'],
   },
 ]

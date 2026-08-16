@@ -5,13 +5,12 @@ import { PageHero } from '@/components/sections/PageHero'
 import { BreadcrumbSchema } from '@/components/seo/JsonLd'
 import { Icon } from '@/components/ui/Icon'
 import { Section, SectionHeading } from '@/components/ui/Section'
-import { mission, story, timeline, values } from '@/content/company'
-import { cn } from '@/lib/utils'
+import { mission, story, values } from '@/content/company'
 
 export const metadata: Metadata = {
   title: 'About',
   description:
-    'Novel Technologies started as a consulting practice in 2014 and built its training business in 2016 to solve its own hiring problem. Our story, mission, values and leadership.',
+    'Novel Technologies is an IT consulting and applied-AI practice that also runs instructor-led training. Our approach, mission and values.',
   alternates: { canonical: '/about' },
 }
 
@@ -25,8 +24,8 @@ export default function AboutPage() {
     <>
       <PageHero
         eyebrow="About us"
-        title="A consultancy that had to build its own talent pipeline"
-        description="We did not set out to run a training business. We set out to hire engineers we could not find, and ended up building the programme that produced them."
+        title="Consulting and applied AI, held to one engineering standard"
+        description="We advise on and build the systems organisations run on, and we teach the same engineering to people entering the industry. Both are held to the standard the delivery work sets."
         crumbs={crumbs}
       />
 
@@ -109,51 +108,13 @@ export default function AboutPage() {
         </ul>
       </Section>
 
-      {/* Timeline */}
-      <Section
-        tone="base"
-        texture="grid"
-        spacing="default"
-        ariaLabelledby="timeline-heading"
-      >
-        <SectionHeading
-          id="timeline-heading"
-          eyebrow="Timeline"
-          title="Eleven years, in order"
-        />
-
-        <ol className="mt-[var(--space-block)] space-y-0">
-          {timeline.map((entry, index) => (
-            <li
-              key={entry.year}
-              className="relative grid gap-3 border-l-2 border-line pb-10 pl-8 last:border-transparent last:pb-0 sm:grid-cols-[7rem_1fr] sm:gap-8"
-            >
-              {/* Node. The two brand hexes that used to be written inline here
-                  were the last colour values declared outside the theme file;
-                  `brand-rule` already carries exactly this accent → bright
-                  ramp, so the current entry reuses it. */}
-              <span
-                className={cn(
-                  'absolute -left-[7px] top-1.5 size-3 rounded-full ring-4 ring-surface',
-                  index === timeline.length - 1
-                    ? 'brand-fill'
-                    : 'bg-line-strong',
-                )}
-                aria-hidden="true"
-              />
-              <div className="font-mono text-sm font-medium tracking-tight text-accent">
-                {entry.year}
-              </div>
-              <div>
-                <h3 className="font-semibold text-ink">{entry.title}</h3>
-                <p className="mt-2 max-w-2xl text-[0.9375rem] leading-[1.6] text-muted">
-                  {entry.description}
-                </p>
-              </div>
-            </li>
-          ))}
-        </ol>
-      </Section>
+      {/* The timeline that sat here has been removed. It presented eight
+          dated milestones — a founding year, a first cohort with placement
+          figures, practices "established" in particular years — for a company
+          that has not yet done any of it. A timeline cannot be softened into
+          honesty: its entire structure asserts elapsed time. The
+          `TimelineEntry` type and the `timeline` array are gone from
+          content/company.ts with it. */}
 
       {/* The leadership section that sat here has been removed. It presented
           four invented people with detailed biographies — the kind of claim a
