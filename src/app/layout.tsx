@@ -99,7 +99,7 @@ export default function RootLayout({
     <html
       // en-GB, not en-US: `lang` describes the content, and the prose is
       // consistently British (modernising, optimisation, programme,
-      // organisation). The registered office is in Dover, Delaware, so this is
+      // organisation). The mailing address is in Atlanta, Georgia, so this is
       // still flagged for a human decision — if the copy moves to US
       // spellings, this and the openGraph locale change with it.
       lang="en-GB"

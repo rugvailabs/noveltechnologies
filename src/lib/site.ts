@@ -38,7 +38,7 @@ export const site = {
     // form above it. Both now begin +1.
     phone: '+1 (469) 927-5454',
     phoneHref: '+14699275454',
-    // ET, not CT: the registered office is in Dover, Delaware.
+    // ET, not CT: the mailing address is in Atlanta, Georgia.
     hours: 'Monday–Friday, 8:00 AM – 6:00 PM ET',
   },
 
@@ -46,10 +46,10 @@ export const site = {
   // page and the Organization JSON-LD all read from here, so this is the only
   // place it is written down.
   address: {
-    street: '8 The Green, Ste A',
-    city: 'Dover',
-    region: 'DE',
-    postalCode: '19901',
+    street: '1870 The Exchange SE, Ste 220 #255212',
+    city: 'Atlanta',
+    region: 'GA',
+    postalCode: '30339',
     country: 'USA',
   },
 

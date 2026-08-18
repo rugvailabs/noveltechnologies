@@ -80,7 +80,7 @@ export const homeFaqs: FaqItem[] = [
   {
     question: 'Where are you located and where do you work?',
     answer:
-      'Our registered office is in Dover, Delaware, and we deliver across the United States. Training is live online, so participants join from anywhere in the country. Enterprise engagements are hybrid or remote depending on what the work requires.',
+      'Our mailing address is in Atlanta, Georgia, and we deliver across the United States. Training is live online, so participants join from anywhere in the country. Enterprise engagements are hybrid or remote depending on what the work requires.',
   },
   {
     question: 'How do I get started?',
