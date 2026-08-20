@@ -59,12 +59,6 @@ export default function ContactPage() {
                   href={`mailto:${site.contact.trainingEmail}`}
                 />
                 <ContactRow
-                  icon="compass"
-                  label="Enterprise enquiries"
-                  value={site.contact.enterpriseEmail}
-                  href={`mailto:${site.contact.enterpriseEmail}`}
-                />
-                <ContactRow
                   icon="briefcase"
                   label="Careers at Novel"
                   value={site.contact.careersEmail}

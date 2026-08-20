@@ -21,10 +21,10 @@ export const site = {
   founded: 2014,
 
   contact: {
-    email: 'hello@noveltechnologies.com',
+    email: 'hr@noveltechnologies.com',
     trainingEmail: 'admissions@noveltechnologies.com',
     enterpriseEmail: 'solutions@noveltechnologies.com',
-    careersEmail: 'careers@noveltechnologies.com',
+    careersEmail: 'hr@noveltechnologies.com',
     // Real number, supplied by the client.
     //
     // The display form carries the +1 country code so the number is dialable
